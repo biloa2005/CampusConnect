@@ -1,0 +1,9 @@
+127.0.0.1 - - [02/Apr/2026:01:21:07 +0200] "GET / HTTP/1.1" 404 682
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:21:08 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 500 3622
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:24:14 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 500 3622
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:26:48 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 500 3622
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:29:01 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 500 3622
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:31:34 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 500 3622
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:45:27 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 200 507
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:51:49 +0200] "GET /CampusConnect/ServletStudent HTTP/1.1" 200 929
+0:0:0:0:0:0:0:1 - - [02/Apr/2026:01:52:30 +0200] "GET /CampusConnect/listeEtudiant.jsp HTTP/1.1" 200 507

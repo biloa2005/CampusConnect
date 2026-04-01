@@ -1,0 +1,27 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Ajouter un nouvelle etudiant</h1>
+<h3>
+<form method="post" action="ServletStudent">
+<input type="text" placeholder="nom" name="nom"/>
+<input type="text" placeholder="prenom" name="prenom"/>
+<input type="email" placeholder="email" name="email"/>
+<input type="text" placeholder="matricule" name="matricule"/>
+<input type="text" placeholder="id" name="id"/>
+<input type="texte" placeholder="password" name="passeword"/>
+<input type="date" placeholder="dateNaissance" name="dateNaissance"/>
+<input type="text" placeholder="filiere" name="filiere"/>
+<input type="text" placeholder="annee academique" name="anneeEtude"/>
+<input type="text" placeholder="statut" name="statut"/>
+
+</form>
+</h3>
+</body>
+</html>

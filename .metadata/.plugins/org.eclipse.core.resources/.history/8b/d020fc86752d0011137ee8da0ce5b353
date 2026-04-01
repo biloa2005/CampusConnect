@@ -1,0 +1,31 @@
+package com.school.dao;
+import java.sql.*;
+import com.school.model.*;
+import java.util.*;
+import java.time.*;
+
+
+import com.school.model.*;
+public class EtudiantDao {
+private static final String INSERT_STUDENT="INSERT INTO student(id_etudiant,email,nom,prenom,date_naissance,matricule,motpasse"
+		+ "annee,statut,filiere) VALUES (?,?,?,?,?,?,?,?,?,?)";
+public void insertStudent(Etudiant etudiant) throws SQLException{
+	Connection con= ConnexionDao.getConnection();
+	PreparedStatement stmt= con.prepareStatement(INSERT_STUDENT);
+	stmt.setInt(1, etudiant.getId());
+	stmt.setString(2, etudiant.getEmail());
+	stmt.setString(3, etudiant.getNom());
+	stmt.setString(4, etudiant.getPrenom());
+	stmt.setDate(5,java.sql.Date.valueOf(etudiant.getDateNaissance()));
+	stmt.setString(6, etudiant.getMatricule());
+	stmt.setString(7, etudiant.getPassword());
+	stmt.setInt(8,etudiant.getAnneeEtude() );
+	stmt.setString(9,etudiant.getStatut());
+	stmt.setString(10,etudiant.getFiliere());
+	
+	
+	
+	
+}
+
+}

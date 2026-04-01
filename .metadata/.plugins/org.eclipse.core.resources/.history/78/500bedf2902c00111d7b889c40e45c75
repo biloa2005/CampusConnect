@@ -1,0 +1,15 @@
+package com.school.model;
+
+public class Etudiant extends Personne {
+private String matricule;
+private int anneeEtude;
+private String filiere;
+//constructeur nb: id n'est pas passer au constructeur
+Etudiant(String matricule,String statut,String email,String dateNaissance,String nom,int id){
+	this.matricule=matricule;
+	this.anneeEtude=anneeEtude;
+	this.filiere=filiere;
+	super(statut,email,dateNaissance,nom,id);
+	}
+
+}

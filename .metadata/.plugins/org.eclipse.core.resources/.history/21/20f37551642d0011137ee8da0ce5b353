@@ -1,0 +1,42 @@
+
+	package com.school.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Etudiant extends Personne {
+	private String matricule;
+	private int anneeEtude;
+	private String filiere;
+	private List <Cour> cours=new ArrayList<>();
+	//constructeur nb: id n'est pas passer au constructeur
+	Etudiant(String matricule,String statut,String email,String dateNaissance,String nom,int id,int anneeEtude,
+			String filiere){
+		super(statut,email,dateNaissance,nom,id);
+		this.setMatricule(matricule);
+		this.setAnneeEtude(anneeEtude);
+		this.setFiliere(filiere);
+		
+		}
+	public String getMatricule() {
+		return matricule;
+	}
+	public void setMatricule(String matricule) {
+		this.matricule = matricule;
+	}
+	public int getAnneeEtude() {
+		return anneeEtude;
+	}
+	public void setAnneeEtude(int anneeEtude) {
+		this.anneeEtude = anneeEtude;
+	}
+	public String getFiliere() {
+		return filiere;
+	}
+	public void setFiliere(String filiere) {
+		this.filiere = filiere;
+	}
+
+	}
+
+
