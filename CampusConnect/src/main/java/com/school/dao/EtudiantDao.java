@@ -59,4 +59,69 @@ public List <Etudiant> getAllEtudiant(){
 	
 } 
 
+//suprimer un etudiant
+public void deleteEtudiant(int id) {
+	try(
+			Connection con= ConnexionDao.getConnection();
+			PreparedStatement ps=con.prepareStatement(("DELETE FROM etudiant WHERE id=?"));
+			){
+		ps.setInt(1, id);
+		ps.executeUpdate();
+	}catch(Exception e) {
+		e.printStackTrace();
+	}
 }
+//modification
+public Etudiant getEtudiantById(int id) {
+	Etudiant e =null;
+	try(Connection con=ConnexionDao.getConnection();
+			PreparedStatement ps=con.prepareStatement("SELECT * FROM etudiant WHERE id=?")
+			){
+		ps.setInt(1, id);
+		ResultSet rs=ps.executeQuery();
+		if(rs.next()) {
+			e=new Etudiant(
+					rs.getString("matricule"),
+					rs.getString("statut"),
+					rs.getString("email"),
+					rs.getDate("date_naissance").toLocalDate(),
+					rs.getString("nom"),
+					rs.getInt("Id_etudiant"),
+					rs.getInt("annee"),
+					rs.getString("filiere"),
+					rs.getString("prenom"),
+					rs.getString("motpasse")
+					);
+		}
+		
+	}catch(Exception ex){
+		ex.printStackTrace();
+	}
+	return e;
+		
+	}
+//ACTUALISER
+public void updateEtudiant(Etudiant e) {
+	try(Connection con=ConnexionDao.getConnection();
+			PreparedStatement ps= con.prepareStatement("UPDATE eutudiant SET matricule=?,statut=?,email=?,date_naissance=?,Id_etudiant=?,annee=?,filiere=?,prenom=?,motpasse=?");
+			){
+ps.setString(1,e.getNom());
+ps.setString(2, e.getMatricule());
+ps.setString(3, e.getStatut());
+ps.setString(4,e.getEmail());
+ps.setDate(5,java.sql.Date.valueOf(e.getDateNaissance()) );
+ps.setString(6, e.getMatricule());
+ps.setString(7, e.getPassword());
+ps.setInt(8,e.getAnneeEtude() );
+ps.setString(9,e.getStatut());
+ps.setString(10,e.getFiliere());
+ps.executeUpdate();
+
+	}catch(Exception error) {
+		error.printStackTrace();
+	}
+}
+
+}
+
+

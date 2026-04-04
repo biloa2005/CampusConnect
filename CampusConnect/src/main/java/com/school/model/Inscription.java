@@ -2,40 +2,42 @@ package com.school.model;
 import java.time.*;
 import java.util.*;
 public class Inscription {
-	private List<Note> notes=new ArrayList<>();
-	private Enseignant enseignant;
-	private Salle salle ;
-	private  Groupe groupe;
+	
+	private int id_inscription;
+private int id_groupe;
+private int id_etudiant;
 private LocalDate dateInscription;
-Inscription(LocalDate dateInscription, Groupe groupe, Salle salle,Enseignant enseignant){
+
+public Inscription(LocalDate dateInscription, int id_inscription,int id_etudiant,int id_groupe){
  this.setDateInscription(dateInscription);
- this.groupe=groupe;
- this.enseignant=enseignant;
- this.groupe=groupe;
-}
-public Groupe getGroupe() {
-	return groupe;
-}
-public void setGroupe(Groupe groupe) {
-	this.groupe = groupe;
-}
-public Enseignant getEnseignant() {
-	return enseignant;
-}
-public void setEnseignant(Enseignant enseignant) {
-	this.enseignant = enseignant;
-}
-public Salle getSalle() {
-	return salle;
-}
-public void setSalle(Salle salle) {
-	this.salle = salle;
+ this.setId_inscription(id_inscription);
+ this.setId_etudiant(id_etudiant);
+ this.setId_groupe(id_groupe);
+ 
 }
 public LocalDate getDateInscription() {
 	return dateInscription;
 }
 public void setDateInscription(LocalDate dateInscription) {
 	this.dateInscription = dateInscription;
+}
+public int getId_inscription() {
+	return id_inscription;
+}
+public void setId_inscription(int id_inscription) {
+	this.id_inscription = id_inscription;
+}
+public int getId_groupe() {
+	return id_groupe;
+}
+public void setId_groupe(int id_groupe) {
+	this.id_groupe = id_groupe;
+}
+public int getId_etudiant() {
+	return id_etudiant;
+}
+public void setId_etudiant(int id_etudiant) {
+	this.id_etudiant = id_etudiant;
 }
 	
 }

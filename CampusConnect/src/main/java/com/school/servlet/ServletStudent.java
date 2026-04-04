@@ -35,6 +35,35 @@ public class ServletStudent extends HttpServlet {
 		req.setAttribute("etudiants", liste);
 		RequestDispatcher rd=req.getRequestDispatcher("listeEtudiant.jsp");
 		rd.forward(req, resp);
+		
+		//modifier un etudiant
+		String action=req.getParameter("action");
+		if(action==null) action="list";
+		switch(action) {
+		case "delete":
+			int idDelete=
+			Integer.parseInt(req.getParameter("id"));
+			etudiantdao.deleteEtudiant(idDelete);
+			resp.sendRedirect("etudiant");
+			break;
+			//cas modifier
+		case "edit":
+			int idEdit=Integer.parseInt(req.getParameter("id"));
+			Etudiant e= dao.getEtudiantById(idEdit);
+			req.setAttribute("etudiant", e);
+			req.getRequestDispatcher("edit.jsp");
+			rd.forward(req, resp);
+			break;
+			//default://list
+				//List<Etudiant> liste= dao.getAllEtudiant();
+				//req.setAttribute("etudiants", liste);
+				//req.getRequestDispatcher("liste.jsp");
+				//rd.forward(req, resp);
+				
+		
+		}
+		
+		
 	}
 
 	/**

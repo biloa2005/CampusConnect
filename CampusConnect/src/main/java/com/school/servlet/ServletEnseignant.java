@@ -1,5 +1,6 @@
 package com.school.servlet;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import com.school.*;
 import jakarta.servlet.annotation.WebServlet;
@@ -8,6 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.List;
+
 import com.school.model.*;
 import com.school.dao.*;
 import com.school.model.Etudiant;
@@ -31,9 +34,12 @@ public class ServletEnseignant extends HttpServlet {
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
+		List<Enseignant> liste=enseignantdao.allEnseignant();
+		req.setAttribute("enseignants", liste);
+		RequestDispatcher rd=req.getRequestDispatcher("listeEnseignant.jsp");
+		rd.forward(req, resp);
 	}
 
 	/**

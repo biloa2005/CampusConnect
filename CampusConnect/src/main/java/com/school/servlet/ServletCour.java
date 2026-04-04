@@ -1,5 +1,7 @@
 package com.school.servlet;
 import com.school.*;
+import com.school.model.Cour;
+
 import com.school.model.*;
 import com.school.dao.*;
 import jakarta.servlet.ServletException;
@@ -8,7 +10,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-
+import java.util.*;
 /**
  * Servlet implementation class ServletCour
  */
@@ -28,9 +30,12 @@ public class ServletCour extends HttpServlet {
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// TODO Auto-generated method stub
-		response.getWriter().append("Served at: ").append(request.getContextPath());
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		CourDao courdao =new CourDao();
+		List <Cour>liste= courdao.getAllCour();
+		req.setAttribute("cours", liste);
+		req.getRequestDispatcher("listecour.jsp").forward(req,resp);
+		
 	}
 
 	/**
