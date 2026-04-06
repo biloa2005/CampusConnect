@@ -11,3 +11,13 @@
 1775265974818	Encapsulate field 'id_groupe, ...'
 1775265981336	Encapsulate field 'id_etudiant, ...'
 1775268303459	Delete element
+1775345351830	Encapsulate field 'idNote, ...'
+1775345373214	Encapsulate field 'idEtudiant, ...'
+1775345381334	Encapsulate field 'idGroupe, ...'
+1775404909853	Encapsulate field 'heureDebut, ...'
+1775404916783	Encapsulate field 'date, ...'
+1775404925602	Encapsulate field 'heureFin, ...'
+1775404930994	Encapsulate field 'idSalle, ...'
+1775404936542	Encapsulate field 'idGroupe, ...'
+1775404941702	Encapsulate field 'id, ...'
+1775406246319	Encapsulate field 'idProffesseur, ...'

@@ -7,7 +7,7 @@
 <title>Insert title here</title>
 </head>
 <body>
-<h2>Liste des etudiants</h2>
+<h2>Liste des cours</h2>
 
 <table border="1">
 <tr>

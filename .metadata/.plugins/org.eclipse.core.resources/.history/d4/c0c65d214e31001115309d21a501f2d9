@@ -1,0 +1,58 @@
+package com.school.dao;
+import java.sql.*;
+import com.school.model.*;
+import java.time.*;
+public class SeanceDao {
+//verifier le conflict de creation de seance
+	public boolean hasConflict(Seance s) throws SQLException{
+		String sql= "Select * FROM SEANCE WHERE (date= ? AND (heure_debut< ? AND heure_fin >?)) AND Id_Salle= ? OR Id_proffesseur= ? OR Id_groupe=?";   
+	Connection con=ConnexionDao.getConnection();
+	PreparedStatement ps=con.prepareStatement(sql);
+	ps.setDate(1,java.sql.Date.valueOf(s.getDate()));
+	ps.setTime(2,java.sql.Time.valueOf(s.getHeureFin()));
+	ps.setTime(3,java.sql.Time.valueOf(s.getHeureDebut()) );
+	ps.setInt(4, s.getIdSalle());
+	ps.setInt(5, s.getIdProffesseur());
+	ps.setInt(6, s.getIdGroupe());
+	ResultSet rs=ps.executeQuery();
+	return rs.next();  // sera sup vrai si on retourne des ligne
+	}
+	//verifier conflit capaciter de salle
+	public boolean checkCapacite(int idSalle,int idGroupe) throws SQLException{
+		String sql="SELECT s.capaciter AS capSalle, g.capacite_max AS capGroupe From salle s, "+
+	"groupe g WHERE s.Id_salle=? ANd g.Id_groupe=?";
+		Connection con=ConnexionDao.getConnection();
+		PreparedStatement ps=con.prepareStatement(sql);
+		ps.setInt(4, idSalle);
+		ps.setInt(5, idGroupe);
+		ResultSet rs=ps.executeQuery();
+if(rs.next()){
+	return rs.getInt("capSalle") >= rs.getInt("capGroupe");
+}		
+return false;
+}
+//ajouter une nouvelle seance
+public boolean ajouterSeance(Seance s) throws SQLException{
+	if(hasConflict(s)) {
+		System.out.println("conflict de temp ou de date detecte");
+		return false;
+	}
+	if(!checkCapacite(s.getIdSalle(),s.getIdGroupe())) {
+		System.out.println("capasiter salle insuffisante");
+		return false;
+	}
+	String sql= "INSERT INTO seance(Id_proffesseur,Id_salle,Id_groupe,heure_debut,heure_fin,date) "+
+	"VALUES(?,?,?,?,?,?)";
+			Connection con=ConnexionDao.getConnection();
+	PreparedStatement ps=con.prepareStatement(sql);
+	ps.setInt(1, s.getIdProffesseur());
+	ps.setInt(2, s.getIdSalle());
+	ps.setInt(3, s.getIdGroupe());
+	ps.setTime(4, java.sql.Time.valueOf(s.getHeureDebut()));
+	ps.setTime(5, java.sql.Time.valueOf(s.getHeureFin()));
+	ps.setDate(6, java.sql.Date.valueOf(s.getDate()));
+return ps.executeUpdate() > 0;
+}
+	}
+	
+

@@ -1,0 +1,69 @@
+package com.school.model;
+import java.time.*;
+public class Seance {
+private	LocalTime heureDebut;
+private LocalTime heureFin;
+private LocalDate date;
+private int idSalle;
+private int idGroupe;
+private int id;
+
+public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,int id,int idSalle,int idGroupe) {
+	  this.setDate(date);
+			this.setHeureFin(heureFin) ;
+			this.setHeureDebut(heureDebut);
+			this.setId(id);
+			this.setIdGroupe(idGroupe);
+			this.setIdSalle(idSalle);
+			
+}
+
+public LocalTime getHeureDebut() {
+	return heureDebut;
+}
+
+public void setHeureDebut(LocalTime heureDebut) {
+	this.heureDebut = heureDebut;
+}
+
+public LocalDate getDate() {
+	return date;
+}
+
+public void setDate(LocalDate date) {
+	this.date = date;
+}
+
+public LocalTime getHeureFin() {
+	return heureFin;
+}
+
+public void setHeureFin(LocalTime heureFin) {
+	this.heureFin = heureFin;
+}
+
+public int getIdSalle() {
+	return idSalle;
+}
+
+public void setIdSalle(int idSalle) {
+	this.idSalle = idSalle;
+}
+
+public int getIdGroupe() {
+	return idGroupe;
+}
+
+public void setIdGroupe(int idGroupe) {
+	this.idGroupe = idGroupe;
+}
+
+public int getId() {
+	return id;
+}
+
+public void setId(int id) {
+	this.id = id;
+}
+
+}

@@ -4,4 +4,6 @@
     <fullyQualifiedTypeName name="com.school.model.Cour"/>
     <fullyQualifiedTypeName name="com.school.dao.ConnexionDao"/>
     <fullyQualifiedTypeName name="java.sql.Statement"/>
+    <fullyQualifiedTypeName name="com.school.dao.InscriptionDao"/>
+    <fullyQualifiedTypeName name="com.school.dao.NoteDao"/>
 </qualifiedTypeNameHistroy>

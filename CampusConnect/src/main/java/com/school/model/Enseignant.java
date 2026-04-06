@@ -13,6 +13,11 @@ public class Enseignant extends Personne {
 		this.setDepartement(departement);
       this.setTelephone(telephone);
 	}
+	public Enseignant(String statut,String email,LocalDate dateNaissance,String nom,String departement,String prenom,String password,int telephone){
+		super(statut,email,dateNaissance,nom,prenom,password);
+		this.setDepartement(departement);
+      this.setTelephone(telephone);
+	}
 	public String getDepartement() {
 		return departement;
 	}

@@ -53,7 +53,13 @@ public class ServletGroupe extends HttpServlet {
 		Groupe groupe=new Groupe(codeGp,capacite,cour,responsable,nom);
 		
 		try {
-			groupedao.ajouterGroupe(groupe);
+			boolean rs=groupedao.ajouterGroupe(groupe);
+			
+			if(rs) {
+			req.setAttribute("message"," groupe creer avec succes");
+			}else {
+				req.setAttribute("message","Erreur groupe non creer");
+			}
 			resp.sendRedirect("ServletGroupe");
 		}catch(Exception e) {
 			e.printStackTrace();

@@ -46,6 +46,7 @@ if(listee != null){
 %>
 </select> 
 <button type="submit">VALIDER</button>
+<p style="color:red"> ${message} </p>
 </form>
 </h3>
 </body>

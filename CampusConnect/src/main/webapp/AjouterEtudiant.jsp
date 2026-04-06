@@ -14,7 +14,7 @@
 <input type="text" placeholder="prenom" name="prenom"/></br></br>
 <input type="email" placeholder="email" name="email"/></br></br>
 <input type="text" placeholder="matricule" name="matricule"/></br></br>
-<input type="text" placeholder="id" name="id"/></br></br>
+
 <input type="texte" placeholder="password" name="password"/></br></br>
 <input type="date" placeholder="dateNaissance" name="dateNaissance"/></br></br>
 <input type="text" placeholder="filiere" name="filiere"/></br></br>

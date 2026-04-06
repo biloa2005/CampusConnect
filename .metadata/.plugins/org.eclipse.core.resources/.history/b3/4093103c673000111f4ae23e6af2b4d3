@@ -1,0 +1,52 @@
+package com.school.dao;
+import com.school.model.*;
+
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.util.*;
+public class GroupeDao {
+public void ajouterGroupe (Groupe groupe) {
+	String AJOUTER_GROUPE="INSERT INTO groupe (Id_groupe,capacite_max,Id_proffesseur,code_cour,nom) VALUES(?,?,?,?,?)";
+	try( 
+			Connection con=ConnexionDao.getConnection(); 
+			PreparedStatement ps= con.prepareStatement(AJOUTER_GROUPE);
+			){
+		ps.setInt(1, groupe.getIdGroupe());
+		ps.setInt(2, groupe.getCapaciteMax());
+		ps.setInt(3, groupe.geteResponsable());
+		ps.setInt(4, groupe.getCour());
+		ps.setString(5, groupe.getNom());
+		ps.executeUpdate();
+		
+		
+	}catch(Exception e) {
+		e.printStackTrace();
+	}
+	
+}
+public List <Groupe> getAllGroupe() {
+	List <Groupe> liste= new ArrayList <>();
+	try {
+		String allGroupe="SELECT * FROM groupe JOIN cour ON groupe.code_cour=cour.code_cour";
+		Connection con=ConnexionDao.getConnection();
+		Statement stmt=con.createStatement();
+		ResultSet rs=stmt.executeQuery(allGroupe);
+		while(rs.next()) {
+			Groupe groupe= new Groupe(
+					rs.getInt("Id_groupe"),
+					rs.getInt("capacite_max"),
+					rs.getInt("code_cour"),
+					rs.getInt("Id_proffesseur"),
+					rs.getString("nom")
+					);
+			liste.add(groupe);
+		}
+	}catch(Exception e) {
+		e.printStackTrace();
+	}
+	return liste;
+}
+}

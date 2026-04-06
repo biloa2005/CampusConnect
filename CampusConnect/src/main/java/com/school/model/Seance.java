@@ -1,25 +1,89 @@
 package com.school.model;
 import java.time.*;
 public class Seance {
-private	LocalTime dateDebut;
-private LocalTime dateFin;
+private	LocalTime heureDebut;
+private LocalTime heureFin;
 private LocalDate date;
-public Seance(LocalTime dateDebut,LocalTime dateFin) {
-	this.setDateDebut(dateDebut);
-			this.setDateFin(dateFin);
-			this.date=date;
+private int idSalle;
+private int idGroupe;
+private int id;
+private int idProffesseur;
+
+public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,int id,int idSalle,int idGroupe,int idProffesseur) {
+	  this.setDate(date);
+			this.setHeureFin(heureFin) ;
+			this.setHeureDebut(heureDebut);
+			this.setId(id);
+			this.setIdGroupe(idGroupe);
+			this.setIdSalle(idSalle);
+			this.setIdProffesseur(idProffesseur);
 }
-public LocalTime getDateDebut() {
-	return dateDebut;
+
+public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,int idSalle,int idGroupe,int idProffesseur) {
+	  this.setDate(date);
+			this.setHeureFin(heureFin) ;
+			this.setHeureDebut(heureDebut);
+			
+			this.setIdGroupe(idGroupe);
+			this.setIdSalle(idSalle);
+			this.setIdProffesseur(idProffesseur);
 }
-public void setDateDebut(LocalTime dateDebut) {
-	this.dateDebut = dateDebut;
+
+
+public LocalTime getHeureDebut() {
+	return heureDebut;
 }
-public LocalTime getDateFin() {
-	return dateFin;
+
+public void setHeureDebut(LocalTime heureDebut) {
+	this.heureDebut = heureDebut;
 }
-public void setDateFin(LocalTime dateFin) {
-	this.dateFin = dateFin;
+
+public LocalDate getDate() {
+	return date;
+}
+
+public void setDate(LocalDate date) {
+	this.date = date;
+}
+
+public LocalTime getHeureFin() {
+	return heureFin;
+}
+
+public void setHeureFin(LocalTime heureFin) {
+	this.heureFin = heureFin;
+}
+
+public int getIdSalle() {
+	return idSalle;
+}
+
+public void setIdSalle(int idSalle) {
+	this.idSalle = idSalle;
+}
+
+public int getIdGroupe() {
+	return idGroupe;
+}
+
+public void setIdGroupe(int idGroupe) {
+	this.idGroupe = idGroupe;
+}
+
+public int getId() {
+	return id;
+}
+
+public void setId(int id) {
+	this.id = id;
+}
+
+public int getIdProffesseur() {
+	return idProffesseur;
+}
+
+public void setIdProffesseur(int idProffesseur) {
+	this.idProffesseur = idProffesseur;
 }
 
 }

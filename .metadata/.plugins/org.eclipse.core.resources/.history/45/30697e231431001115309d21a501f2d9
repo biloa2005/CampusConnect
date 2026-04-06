@@ -1,0 +1,14 @@
+package com.school.dao;
+import java.sql.*;
+import com.school.model.*;
+import java.time.*;
+public class SeanceDao {
+//verifier le conflict de creation de seance
+	public boolean hasConflict(Seance s) throws SQLException{
+		String sql= "Select * FROM SEANCE WHERE " + "((heure_debut< ? AND heure_fin > ?)) AND id_Salle= ? OR id_prof= ? OR id_groupe=?";   
+	Connection con=ConnexionDao.getConnection();
+	PreparedStatement ps=con.prepareStatement(sql);
+	ps.setTime(1, s.getHeureFin());
+	ps.setTime(2,s.getHeureDebut() );
+	}
+}

@@ -78,9 +78,9 @@ public class ServletStudent extends HttpServlet {
 		String email=req.getParameter("email");
 		String filiere=req.getParameter("filiere");
 		int anneeEtude=Integer.parseInt(req.getParameter("anneeEtude"));
-		int id=Integer.parseInt(req.getParameter("id"));
+		
 		String password=req.getParameter("password");
-			Etudiant e= new Etudiant(matricule,statut,email,dateNaissance,nom,id,anneeEtude,filiere,prenom,password);
+			Etudiant e= new Etudiant(matricule,statut,email,dateNaissance,nom,anneeEtude,filiere,prenom,password);
 	try {
 		etudiantdao.insertStudent(e);
 		resp.sendRedirect("AjouterEtudiant.jsp");

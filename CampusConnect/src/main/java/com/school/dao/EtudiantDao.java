@@ -10,20 +10,20 @@ import com.school.model.*;
 public class EtudiantDao {
 	
 	//creer un n etudiant
-private static final String INSERT_STUDENT="INSERT INTO etudiant(id_etudiant,email,nom,prenom,date_naissance,matricule,motpasse,annee,statut,filiere) VALUES (?,?,?,?,?,?,?,?,?,?)";
+private static final String INSERT_STUDENT="INSERT INTO etudiant(email,nom,prenom,date_naissance,matricule,motpasse,annee,statut,filiere) VALUES (?,?,?,?,?,?,?,?,?)";
 public void insertStudent(Etudiant etudiant) throws SQLException{
 	Connection con= ConnexionDao.getConnection();
 	PreparedStatement stmt= con.prepareStatement(INSERT_STUDENT);
-	stmt.setInt(1, etudiant.getId());
-	stmt.setString(2, etudiant.getEmail());
-	stmt.setString(3, etudiant.getNom());
-	stmt.setString(4, etudiant.getPrenom());
-	stmt.setDate(5,java.sql.Date.valueOf(etudiant.getDateNaissance()));
-	stmt.setString(6, etudiant.getMatricule());
-	stmt.setString(7, etudiant.getPassword());
-	stmt.setInt(8,etudiant.getAnneeEtude() );
-	stmt.setString(9,etudiant.getStatut());
-	stmt.setString(10,etudiant.getFiliere());
+	
+	stmt.setString(1, etudiant.getEmail());
+	stmt.setString(2, etudiant.getNom());
+	stmt.setString(3, etudiant.getPrenom());
+	stmt.setDate(4,java.sql.Date.valueOf(etudiant.getDateNaissance()));
+	stmt.setString(5, etudiant.getMatricule());
+	stmt.setString(6, etudiant.getPassword());
+	stmt.setInt(7,etudiant.getAnneeEtude() );
+	stmt.setString(8,etudiant.getStatut());
+	stmt.setString(9,etudiant.getFiliere());
 	stmt.executeUpdate();
 	
 	
@@ -121,6 +121,37 @@ ps.executeUpdate();
 		error.printStackTrace();
 	}
 }
+
+
+public List <Etudiant> getListeEtudiantInscrit() {
+	List <Etudiant> liste= new ArrayList <>();
+	try {
+		String ALLINSCRIT="SELECT * FROM etudiant JOIN inscription ON etudiant.Id_etudiant=inscription.Id_etudiant ";
+		Connection con=ConnexionDao.getConnection();
+		Statement stmt=con.createStatement();
+		ResultSet rs=stmt.executeQuery(ALLINSCRIT);
+		while(rs.next()) {
+			Etudiant etudiant= new Etudiant(
+					rs.getString("matricule"),
+					rs.getString("statut"),
+					rs.getString("email"),
+					rs.getDate("date_naissance").toLocalDate(),
+					rs.getString("nom"),
+					rs.getInt("Id_etudiant"),
+					rs.getInt("annee"),
+					rs.getString("filiere"),
+					rs.getString("prenom"),
+					rs.getString("motpasse")
+					
+					);
+			liste.add(etudiant);
+		}
+	}catch(Exception e) {
+		e.printStackTrace();
+	}
+	return liste;
+}
+
 
 }
 

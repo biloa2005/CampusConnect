@@ -17,6 +17,15 @@ public Personne(String statut,String email,LocalDate dateNaissance,String nom,in
 	this.id=id;
 	this.statut=statut;
 }
+public Personne(String statut,String email,LocalDate dateNaissance,String nom,String prenom,String password) {
+	this.dateNaissance=dateNaissance;
+	this.email=email;
+	this.prenom=prenom;
+	this.password=password;
+	this.nom=nom;
+	
+	this.statut=statut;
+}
 
 public String getPassword() {
 	return password;	

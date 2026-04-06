@@ -18,6 +18,14 @@ public class Etudiant extends Personne {
 		this.setFiliere(filiere);
 		
 		}
+	public Etudiant(String matricule,String statut,String email,LocalDate dateNaissance,String nom,int anneeEtude,
+			String filiere,String prenom,String password){
+		super(statut,email,dateNaissance,nom,prenom,password);
+		this.setMatricule(matricule);
+		this.setAnneeEtude(anneeEtude);
+		this.setFiliere(filiere);
+		
+		}
 	public String getMatricule() {
 		return matricule;
 	}
