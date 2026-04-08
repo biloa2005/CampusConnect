@@ -70,11 +70,9 @@ public class ServletNote extends HttpServlet {
 			error.printStackTrace();
 			resp.getWriter().println("error:"+ error.getMessage());
 		}
-		System.out.println(idGroupe);
-		System.out.println(idEtudiant);
 		
-		System.out.println(coef);
 		
 	}
+	
 
 }

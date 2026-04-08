@@ -5,16 +5,39 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
+<!-- CSS externe -->
+    <link rel="stylesheet" href="css/enseignant.css">
+
 </head>
 <body>
-<h2>Liste des SALLES</h2>
+<div class="all">
+ <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">CampusConnect</h2>
+        <ul>
+            <li><a href="dashboardAdmin.jsp"> Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEtudiant">Etudiant</a></li>
+            
+            <li><a href="${pageContext.request.contextPath}/Servlet">Seances</a></li>
+            <li><a>groupe</a></li>
+            <li><a>inscription</a></li>
+            <li class="active">Salle</li>
+        </ul>
+    </aside> 
 
-<table border="1">
+       
+ 
+<!-- TABLE -->
+        <div class="table-container">
+        <button onclick="toggleForm()" class="new">Ajouter une nouvelle Salle</button>
+
+<table>
 <tr>
     <th>ID</th>
     <th>TYPE SALLE</th>
     <th>CAPACITE</th>
-    
+     <th>NOM SALLE</th>
    
 </tr>
 
@@ -30,6 +53,7 @@ if(liste != null){
     <td><%= e.getIdSalle() %></td>
     <td><%= e.getType() %></td>
     <td><%= e.getCapacite() %></td>
+    <td><%= e.getNomSalle() %></td>
        
 </tr>
 
@@ -47,6 +71,37 @@ if(liste != null){
 %>
 
 </table>
+</div>
+<!-- FORMULAIRE -->
+        <div id="productForm" class="form-container">
+            <div class="form-box">
+              <h1>Ajouter une nouvelle Salle</h1>
+<h3>
+<form method="post" action="ServletSalle">
+<input type="texte" placeholder="capaciter salle" required name="capaciter"/></br></br>
+<input type="texte" placeholder="nom salle" required name="nom"/></br></br>
+
+<select name="type" required>
+    <option value="Amphi theatre">Amphi theatre</option>
+    <option value="Salle de tp">Salle de tp</option>
+    <option value="Salle classique">Salle classique</option>
+</select></br></br>
+<button type="submit">VALIDER</button>
+</form>
+</h3>
+                             
+                               <button class="close-btn" onclick="toggleForm()">Fermer</button>
+            </div>
+       
+<!-- JS DIRECT DANS JSP -->
+<script>
+function toggleForm() {
+    let form = document.getElementById("productForm");
+    form.style.display = (form.style.display === "flex") ? "none" : "flex";
+}
+
+
+</script>
 
 </body>
 </html>

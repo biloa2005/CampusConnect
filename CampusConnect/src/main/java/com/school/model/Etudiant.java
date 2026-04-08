@@ -9,6 +9,7 @@ public class Etudiant extends Personne {
 	private int anneeEtude;
 	private String filiere;
 	private List <Cour> cours=new ArrayList<>();
+	
 	//constructeur nb:  n'est pas passer au constructeur
 	public Etudiant(String matricule,String statut,String email,LocalDate dateNaissance,String nom,int id,int anneeEtude,
 			String filiere,String prenom,String password){
@@ -26,6 +27,7 @@ public class Etudiant extends Personne {
 		this.setFiliere(filiere);
 		
 		}
+	
 	public String getMatricule() {
 		return matricule;
 	}

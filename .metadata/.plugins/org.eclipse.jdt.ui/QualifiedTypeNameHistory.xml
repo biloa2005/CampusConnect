@@ -6,4 +6,8 @@
     <fullyQualifiedTypeName name="java.sql.Statement"/>
     <fullyQualifiedTypeName name="com.school.dao.InscriptionDao"/>
     <fullyQualifiedTypeName name="com.school.dao.NoteDao"/>
+    <fullyQualifiedTypeName name="java.sql.ResultSet"/>
+    <fullyQualifiedTypeName name="com.school.model.MoyenneEtudiant"/>
+    <fullyQualifiedTypeName name="com.school.dao.MoyenneEtudiantDao"/>
+    <fullyQualifiedTypeName name="com.school.dao.ReleverNoteDao"/>
 </qualifiedTypeNameHistroy>

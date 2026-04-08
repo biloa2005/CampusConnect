@@ -53,6 +53,10 @@ public boolean ajouterSeance(Seance s) throws SQLException{
 	ps.setDate(6, java.sql.Date.valueOf(s.getDate()));
 return ps.executeUpdate() > 0;
 }
+
+//public List<Seance> afficherSeance(){
+	String sql="SELECT p.nom,";
+//}
 	}
 	
 

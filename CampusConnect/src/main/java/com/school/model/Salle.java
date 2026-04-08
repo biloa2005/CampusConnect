@@ -4,10 +4,18 @@ public class Salle {
 	private String idSalle;
 	private int capacite;
 	private String type;
-	public Salle(String type,int capacite, String idSalle) {
+	private String nomSalle;
+	public Salle(String type,int capacite, String nom) {
 		this.setCapacite(capacite);
 		this.setType(type);
 		this.setIdSalle(idSalle);
+	
+	}
+	public Salle(String type,int capacite, String idSalle,String nomSalle) {
+		this.setCapacite(capacite);
+		this.setType(type);
+		this.setIdSalle(idSalle);
+		this.nomSalle=nomSalle;
 	}
 	public String getIdSalle() {
 		return idSalle;
@@ -26,6 +34,12 @@ public class Salle {
 	}
 	public void setType(String type) {
 		this.type = type;
+	}
+	public String getNomSalle() {
+		return nomSalle;
+	}
+	public void setNomSalle(String nomSalle) {
+		this.nomSalle = nomSalle;
 	}
 
 }

@@ -45,12 +45,13 @@ public class ServletSalle extends HttpServlet {
 		
 		String type=req.getParameter("type");
 		int capaciter=Integer.parseInt(req.getParameter("capaciter"));
-		String id=req.getParameter("id");
-		Salle c=new Salle(type,capaciter,id);
+		
+		String nom=req.getParameter("nom");
+		Salle c=new Salle(type,capaciter,nom);
 		try {
 			
 			salledao.insertSalle(c);
-			resp.sendRedirect("addSalle.jsp");
+			resp.sendRedirect("ServletSalle");
 			
 		}catch(Exception e) {
 			e.printStackTrace();

@@ -4,13 +4,35 @@
 <html>
 <head>
 <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/enseignant.css">
 <title>Liste etudiants</title>
 </head>
 <body>
 
-<h2>Liste des etudiants</h2>
+<div class="all">
+ <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">CampusConnect</h2>
+        <ul>
+            <li><a href="dashboardAdmin.jsp" style="color:white,text-decoration:none">Dashboard</a></li>
+            <li><a href="" style="color:white,text-decoration:none">Enseignant</a></li>
+            <li class="active" style="color:white,text-decoration:none">Etudiant</li>
+            <li><a href="">Seances</a></li>
+            <li><a href="" style="color:white,text-decoration:none">groupe</a></li>
+            <li><a href="" style="color:white,text-decoration:none">inscription</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle" style="color:white,text-decoration:none">Salle</a></li>
+        
+        </ul>
+    </aside> 
 
-<table border="1">
+       
+ 
+<!-- TABLE -->
+        <div class="table-container">
+        <button onclick="toggleForm()" class="new">Ajouter un Etudiant</button>
+
+
+<table>
 <tr>
     <th>ID</th>
     <th>NOM</th>
@@ -58,6 +80,40 @@ if(liste != null){
 %>
 
 </table>
+</div>
+<!-- FORMULAIRE -->
+        <div id="productForm" class="form-container">
+            <div class="form-box">
+               <h1>Ajouter un nouvelle etudiant</h1>
+<h3>
+<form method="post" action="ServletStudent">
+<input type="text" placeholder="nom" name="name"/></br>
+<input type="text" placeholder="prenom" name="prenom"/></br>
+<input type="email" placeholder="email" name="email"/></br>
+<input type="text" placeholder="matricule" name="matricule"/></br>
+
+<input type="texte" placeholder="password" name="password"/></br>
+<input type="date" placeholder="dateNaissance" name="dateNaissance"/></br>
+<input type="text" placeholder="filiere" name="filiere"/></br>
+<input type="text" placeholder="annee academique" name="anneeEtude"/></br>
+<input type="text" placeholder="statut" name="statut"/></br>
+<button type="submit">VALIDER</button>
+</form>
+</h3>
+               
+                               <button class="close-btn" onclick="toggleForm()">Fermer</button>
+            </div>
+       
+<!-- JS DIRECT DANS JSP -->
+<script>
+function toggleForm() {
+    let form = document.getElementById("productForm");
+    form.style.display = (form.style.display === "flex") ? "none" : "flex";
+}
+
+
+</script>
+
 
 </body>
 </html>

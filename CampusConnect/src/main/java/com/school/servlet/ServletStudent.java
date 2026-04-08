@@ -83,7 +83,7 @@ public class ServletStudent extends HttpServlet {
 			Etudiant e= new Etudiant(matricule,statut,email,dateNaissance,nom,anneeEtude,filiere,prenom,password);
 	try {
 		etudiantdao.insertStudent(e);
-		resp.sendRedirect("AjouterEtudiant.jsp");
+		resp.sendRedirect("ServletStudent");
 		
 	}catch(Exception error){
 		error.printStackTrace();
