@@ -59,7 +59,7 @@ public class ServletEnseignant extends HttpServlet {
 			Enseignant e= new Enseignant(statut,email,dateNaissance,nom,departement,prenom,password,telephone);
 	try {
 		enseignantdao.insertEnseignant(e);
-		resp.sendRedirect("ajouterEnseignant.jsp");
+		resp.sendRedirect("ServletEnseignant");
 		
 	}catch(Exception error){
 		error.printStackTrace();

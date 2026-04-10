@@ -86,11 +86,14 @@ if(liste != null){
     <option value="Salle de tp">Salle de tp</option>
     <option value="Salle classique">Salle classique</option>
 </select></br></br>
+<div class="space">
 <button type="submit">VALIDER</button>
+<button class="close-btn" onclick="toggleForm()">Fermer</button>
+</div>
 </form>
 </h3>
                              
-                               <button class="close-btn" onclick="toggleForm()">Fermer</button>
+                               
             </div>
        
 <!-- JS DIRECT DANS JSP -->

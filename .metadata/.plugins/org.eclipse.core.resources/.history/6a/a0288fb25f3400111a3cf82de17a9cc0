@@ -1,0 +1,30 @@
+package com.school.dao;
+
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.school.model.Compteur;
+
+public class CompteurDao {
+	public Compteur getNbEnseignant(){
+		//List<Compteur> liste=new ArrayList<>();
+		Compteur co = null;
+		try {
+		Connection con=ConnexionDao.getConnection();
+		Statement stmt=con.createStatement();
+		String AFFICHE_NB="SELECT COUNT(*) AS nb FROM proffesseur";
+		ResultSet rs=stmt.executeQuery(AFFICHE_NB);
+		//while(rs.next()) {
+		 co=new Compteur(rs.getInt("nb"));
+		//liste.add(co);
+			
+		//}
+		}catch(Exception e) {
+			e.printStackTrace();
+			}
+		return co;
+		}
+}

@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/enseignant.css">
+    <link rel="stylesheet" href="css/style.css">
 <title>Liste etudiants</title>
 </head>
 <body>
@@ -15,7 +15,7 @@
         <h2 class="logo">CampusConnect</h2>
         <ul>
             <li><a href="dashboardAdmin.jsp" style="color:white,text-decoration:none">Dashboard</a></li>
-            <li><a href="" style="color:white,text-decoration:none">Enseignant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant" style="color:white,text-decoration:none">Enseignant</a></li>
             <li class="active" style="color:white,text-decoration:none">Etudiant</li>
             <li><a href="">Seances</a></li>
             <li><a href="" style="color:white,text-decoration:none">groupe</a></li>
@@ -30,10 +30,11 @@
 <!-- TABLE -->
         <div class="table-container">
         <button onclick="toggleForm()" class="new">Ajouter un Etudiant</button>
+<!-- <button id="monBouton">Liste etudiant</button> -->
 
-
+<div id="monContenu">
 <table>
-<tr>
+<tr class="tab">
     <th>ID</th>
     <th>NOM</th>
     <th>PRENOM</th>
@@ -44,6 +45,7 @@
     <th>ANNEE D'ETUDE</th>
     <th>STATUT</th>
     <th>MOT DE PASSE</th>
+   
 </tr>
 
 <%
@@ -64,6 +66,7 @@ if(liste != null){
     <td><%= e.getAnneeEtude() %></td>
     <td><%= e.getStatut() %></td>
     <td><%= e.getPassword() %></td>
+    
 </tr>
 
 <%
@@ -81,28 +84,38 @@ if(liste != null){
 
 </table>
 </div>
+</div>
 <!-- FORMULAIRE -->
         <div id="productForm" class="form-container">
             <div class="form-box">
                <h1>Ajouter un nouvelle etudiant</h1>
 <h3>
 <form method="post" action="ServletStudent">
-<input type="text" placeholder="nom" name="name"/></br>
-<input type="text" placeholder="prenom" name="prenom"/></br>
-<input type="email" placeholder="email" name="email"/></br>
-<input type="text" placeholder="matricule" name="matricule"/></br>
-
-<input type="texte" placeholder="password" name="password"/></br>
-<input type="date" placeholder="dateNaissance" name="dateNaissance"/></br>
-<input type="text" placeholder="filiere" name="filiere"/></br>
-<input type="text" placeholder="annee academique" name="anneeEtude"/></br>
+<div class="space">
+<input type="text" placeholder="nom" name="name" required/></br>
+<input type="text" placeholder="prenom" name="prenom" required/></br>
+</div>
+<div class="space">
+<input type="email" placeholder="email" name="email" required/></br>
+<input type="text" placeholder="matricule" name="matricule" required/></br>
+</div>
+<div class="space">
+<input type="texte" placeholder="password" name="password" required/></br>
+<input type="date" placeholder="dateNaissance" name="dateNaissance" required/></br>
+</div>
+<div class="space">
+<input type="text" placeholder="filiere" name="filiere" required/></br>
+<input type="text" placeholder="annee academique" name="anneeEtude" required/></br>
+</div>
+<div class="space">
+  <button class="close-btn" onclick="toggleForm()">Fermer</button>
+     
 <input type="text" placeholder="statut" name="statut"/></br>
 <button type="submit">VALIDER</button>
+</div>
 </form>
 </h3>
-               
-                               <button class="close-btn" onclick="toggleForm()">Fermer</button>
-            </div>
+       </div>
        
 <!-- JS DIRECT DANS JSP -->
 <script>
@@ -111,6 +124,20 @@ function toggleForm() {
     form.style.display = (form.style.display === "flex") ? "none" : "flex";
 }
 
+const bouton = document.getElementById('monBouton');
+const contenu = document.getElementById('monContenu');
+
+bouton.addEventListener('click', () => {
+  // On bascule la classe 'hidden'
+  contenu.classList.toggle('hidden');
+
+  // Optionnel : Changer le texte du bouton selon l'état
+  if (contenu.classList.contains('hidden')) {
+    bouton.textContent = "Afficher le texte";
+  } else {
+    bouton.textContent = "Masquer le texte";
+  }
+});
 
 </script>
 

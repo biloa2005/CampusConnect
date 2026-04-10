@@ -1,11 +1,14 @@
 package com.school.dao;
 import java.sql.*;
+import java.util.*;
 import com.school.model.*;
 import java.time.*;
 public class SeanceDao {
+//private static final int new ArrayList = 0;
+
 //verifier le conflict de creation de seance
 	public boolean hasConflict(Seance s) throws SQLException{
-		String sql= "Select * FROM SEANCE WHERE (date_seance= ? AND (heure_debut< ? AND heure_fin >?)) AND Id_Salle= ? OR Id_proffesseur= ? OR Id_groupe=?";   
+		String sql= "Select * FROM SEANCE WHERE (date_seance= ? AND (heure_debut< ? AND heure_fin >?)) AND Id_Salle= ? AND Id_proffesseur= ? AND Id_groupe=?";   
 	Connection con=ConnexionDao.getConnection();
 	PreparedStatement ps=con.prepareStatement(sql);
 	ps.setDate(1,java.sql.Date.valueOf(s.getDate()));
@@ -54,9 +57,33 @@ public boolean ajouterSeance(Seance s) throws SQLException{
 return ps.executeUpdate() > 0;
 }
 
-//public List<Seance> afficherSeance(){
-	String sql="SELECT p.nom,";
-//}
+public List<Seance> afficherSeance(){
+	
+List<Seance> liste=new ArrayList<>();
+try {
+String sqli="SELECT p.nom AS nomprof,i.nom AS nomsale,g.nom AS nomgroupe,heure_debut,heure_fin,date_seance From seance s JOIN proffesseur p ON p.Id_proffesseur=s.Id_proffesseur JOIN groupe g ON g.Id_groupe=s.Id_groupe JOIN salle i ON s.Id_salle=i.Id_salle";
+Connection con=ConnexionDao.getConnection();
+PreparedStatement ps=con.prepareStatement(sqli);
+
+ResultSet rs=ps.executeQuery();
+while(rs.next()) {
+Seance seance=new Seance(
+		rs.getTime("heure_debut").toLocalTime(),
+		rs.getTime("heure_fin").toLocalTime(),
+		rs.getDate("date_seance").toLocalDate(),
+		rs.getString("nomgroupe"),
+		rs.getString("nomprof"),
+		rs.getString("nomsale")
+		);
+liste.add(seance);
+}con.close();
+
+}catch(Exception e) {
+	e.printStackTrace();
+}
+return liste;
+}
+
 	}
 	
 

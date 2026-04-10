@@ -1,0 +1,120 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" import="java.util.*,com.school.model.Enseignant,com.school.model.Salle,com.school.model.Groupe,com.school.model.Seance"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Ajouter une nouvelle seance</h1>
+<h3>
+<form method="post" action="ServletSeance">
+<input type="date" placeholder="12/10/2021" name="date"/></br></br>
+
+<input type="time" placeholder="7:30" name="hDebut"/></br></br>
+<input type="time" placeholder="12:30" name="hFin"/></br></br>
+
+
+<select name="idSalle">
+<%
+List<Salle> liste = (List<Salle>) request.getAttribute("salles");
+
+if(liste != null){
+    for(Salle e : liste){
+%>
+
+<option value="<%=e.getIdSalle() %>"> <%=e.getType() %> </option>
+
+<%
+    }
+}
+%>
+</select> 
+
+
+<select name="idGroupe">
+<%
+List<Groupe> listeG = (List<Groupe>) request.getAttribute("groupes");
+
+if(listeG != null){
+    for(Groupe c : listeG){
+%>
+
+<option value="<%=c.getIdGroupe() %>"> <%=c.getNom() %> </option>
+
+<%
+    }
+}
+%>
+</select>
+
+
+<select name="idProf">
+<%
+List<Enseignant> listee = (List<Enseignant>) request.getAttribute("enseignants");
+
+if(listee != null){
+    for(Enseignant f : listee){
+%>
+
+<option value="<%=f.getId() %>"> <%=f.getNom() %> <%=f.getPrenom() %> </option>
+
+<%
+    }
+}
+%>
+</select></br></br>
+
+<button type="submit">VALIDER</button>
+</form>
+</h3>
+<p style="color:red"> ${message} </p>
+
+
+
+
+
+
+<table border=1>
+<tr class="tab" style="background:gray">
+    
+    <th>DEPARTEMENT</th>
+    <th>DATE D'EMBAUCHE</th>
+    <th>EMAIL</th>
+    <th>TELEPHONE</th>
+    <th>STATUT</th>
+    <th>MOT DE PASSE</th>
+</tr>
+
+<%
+List<Seance> listeS = (List<Seance>) request.getAttribute("seances");
+
+if(listeS != null){
+    for(Seance e : listeS){
+%>
+
+<tr class"tabl">
+    <td><%= e.getNomGroupe() %></td>
+    <td><%= e.getNomProf() %></td>
+    <td><%= e.getNomSalle() %></td>
+    <td><%= e.getDate() %></td>
+    <td><%= e.getHeureDebut() %></td>
+    <td><%= e.getHeureFin() %></td>
+    
+</tr>
+
+<%
+    }
+} else {
+%>
+
+<tr>
+    <td colspan="10">Aucun enseignant trouve</td>
+</tr>
+
+<%
+}
+%>
+</body>
+</html>

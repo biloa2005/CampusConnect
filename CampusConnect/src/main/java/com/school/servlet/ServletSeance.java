@@ -48,8 +48,13 @@ public class ServletSeance extends HttpServlet {
 		GroupeDao groupedao =new GroupeDao();
 		List <Groupe>listeG= groupedao.getAllGroupeCour();
 		req.setAttribute("groupes", listeG);
-		req.getRequestDispatcher("addseance.jsp").forward(req,resp);
 		
+		//liste DE SEANCE:
+		SeanceDao dao= new SeanceDao();
+		List<Seance> listeS=dao.afficherSeance();
+		req.setAttribute("seances", listeS);
+		req.getRequestDispatcher("addseance.jsp").forward(req,resp);
+		System.out.println(dao.afficherSeance().size());
 	
 		
 		
@@ -71,12 +76,13 @@ public class ServletSeance extends HttpServlet {
 		SeanceDao seancedao=new SeanceDao();
 		try {
 		boolean res=seancedao.ajouterSeance(s);
+		resp.sendRedirect("ServletSeance");
 		if(res) {
 		req.setAttribute("message","seances ajouter avec succes");
 		}else {
 			req.setAttribute("message","Erreur conflit capasite insuffisante");
 		}			
-		resp.sendRedirect("addseance.jsp");
+		resp.sendRedirect("ServletSeance");
 		}catch(Exception e) {
 			e.printStackTrace();
 			resp.getWriter().println("error:"+ e.getMessage());

@@ -18,8 +18,8 @@
         <h2 class="logo">CampusConnect</h2>
         <ul>
             <li><a href="dashboardAdmin.jsp"> Dashboard</a></li>
-            <li class="active">Enseignant</li>
-            <li><a href="${pageContext.request.contextPath}/ServletEtudiant">Etudiant</a></li>
+            <li class="active"> Enseignant</li>
+            <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
             
             <li><a>Seances</a></li>
             <li><a>groupe</a></li>
@@ -33,8 +33,8 @@
 <!-- TABLE -->
         <div class="table-container">
         <button onclick="toggleForm()" class="new">Ajouter un Enseignant</button>
-<table>
-<tr>
+<table >
+<tr class="tab" style="background:gray">
     <th>ID</th>
     <th>NOM</th>
     <th>PRENOM</th>
@@ -54,7 +54,7 @@ if(liste != null){
     for(Enseignant e : liste){
 %>
 
-<tr>
+<tr class"tabl">
     <td><%= e.getId() %></td>
     <td><%= e.getNom().toUpperCase() %></td>
     <td><%= e.getPrenom().toUpperCase() %></td>
@@ -63,7 +63,7 @@ if(liste != null){
     <td><%= e.getDateNaissance() %></td>
     <td><%= e.getEmail() %></td>
     <td><%= e.getTelephone() %></td>
-    <td><%= e.getPassword() %></td>
+    <td ><%= e.getPassword() %></td>
     <td><%= e.getPassword() %></td>
 </tr>
 
@@ -88,27 +88,38 @@ if(liste != null){
                 <h3>
 <form method="post" action="ServletEnseignant">
 <h1>Nouvelle Enseignant</h1></br>
+<div class="space">
 <input type="text" placeholder="nom" name="name" required/></br>
 <input type="text" placeholder="prenom" name="prenom" required/></br>
+</div>
+<div class="space">
 <input type="email" placeholder="email" name="email" required/></br>
 <input type="text" placeholder="numero telephone" name="telephone"  required/></br>
-
+</div>
+<div class="space">
 <input type="texte" placeholder="password" name="password" required/></br>
-<input type="date" placeholder="dateNaissance" name="dateNaissance" required/></br>
+<input type="date" placeholder="12/10/2026" name="dateNaissance" required/></br>
+</div>
+<div class="space">
 <input type="text" placeholder="departement" name="departement" required/></br>
 <input type="text" placeholder="annee academique" name="anneeEtude" required/></br>
+</div>
+<div class="cent">
 <select name="statut" required></br>
+</div>
 <option  value="permanant" >permanant</option>
 <option  value="vacataire" >vacataire</option>
 
 <select></br>
-
-
+</div>
+<div class="space">
 </br><button type="submit">VALIDER</button>
+<button class="close-btn" onclick="toggleForm()">Fermer</button>
+                </div>
 </form>
 </h3>
                 
-                <button class="close-btn" onclick="toggleForm()">Fermer</button>
+                
             </div>
        
 <!-- JS DIRECT DANS JSP -->

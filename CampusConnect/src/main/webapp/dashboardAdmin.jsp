@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8" %>
+    pageEncoding="UTF-8" import="com.school.model.Compteur,java.util.*"%>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -52,11 +52,62 @@
         </div>
 
         <!-- CARDS -->
-        <div class="cards">
-            <div class="card"><h3>Etudiant</h3><p class="value">201</p></div>
-            <div class="card"><h3>Professeur</h3><p class="value">36</p></div>
-            <div class="card"><h3>Groupe</h3><p class="value">4,890</p></div>
-            <div class="card"><h3>Revenue</h3><p class="value">$1352</p></div>
+       <div class="cards">
+            <div class="card">
+                <h3>PROFESSEUR</h3>
+                <p class="value">
+                <%
+                    List<Compteur> liste = (List<Compteur>) request.getAttribute("compteurs");
+                    if(liste != null && !liste.isEmpty()){
+                        for(Compteur e : liste){
+                %>
+                    <%= e.getNb() %>
+                <% 
+                        } // Fermeture du for
+                    } else { 
+                %>0
+                <% } // Fermeture du if %>
+                </p>
+            </div>
+            <div class="card"><h3>Etudiant</h3><p class="value">
+            <%
+                    List<Compteur> listee = (List<Compteur>) request.getAttribute("compteursE");
+                    if(listee != null && !liste.isEmpty()){
+                        for(Compteur e : listee){
+                %>
+                    <%= e.getNb() %>
+                <% 
+                        } // Fermeture du for
+                    } else { 
+                %>0
+                <% } // Fermeture du if %>
+            </p></div>
+            <div class="card"><h3>Cour</h3><p class="value">
+            <%
+                    List<Compteur> listec = (List<Compteur>) request.getAttribute("compteursC");
+                    if(listec != null && !liste.isEmpty()){
+                        for(Compteur e : listec){
+                %>
+                    <%= e.getNb() %>
+                <% 
+                        } // Fermeture du for
+                    } else { 
+                %>0
+                <% } // Fermeture du if %>
+            </p></div>
+            <div class="card"><h3>Seance</h3><p class="value">
+            <%
+                    List<Compteur> listes = (List<Compteur>) request.getAttribute("compteursS");
+                    if(listes != null && !liste.isEmpty()){
+                        for(Compteur e : listes){
+                %>
+                    <%= e.getNb() %>
+                <% 
+                        } // Fermeture du for
+                    } else { 
+                %>0
+                <% } // Fermeture du if %>
+            </p></div>
         </div>
 
        

@@ -34,7 +34,7 @@ public class ServletCour extends HttpServlet {
 		CourDao courdao =new CourDao();
 		List <Cour>liste= courdao.getAllCour();
 		req.setAttribute("cours", liste);
-		req.getRequestDispatcher("listecour.jsp").forward(req,resp);
+		req.getRequestDispatcher("AjouterCour.jsp").forward(req,resp);
 		
 	}
 
@@ -50,7 +50,7 @@ public class ServletCour extends HttpServlet {
 		try {
 			
 			courdao.insertCour(c);
-			resp.sendRedirect("AjouterCour.jsp");
+			resp.sendRedirect("ServletCour");
 			
 		}catch(Exception e) {
 			e.printStackTrace();
