@@ -24,11 +24,14 @@
             <li class="active">Dashboard</li>
             <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
-            <li>Seances</li>
-            <li>groupe</li>
-            <li>inscription</li>
+            <li><a href="${pageContext.request.contextPath}/ServletSeance">Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</li>
             <li><a href="${pageContext.request.contextPath}/ServletSalle">salle</a></li>
-            
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>
         </ul>
     </aside>
 

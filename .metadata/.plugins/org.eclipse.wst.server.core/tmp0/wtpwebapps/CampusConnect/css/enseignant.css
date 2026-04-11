@@ -99,6 +99,13 @@ body {
 table {
     width:100%;
     border-collapse:collapse;
+    width:100%;
+    max-with:600px;
+}
+table th, table td{
+	border:none;
+	padding:12px,8px;
+	text-align:center;
 }
 
 th {

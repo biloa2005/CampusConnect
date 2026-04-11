@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
- <link rel="stylesheet" href="css/enseignant.css">
+ <link rel="stylesheet" href="css/seance.css">
 
 </head>
 <body>
@@ -42,7 +42,10 @@
  
 <!-- TABLE -->
         <div class="table-container">
+        <div>
+          <div class=center>
         <button onclick="toggleForm()" class="new">Ajouter un nouvelle cour</button>
+        </div>
 <table border="1">
 <tr>
     <th>INTITULER</th>

@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
- <link rel="stylesheet" href="css/enseignant.css">
+ <link rel="stylesheet" href="css/seance.css">
 </head>
 <body>
 <div class="all">
@@ -13,14 +13,17 @@
     <aside class="sidebar">
         <h2 class="logo">CampusConnect</h2>
         <ul>
-            <li><a href="dashboardAdmin.jsp" style="color:white,text-decoration:none">Dashboard</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletEnseignant" style="color:white,text-decoration:none">Enseignant</a></li>
-            <li class="active" style="color:white,text-decoration:none">Etudiant</li>
-            <li><a href="">Seances</a></li>
-            <li><a href="" style="color:white,text-decoration:none">groupe</a></li>
-            <li><a href="" style="color:white,text-decoration:none">inscription</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletSalle" style="color:white,text-decoration:none">Salle</a></li>
-        
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet"> Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
+            <li class="active">Seances</li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle">salle</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>
         </ul>
     </aside> 
 
@@ -32,7 +35,10 @@
 
 <!-- TABLE -->
         <div class="table-container">
-        <button onclick="toggleForm()" class="new">Ajouter une nouvelle Seance</button>
+        <div>
+          <div class=center>
+<button onclick="toggleForm()" class="new">Ajouter une nouvelle Seance</button>        
+      </div>
 <table border=1>
 <tr class="tab" style="background:gray">
     <th>NOM GROUPE</th>
@@ -52,9 +58,9 @@ if(listeS != null){
 %>
 
 <tr class"tabl">
-    <td><%= e.getNomGroupe() %></td>
+    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getNomGroupe() %></td>
     <td><%= e.getNomProf().toUpperCase() %></td>
-    <td><%= e.getNomSalle() %></td>
+    <td ><%= e.getNomSalle() %></td>
     <td><%= e.getDate() %></td>
     <td><%= e.getHeureDebut() %></td>
     <td><%= e.getHeureFin() %></td>
@@ -70,6 +76,7 @@ if(listeS != null){
 %>
 
 </table>
+</div>
 </div>
 <!-- FORMULAIRE -->
         <div id="productForm" class="form-container">

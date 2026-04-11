@@ -20,3 +20,5 @@
 1775683651544	Encapsulate field 'nomSalle, ...'
 1775768043230	Encapsulate field 'nb, ...'
 1775768153764	Rename type 'compteurDao'
+1775860551615	Delete element
+1775860626345	Encapsulate field 'id, ...'

@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 <!-- CSS externe -->
-    <link rel="stylesheet" href="css/enseignant.css">
+    <link rel="stylesheet" href="css/seance.css">
 </head>
 <body>
 <%-- <h1>Ajouter un nouvelle groupe</h1>
@@ -61,14 +61,17 @@ if(listee != null){
     <aside class="sidebar">
         <h2 class="logo">CampusConnect</h2>
         <ul>
-            <li><a href="dashboardAdmin.jsp"> Dashboard</a></li>
-            <li class="active"> Enseignant</li>
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet"> Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
-            
-            <li><a>Seances</a></li>
-            <li><a>groupe</a></li>
-            <li><a>inscription</a></li>
-             <li><a href="${pageContext.request.contextPath}/ServletSalle">Salle</a></li>
+            <li ><a href="${pageContext.request.contextPath}/ServletSeance"> Seances</a></li>
+            <li class="active">groupe</li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle">salle</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>        
         </ul>
     </aside> 
 

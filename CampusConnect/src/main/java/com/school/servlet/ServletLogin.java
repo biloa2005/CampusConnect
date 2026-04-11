@@ -52,7 +52,7 @@ public class ServletLogin extends HttpServlet {
             switch (user.getRole()) {
 
                 case "ADMIN":
-                    response.sendRedirect("dashboardAdmin.jsp");
+                    response.sendRedirect("CompteurServlet");
                     break;
 
                 case "ENSEIGNANT":

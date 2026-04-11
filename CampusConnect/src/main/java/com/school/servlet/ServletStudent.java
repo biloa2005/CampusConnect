@@ -37,23 +37,7 @@ public class ServletStudent extends HttpServlet {
 		rd.forward(req, resp);
 		
 		//modifier un etudiant
-		String action=req.getParameter("action");
-		if(action==null) action="list";
-		switch(action) {
-		case "delete":
-			int idDelete=
-			Integer.parseInt(req.getParameter("id"));
-			etudiantdao.deleteEtudiant(idDelete);
-			resp.sendRedirect("etudiant");
-			break;
-			//cas modifier
-		case "edit":
-			int idEdit=Integer.parseInt(req.getParameter("id"));
-			Etudiant e= dao.getEtudiantById(idEdit);
-			req.setAttribute("etudiant", e);
-			req.getRequestDispatcher("edit.jsp");
-			rd.forward(req, resp);
-			break;
+	
 			//default://list
 				//List<Etudiant> liste= dao.getAllEtudiant();
 				//req.setAttribute("etudiants", liste);
@@ -61,7 +45,7 @@ public class ServletStudent extends HttpServlet {
 				//rd.forward(req, resp);
 				
 		
-		}
+		
 		
 		
 	}
@@ -70,25 +54,70 @@ public class ServletStudent extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		String nom=req.getParameter("name");
-		LocalDate dateNaissance=LocalDate.parse(req.getParameter("dateNaissance"));
-		String matricule=req.getParameter("matricule");
-		String statut=req.getParameter("statut");
-		String prenom=req.getParameter("prenom");
-		String email=req.getParameter("email");
-		String filiere=req.getParameter("filiere");
-		int anneeEtude=Integer.parseInt(req.getParameter("anneeEtude"));
-		
-		String password=req.getParameter("password");
-			Etudiant e= new Etudiant(matricule,statut,email,dateNaissance,nom,anneeEtude,filiere,prenom,password);
-	try {
-		etudiantdao.insertStudent(e);
-		resp.sendRedirect("ServletStudent");
-		
-	}catch(Exception error){
-		error.printStackTrace();
-		resp.getWriter().println("Erreur : " + error.getMessage());
-	}	
+//		String nom=req.getParameter("name");
+//		LocalDate dateNaissance=LocalDate.parse(req.getParameter("dateNaissance"));
+//		String matricule=req.getParameter("matricule");
+//		String statut=req.getParameter("statut");
+//		String prenom=req.getParameter("prenom");
+//		String email=req.getParameter("email");
+//		String filiere=req.getParameter("filiere");
+//		int anneeEtude=Integer.parseInt(req.getParameter("anneeEtude"));
+//		
+//		String password=req.getParameter("password");
+//			Etudiant e= new Etudiant(matricule,statut,email,dateNaissance,nom,anneeEtude,filiere,prenom,password);
+//	try {
+//		etudiantdao.insertStudent(e);
+//		resp.sendRedirect("ServletStudent");
+//		
+//	}catch(Exception error){
+//		error.printStackTrace();
+//		resp.getWriter().println("Erreur : " + error.getMessage());
+//	}	
+//	
+		String action = req.getParameter("action");
+
+	    if ("add".equals(action)) {
+	        // AJOUT
+	        String nom = req.getParameter("name");
+	        LocalDate dateNaissance = LocalDate.parse(req.getParameter("dateNaissance"));
+	        String matricule = req.getParameter("matricule");
+	        String statut = req.getParameter("statut");
+	        String prenom = req.getParameter("prenom");
+	        String email = req.getParameter("email");
+	        String filiere = req.getParameter("filiere");
+	        int anneeEtude = Integer.parseInt(req.getParameter("anneeEtude"));
+	        String password = req.getParameter("password");
+
+	        Etudiant e = new Etudiant(matricule, statut, email, dateNaissance, nom, anneeEtude, filiere, prenom, password);
+	        
+	        try {
+   		etudiantdao.insertStudent(e);
+    		
+  		
+    	}catch(Exception error){
+    		error.printStackTrace();
+    		resp.getWriter().println("Erreur : " + error.getMessage());
+    	}	
+	    //	
+	    } else if ("delete".equals(action)) {
+	        // SUPPRESSION
+	        int id = Integer.parseInt(req.getParameter("id"));
+	        CrudDao supdao = new CrudDao();
+	        try {
+	        	supdao.deleteEtudiant(id);
+	        		
+	      		
+	        	}catch(Exception error){
+	        		error.printStackTrace();
+	        		resp.getWriter().println("Erreur : " + error.getMessage());
+	        	}	
+	    }
+
+	    resp.sendRedirect("ServletStudent");
+	    System.out.println("ACTION = " + action);
+	    System.out.println("ID reçu = " + req.getParameter("id"));
+	
 	}
+	
 
 }

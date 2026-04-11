@@ -59,18 +59,7 @@ public List <Etudiant> getAllEtudiant(){
 	
 } 
 
-//suprimer un etudiant
-public void deleteEtudiant(int id) {
-	try(
-			Connection con= ConnexionDao.getConnection();
-			PreparedStatement ps=con.prepareStatement(("DELETE FROM etudiant WHERE id=?"));
-			){
-		ps.setInt(1, id);
-		ps.executeUpdate();
-	}catch(Exception e) {
-		e.printStackTrace();
-	}
-}
+
 //modification
 public Etudiant getEtudiantById(int id) {
 	Etudiant e =null;

@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 <!-- CSS externe -->
-    <link rel="stylesheet" href="css/enseignant.css">
+    <link rel="stylesheet" href="css/seance.css">
 
 </head>
 <body>
@@ -15,14 +15,17 @@
     <aside class="sidebar">
         <h2 class="logo">CampusConnect</h2>
         <ul>
-            <li><a href="dashboardAdmin.jsp"> Dashboard</a></li>
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet"> Dashboard</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletEtudiant">Etudiant</a></li>
-            
-            <li><a href="${pageContext.request.contextPath}/Servlet">Seances</a></li>
-            <li><a>groupe</a></li>
-            <li><a>inscription</a></li>
-            <li class="active">Salle</li>
+            <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
+            <li ><a href="${pageContext.request.contextPath}/ServletSeance"> Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</li>
+            <li class="active">salle</li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>        
         </ul>
     </aside> 
 
@@ -30,11 +33,13 @@
  
 <!-- TABLE -->
         <div class="table-container">
+        <div>
+          <div class=center>
         <button onclick="toggleForm()" class="new">Ajouter une nouvelle Salle</button>
-
-<table>
+ </div>
+<table border="1">
 <tr>
-    <th>ID</th>
+    <th style="background:rgb(128, 0, 255); border-radius:15px padding:10px ">ID</th>
     <th>TYPE SALLE</th>
     <th>CAPACITE</th>
      <th>NOM SALLE</th>

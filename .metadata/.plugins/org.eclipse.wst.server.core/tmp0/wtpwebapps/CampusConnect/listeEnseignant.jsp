@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <title>Liste Enseignant</title>
  <!-- CSS externe -->
-    <link rel="stylesheet" href="css/enseignant.css">
+    <link rel="stylesheet" href="css/seance.css">
 
 </head>
 <body>
@@ -17,14 +17,17 @@
     <aside class="sidebar">
         <h2 class="logo">CampusConnect</h2>
         <ul>
-            <li><a href="dashboardAdmin.jsp"> Dashboard</a></li>
-            <li class="active"> Enseignant</li>
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet"> Dashboard</a></li>
+            <li class="active">Enseignant</li>
             <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
-            
-            <li><a>Seances</a></li>
-            <li><a>groupe</a></li>
-            <li><a>inscription</a></li>
-             <li><a href="${pageContext.request.contextPath}/ServletSalle">Salle</a></li>
+            <li ><a href="${pageContext.request.contextPath}/ServletSeance"> Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle">salle</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>        
         </ul>
     </aside> 
 
@@ -32,13 +35,16 @@
  
 <!-- TABLE -->
         <div class="table-container">
+        <div>
+          <div class=center>
         <button onclick="toggleForm()" class="new">Ajouter un Enseignant</button>
+ </div>
 <table >
 <tr class="tab" style="background:gray">
     <th>ID</th>
     <th>NOM</th>
     <th>PRENOM</th>
-    <th>STATUT</th>
+    
     <th>DEPARTEMENT</th>
     <th>DATE D'EMBAUCHE</th>
     <th>EMAIL</th>
@@ -55,15 +61,15 @@ if(liste != null){
 %>
 
 <tr class"tabl">
-    <td><%= e.getId() %></td>
+    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getId() %></td>
     <td><%= e.getNom().toUpperCase() %></td>
     <td><%= e.getPrenom().toUpperCase() %></td>
-    <td><%= e.getStatut() %></td>
+   
     <td><%= e.getDepartement() %></td>
     <td><%= e.getDateNaissance() %></td>
     <td><%= e.getEmail() %></td>
     <td><%= e.getTelephone() %></td>
-    <td ><%= e.getPassword() %></td>
+    <td><%= e.getStatut() %></td>
     <td><%= e.getPassword() %></td>
 </tr>
 

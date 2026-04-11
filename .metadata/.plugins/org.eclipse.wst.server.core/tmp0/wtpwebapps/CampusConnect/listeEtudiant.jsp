@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/seance.css">
 <title>Liste etudiants</title>
 </head>
 <body>
@@ -14,14 +14,17 @@
     <aside class="sidebar">
         <h2 class="logo">CampusConnect</h2>
         <ul>
-            <li><a href="dashboardAdmin.jsp" style="color:white,text-decoration:none">Dashboard</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletEnseignant" style="color:white,text-decoration:none">Enseignant</a></li>
-            <li class="active" style="color:white,text-decoration:none">Etudiant</li>
-            <li><a href="">Seances</a></li>
-            <li><a href="" style="color:white,text-decoration:none">groupe</a></li>
-            <li><a href="" style="color:white,text-decoration:none">inscription</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletSalle" style="color:white,text-decoration:none">Salle</a></li>
-        
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet"> Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
+            <li class="active">Etudiant</li>
+            <li ><a href="${pageContext.request.contextPath}/ServletSeance"> Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle">salle</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>        
         </ul>
     </aside> 
 
@@ -29,7 +32,10 @@
  
 <!-- TABLE -->
         <div class="table-container">
+        <div>
+          <div class=center>
         <button onclick="toggleForm()" class="new">Ajouter un Etudiant</button>
+         </div>
 <!-- <button id="monBouton">Liste etudiant</button> -->
 
 <div id="monContenu">
@@ -56,7 +62,8 @@ if(liste != null){
 %>
 
 <tr>
-    <td><%= e.getId() %></td>
+
+    <%-- <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getId() %></td> --%>
     <td><%= e.getNom() %></td>
     <td><%= e.getPrenom() %></td>
     <td><%= e.getMatricule() %></td>
@@ -66,7 +73,13 @@ if(liste != null){
     <td><%= e.getAnneeEtude() %></td>
     <td><%= e.getStatut() %></td>
     <td><%= e.getPassword() %></td>
-    
+ <td>
+      <form method="post" action="${pageContext.request.contextPath}/ServletStudent">
+         <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="<%= e.getId() %>">
+            <button type="submit">Supprimer <%= e.getId() %></button>
+      </form>
+   </td>
 </tr>
 
 <%
@@ -91,6 +104,7 @@ if(liste != null){
                <h1>Ajouter un nouvelle etudiant</h1>
 <h3>
 <form method="post" action="ServletStudent">
+<input type="hidden" name="action" value="add">
 <div class="space">
 <input type="text" placeholder="nom" name="name" required/></br>
 <input type="text" placeholder="prenom" name="prenom" required/></br>
