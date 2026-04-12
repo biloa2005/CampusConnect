@@ -34,6 +34,10 @@ public class ServletInscription extends HttpServlet {
 		List <Cour>list= courdao.getAllCour();
 		req.setAttribute("cours", list);
 		
+		//liste Inscrit
+				InscriptionDao inscriptiondao =new InscriptionDao();
+				List <Inscription>listeI= inscriptiondao.getAllInscrit();
+				req.setAttribute("inscrits", listeI);
 		//liste groupe
 		GroupeDao groupedao =new GroupeDao();
 		List <Groupe>listeG= groupedao.getAllGroupeCour();
@@ -49,22 +53,18 @@ public class ServletInscription extends HttpServlet {
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		int idGroupe=Integer.parseInt(req.getParameter("id"));
 		int idEtudiant=Integer.parseInt(req.getParameter("idEtudiant"));
-		//int idInscription=Integer.parseInt(req.getParameter("idInscription"));
 		LocalDate date=LocalDate.parse(req.getParameter("date"));
 		Inscription inscription=new Inscription(date,idEtudiant,idGroupe);
 		 try {
-		        boolean succes = inscriptiondao.inscrire(inscription);
-		        if (succes) {
-		            resp.sendRedirect("ServletInscription?msg=success");
-		        } else {
-		            // Optionnel : renvoyer vers la page avec une erreur
-		            req.setAttribute("error", "Le groupe est complet !");
-		            doGet(req, resp); 
-		        }
+		       inscriptiondao.inscrire(inscription);
+		      
+		            resp.sendRedirect("ServletInscription");
+		    
 		    } catch (Exception e) {
 		        e.printStackTrace();
 		        resp.getWriter().println("error :" + e);
 		    }
+		 System.out.println(idGroupe);
 
 	}
 

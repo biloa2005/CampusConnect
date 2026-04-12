@@ -1,5 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8" import="java.util.*, com.school.model.Cour,com.school.model.Enseignant"%>
+    pageEncoding="UTF-8" import="java.util.*, com.school.model.Cour,com.school.model.Enseignant,com.school.model.Groupe"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -79,39 +79,34 @@ if(listee != null){
  
 <!-- TABLE -->
         <div class="table-container">
+       <div class=center>
+        <div>
         <button onclick="toggleForm()" class="new">Ajouter un Goupe</button>
-<%-- <table >
+</div>
+
+<table>
 <tr class="tab" style="background:gray">
-    <th>ID</th>
+    
     <th>NOM</th>
-    <th>PRENOM</th>
-    <th>STATUT</th>
-    <th>DEPARTEMENT</th>
-    <th>DATE D'EMBAUCHE</th>
-    <th>EMAIL</th>
-    <th>TELEPHONE</th>
-    <th>STATUT</th>
-    <th>MOT DE PASSE</th>
+    <th>Cour</th>
+    <th>Capaciter du groupe</th>
+    <th>NOM enseignant responsable</th>
+    
 </tr>
 
 <%
-List<Enseignant> liste = (List<Enseignant>) request.getAttribute("enseignants");
+List<Groupe> listeG = (List<Groupe>) request.getAttribute("groupes");
 
-if(liste != null){
-    for(Enseignant e : liste){
+if(listeG != null){
+    for(Groupe e : listeG){
 %>
 
-<tr class"tabl">
-    <td><%= e.getId() %></td>
-    <td><%= e.getNom().toUpperCase() %></td>
-    <td><%= e.getPrenom().toUpperCase() %></td>
-    <td><%= e.getStatut() %></td>
-    <td><%= e.getDepartement() %></td>
-    <td><%= e.getDateNaissance() %></td>
-    <td><%= e.getEmail() %></td>
-    <td><%= e.getTelephone() %></td>
-    <td ><%= e.getPassword() %></td>
-    <td><%= e.getPassword() %></td>
+<tr >
+<td><%= e.getNom()%></td>
+    <td><%= e.getNomCour() %></td>
+    <td><%= e.getCapaciteMax() %></td>
+  <td><%= e.getNomResponsable() %></td>
+   
 </tr>
 
 <%
@@ -128,7 +123,7 @@ if(liste != null){
 %>
 
 </table>
- --%>
+ 
  </div>
 <!-- FORMULAIRE -->
         <div id="productForm" class="form-container">

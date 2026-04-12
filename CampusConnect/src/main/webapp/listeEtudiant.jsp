@@ -40,7 +40,7 @@
 
 <div id="monContenu">
 <table>
-<tr class="tab">
+<tr>
     <th>ID</th>
     <th>NOM</th>
     <th>PRENOM</th>

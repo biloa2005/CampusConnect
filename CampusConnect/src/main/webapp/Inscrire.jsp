@@ -1,19 +1,19 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8" import="java.util.*,com.school.model.Etudiant,com.school.model.Cour,com.school.model.Groupe"%>
+    pageEncoding="UTF-8" import="java.util.*,com.school.model.Etudiant,com.school.model.Cour,com.school.model.Groupe,com.school.model.Inscription"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
  <!-- CSS externe -->
-    <link rel="stylesheet" href="css/enseignant.css">
+    <link rel="stylesheet" href="css/seance.css">
 
 </head>
 <body>
 <!-- debut -->
-<h1>inscrire</h1>
+
 <h3>
-<%-- <form method="post" action="ServletInscription">
+<%--  <form method="post" action="ServletInscription">
 <input type="date" placeholder="date" required name="date"/></br></br>
 
 
@@ -70,7 +70,7 @@ if(list != null){
 </form>
 </h3>
  --%><!-- fin -->
-
+ 
 
 <div class="all">
  <!-- SIDEBAR -->
@@ -95,39 +95,33 @@ if(list != null){
  
 <!-- TABLE -->
         <div class="table-container">
+        <div>
+        <div class="center">
         <button onclick="toggleForm()" class="new">Inscrire un eleve</button>
-<%-- <table >
+</div>
+<table>
 <tr class="tab" style="background:gray">
-    <th>ID</th>
+    
     <th>NOM</th>
     <th>PRENOM</th>
-    <th>STATUT</th>
-    <th>DEPARTEMENT</th>
-    <th>DATE D'EMBAUCHE</th>
-    <th>EMAIL</th>
-    <th>TELEPHONE</th>
-    <th>STATUT</th>
-    <th>MOT DE PASSE</th>
+    <th>GROUPE</th>
+    <th>DATE</th>
+    
 </tr>
 
 <%
-List<Enseignant> liste = (List<Enseignant>) request.getAttribute("enseignants");
+List<Inscription> listeI = (List<Inscription>) request.getAttribute("inscrits");
 
-if(liste != null){
-    for(Enseignant e : liste){
+if(listeI != null){
+    for(Inscription e : listeI){
 %>
 
-<tr class"tabl">
-    <td><%= e.getId() %></td>
-    <td><%= e.getNom().toUpperCase() %></td>
-    <td><%= e.getPrenom().toUpperCase() %></td>
-    <td><%= e.getStatut() %></td>
-    <td><%= e.getDepartement() %></td>
-    <td><%= e.getDateNaissance() %></td>
-    <td><%= e.getEmail() %></td>
-    <td><%= e.getTelephone() %></td>
-    <td ><%= e.getPassword() %></td>
-    <td><%= e.getPassword() %></td>
+<tr>
+    <td style="background:rgb(128, 0, 255); border-radius:26px padding:40px "><%= e.getNom()%></td>
+    <td><%= e.getPrenom() %></td>
+    <td><%= e.getNomGroupe() %></td>
+    <td><%= e.getDateInscription() %></td>
+    
 </tr>
 
 <%
@@ -145,7 +139,7 @@ if(liste != null){
 
 </table>
 </div>
- --%>
+ 
  <!-- FORMULAIRE -->
         <div id="productForm" class="form-container">
             <div class="form-box">
@@ -188,22 +182,7 @@ if(listeG != null){
 %>
 </select>
 
-<label>Cour: </label>
-<select name="" required>
-<%
-List<Cour> list = (List<Cour>) request.getAttribute("cours");
 
-if(list != null){
-    for(Cour f : list){
-%>
-
-<option value="<%=f.getCode() %>"> <%=f.getIntituler() %> </option>
-
-<%
-    }
-}
-%>
-</select> 
 
 <div class="space">
 </br><button type="submit">VALIDER</button>

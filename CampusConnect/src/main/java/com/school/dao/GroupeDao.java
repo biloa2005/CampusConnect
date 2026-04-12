@@ -28,17 +28,17 @@ public boolean ajouterGroupe (Groupe groupe) throws SQLException {
 public List <Groupe> getAllGroupeCour() {
 	List <Groupe> liste= new ArrayList <>();
 	try {
-		String allGroupe="SELECT * FROM groupe JOIN cour ON groupe.code_cour=cour.code_cour";
+		String allGroupe="SELECT * FROM groupe JOIN cour ON groupe.code_cour=cour.code_cour join proffesseur on proffesseur.Id_proffesseur=groupe.Id_proffesseur";
 		Connection con=ConnexionDao.getConnection();
 		Statement stmt=con.createStatement();
 		ResultSet rs=stmt.executeQuery(allGroupe);
 		while(rs.next()) {
 			Groupe groupe= new Groupe(
-					rs.getInt("Id_groupe"),
+					
 					rs.getInt("capacite_max"),
-					rs.getInt("code_cour"),
-					rs.getInt("Id_proffesseur"),
-					rs.getString("nom")
+					rs.getString("groupe.nom"),
+					rs.getString("proffesseur.nom"),
+					rs.getString("intituler")
 					);
 			liste.add(groupe);
 		}

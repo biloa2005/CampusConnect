@@ -37,8 +37,14 @@ public class ServletGroupe extends HttpServlet {
 		
 		List<Enseignant> listee=enseignantdao.allEnseignant();
 		req.setAttribute("enseignants", listee);
-		RequestDispatcher rd=req.getRequestDispatcher("addGroupe.jsp");
-		rd.forward(req, resp);
+		
+		//liste groupe
+				GroupeDao groupedao =new GroupeDao();
+				List <Groupe>listeG= groupedao.getAllGroupeCour();
+				req.setAttribute("groupes", listeG);
+				RequestDispatcher rd=req.getRequestDispatcher("addGroupe.jsp");
+				rd.forward(req, resp);
+				
 	}
 
 	/**

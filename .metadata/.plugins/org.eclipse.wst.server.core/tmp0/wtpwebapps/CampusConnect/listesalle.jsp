@@ -21,7 +21,7 @@
             <li ><a href="${pageContext.request.contextPath}/ServletSeance"> Seances</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</li>
             <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</li>
-            <li class="active">salle</li>
+            <li class="active"><span  style="color: white"> salle</span></li>
             <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
         <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
@@ -39,7 +39,7 @@
  </div>
 <table border="1">
 <tr>
-    <th style="background:rgb(128, 0, 255); border-radius:15px padding:10px ">ID</th>
+    <th >ID</th>
     <th>TYPE SALLE</th>
     <th>CAPACITE</th>
      <th>NOM SALLE</th>
@@ -55,7 +55,7 @@ if(liste != null){
 
 <tr>
     
-    <td><%= e.getIdSalle() %></td>
+    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getIdSalle() %></td>
     <td><%= e.getType() %></td>
     <td><%= e.getCapacite() %></td>
     <td><%= e.getNomSalle() %></td>

@@ -1,108 +1,30 @@
-1:33:37 Tab12 StartNav199 #typed
-1:33:37 Tab12 FinishNav199
-1:33:37 Tab12 PageLoad
-1:35:43 Tab8 StartNav200 #typed
-1:35:43 Tab8 FinishNav200
-1:35:43 Tab8 PageLoad
-1:35:46 Tab8 StartNav201 #typed
-1:35:46 Tab8 FinishNav201
-1:35:46 Tab8 PageLoad
-1:35:48 Tab8 StartNav202 #typed
-1:35:48 Tab8 FinishNav202
-1:35:48 Tab8 PageLoad
-1:35:51 Tab8 StartNav203 #typed
-1:35:51 Tab8 FinishNav203
-1:35:51 Tab8 PageLoad
-1:37:26 Tab12 StartNav204 #typed
-1:37:26 Tab12 FinishNav204
-1:37:26 Tab12 PageLoad
-1:37:29 Tab12 StartNav205 #typed
-1:37:29 Tab12 FinishNav205
-1:37:29 Tab12 PageLoad
-1:37:31 Tab12 StartNav206 #typed
-1:37:31 Tab12 FinishNav206
-1:37:31 Tab12 PageLoad
-1:38:10 Tab12 StartNav207 #typed
-1:38:10 Tab12 FinishNav207
-1:38:10 Tab12 PageLoad
-1:38:30 Tab12 StartNav208 #typed
-1:38:30 Tab12 FinishNav208
-1:38:30 Tab12 PageLoad
-1:38:57 Tab12 StartNav209 #typed
-1:38:57 Tab12 FinishNav209
-1:38:57 Tab12 PageLoad
-1:39:30 Tab8 StartNav210 #typed
-1:39:30 Tab8 FinishNav210
-1:39:30 Tab8 PageLoad
-1:39:31 Tab8 StartNav211 #typed
-1:39:31 Tab8 FinishNav211
-1:39:31 Tab8 PageLoad
-1:39:55 Tab8 StartNav212 #typed
-1:39:55 Tab8 FinishNav212
-1:39:55 Tab8 PageLoad
-1:40:00 Tab8 StartNav213 #typed
-1:40:00 Tab8 FinishNav213
-1:40:00 Tab8 PageLoad
-1:40:03 Tab8 StartNav214 #typed
-1:40:03 Tab8 FinishNav214
-1:40:03 Tab8 PageLoad
-1:40:10 Tab8 StartNav215 #typed
-1:40:10 Tab8 FinishNav215
-1:40:10 Tab8 PageLoad
-1:40:12 Tab8 StartNav216 #typed
-1:40:12 Tab8 FinishNav216
-1:40:12 Tab8 PageLoad
-1:40:15 Tab8 StartNav217 #typed
-1:40:15 Tab8 FinishNav217
-1:40:15 Tab8 PageLoad
-1:40:30 Tab8 StartNav218 #typed
-1:40:30 Tab8 FinishNav218
-1:40:30 Tab8 PageLoad
-1:41:17 Tab8 StartNav219 #typed
-1:41:17 Tab8 FinishNav219
-1:41:17 Tab8 PageLoad
-1:44:40 Tab8 StartNav220 #typed
-1:44:40 Tab8 FinishNav220
-1:44:40 Tab8 PageLoad
-1:44:43 Tab8 StartNav221 #typed
-1:44:43 Tab8 FinishNav221
-1:44:43 Tab8 PageLoad
-1:44:44 Tab8 StartNav222 #typed
-1:44:44 Tab8 FinishNav222
-1:44:44 Tab8 PageLoad
-2:11:29 Tab8 StartNav223 #typed
-2:11:29 Tab8 FinishNav223
-2:11:29 Tab8 PageLoad
-2:11:44 Tab12 StartNav224 #typed
-2:11:44 Tab12 FinishNav224
-2:11:44 Tab12 PageLoad
-2:13:24 Tab12 StartNav225 #typed
-2:13:24 Tab12 FinishNav225
-2:13:24 Tab12 PageLoad
-2:13:27 Tab12 StartNav226 #typed
-2:13:27 Tab12 FinishNav226
-2:13:27 Tab12 PageLoad
-2:13:34 Tab8 StartNav227 #typed
-2:13:34 Tab8 FinishNav227
-2:13:34 Tab8 PageLoad
-2:13:36 Tab8 StartNav228 #typed
-2:13:36 Tab8 FinishNav228
-2:13:36 Tab8 PageLoad
-2:13:36 Tab8 StartNav229 #typed
-2:13:36 Tab8 FinishNav229
-2:13:36 Tab8 PageLoad
-2:13:37 Tab8 StartNav230 #typed
-2:13:37 Tab8 FinishNav230
-2:13:37 Tab8 PageLoad
-2:13:41 Tab8 StartNav231 #typed
-2:13:41 Tab8 FinishNav231
-2:13:41 Tab8 PageLoad
-2:13:42 Tab8 StartNav232 #typed
-2:13:42 Tab8 FinishNav232
-2:13:42 Tab8 PageLoad
-2:13:44 Tab8 StartNav233 #typed
-2:13:44 Tab8 FinishNav233
-2:13:44 Tab8 PageLoad
-2:13:45 Tab8 StartNav234 #typed
-2:13:45 Tab8 FinishNav234
-2:13:45 Tab8 PageLoad
+4:26:43 Microsoft.Shutdown.TabStripModel.CloseTabs
+4:26:43 Microsoft.Shutdown.TabStripModel.CloseTabs_EdgeBeforeClosingAllTabs
+4:26:43 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl
+4:26:43 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_TabClosable
+4:26:43 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosingAll
+4:26:43 Microsoft.Shutdown.TabStripModel.CloseWebContentses
+4:26:43 Microsoft.Shutdown.TabStripModel.CloseWebContentses_FastShutdown
+4:26:43 Microsoft.Shutdown.TabStripModel.ShouldRunUnloadListenerBeforeClosing_false
+4:26:43 Tab32 RenderProcessGone
+4:26:43 Microsoft.UnloadController.ClearUnloadState
+4:26:43 Microsoft.Shutdown.TabStripModel.RunUnloadListenerBeforeClosing_false
+4:26:43 Microsoft.Shutdown.TabStripModel.InternalCloseTabsImpl_ClosedAll
+4:26:43 Microsoft.Shutdown.TabStripModel.SendDetachWebContentsNotifications
+4:26:43 Microsoft.UnloadController.ClearUnloadState
+4:26:43 Browser32 Close Tab32 at 0
+4:26:43 Tab32 WebContentsDestroyed
+4:26:43 Microsoft.UnloadController.TabStripEmpty
+4:26:43 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+4:26:43 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+4:26:43 Microsoft.Shutdown.OnWindowClosing
+4:26:43 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+4:26:43 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+4:26:43 Microsoft.Shutdown.OnWindowClosing_MaybeClearBrowsingDataOnExit
+4:26:43 Microsoft.Shutdown.OnWindowClosing_ClearBrowsingDataOnExitNotInProgress
+4:26:43 Microsoft.Shutdown.OnWindowClosingPostClearBrowsingData_NoBrowsingDataCleared
+4:26:43 Widget Closed: BrowserWidget
+4:26:43 Microsoft.UnloadController.HasCompletedUnloadProcessing_True
+4:26:43 Microsoft.Shutdown.OnWindowClosing
+4:26:43 Microsoft.Shutdown.OnWindowClosing_DeleteScheduled
+4:26:43 Microsoft.Browser_Removed

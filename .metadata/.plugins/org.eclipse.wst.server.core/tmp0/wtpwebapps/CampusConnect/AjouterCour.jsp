@@ -27,14 +27,17 @@
     <aside class="sidebar">
         <h2 class="logo">CampusConnect</h2>
         <ul>
-            <li><a href="dashboardAdmin.jsp"> Dashboard</a></li>
-            <li class="active"> Enseignant</li>
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet"> Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
-            
-            <li><a>Seances</a></li>
-            <li><a>groupe</a></li>
-            <li><a>inscription</a></li>
-             <li><a href="${pageContext.request.contextPath}/ServletSalle">Salle</a></li>
+            <li ><a href="${pageContext.request.contextPath}/ServletSeance"> Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">groupe</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">inscription</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle">salle</li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
+        <li class="active">cour</a></li>
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>  
         </ul>
     </aside> 
 
@@ -64,7 +67,7 @@ if(liste != null){
 
 <tr>
     
-    <td><%= e.getIntituler() %></td>
+    <td style="background:rgb(128, 0, 255); border-radius:26px padding:40px "><%= e.getIntituler() %></td>
     <td><%= e.getDescription() %></td>
     <td><%= e.getHeure() %> heure</td>
     <td><%= e.getCode() %></td>

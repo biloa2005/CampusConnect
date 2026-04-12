@@ -11,10 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-import com.school.dao.MoyenneEtudiantDao;
-import com.school.dao.ReleverNoteDao;
-import com.school.model.MoyenneEtudiant;
-
 /**
  * Servlet implementation class ServletReleverNote
  */
@@ -35,11 +31,23 @@ public class ServletReleverNote extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		ReleverNoteDao relever= new ReleverNoteDao();
-		List<ReleverNote> liste=relever.afficherRelever();
-		System.out.println("TAILLE LISTE = " + liste.size());
-		req.setAttribute("relever", liste);
-		RequestDispatcher rd=req.getRequestDispatcher("relever.jsp");
-		rd.forward(req, resp);
+		List<ReleverNote> lister=relever.afficherRelever();
+		System.out.println("TAILLE LISTE = " + lister.size());
+		req.setAttribute("relever", lister);
+		
+		
+		//afficher etudiant
+				EtudiantDao dao= new EtudiantDao();
+				List<Etudiant> liste=dao.getListeEtudiantInscrit();
+				req.setAttribute("etudiants", liste);
+				
+			
+				//afficher groupe
+				GroupeDao groupedao =new GroupeDao();
+				List <Groupe>listeG= groupedao.getAllGroupeCour();
+				req.setAttribute("groupes", listeG);
+				req.getRequestDispatcher("relever.jsp").forward(req,resp);
+				
 
 	}
 

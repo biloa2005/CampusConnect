@@ -22,3 +22,9 @@
 1775768153764	Rename type 'compteurDao'
 1775860551615	Delete element
 1775860626345	Encapsulate field 'id, ...'
+1775943606381	Encapsulate field 'nomGroupe, ...'
+1775943613317	Encapsulate field 'nomResponsable, ...'
+1775943641711	Encapsulate field 'nomCour, ...'
+1775947924919	Encapsulate field 'nom, ...'
+1775947933406	Encapsulate field 'prenom, ...'
+1775947941586	Encapsulate field 'nomGroupe, ...'

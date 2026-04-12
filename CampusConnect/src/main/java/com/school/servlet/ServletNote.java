@@ -47,7 +47,7 @@ public class ServletNote extends HttpServlet {
 		GroupeDao groupedao =new GroupeDao();
 		List <Groupe>listeG= groupedao.getAllGroupeCour();
 		req.setAttribute("groupes", listeG);
-		req.getRequestDispatcher("addNote.jsp").forward(req,resp);
+		req.getRequestDispatcher("relever.jsp").forward(req,resp);
 		
 		
 		
