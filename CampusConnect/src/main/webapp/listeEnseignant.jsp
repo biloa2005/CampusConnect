@@ -40,7 +40,7 @@
         <button onclick="toggleForm()" class="new">Ajouter un Enseignant</button>
  </div>
 <table >
-<tr style="background:gray">
+<tr style="background-color: rgb(128, 0, 255)">
     <th>ID</th>
     <th>NOM</th>
     <th>PRENOM</th>
@@ -61,7 +61,7 @@ if(liste != null){
 %>
 
 <tr>
-    <td style="background:rgb(128, 0, 255); border-radius:26px padding:40px "> <%= e.getId() %></td>
+    <td> <%= e.getId() %></td>
     <td><%= e.getNom().toUpperCase() %></td>
     <td><%= e.getPrenom().toUpperCase() %></td>
    

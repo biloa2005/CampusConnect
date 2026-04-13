@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 public class InscriptionDao {
 private final static String INSCRIRE_ETUDIANT="INSERT INTO inscription (date_inscription,Id_etudiant,Id_groupe) VALUES (?,?,?)";
+//verifie que le groupe est pas plein
 public boolean estGroupePlein(int idGroupe) throws SQLException {
     String sql = "SELECT (SELECT COUNT(*) FROM inscription WHERE Id_groupe = ?) AS inscrits, " +
                  "       (SELECT capacite_max FROM groupe WHERE Id_groupe = ?) AS max";
@@ -23,30 +24,31 @@ public boolean estGroupePlein(int idGroupe) throws SQLException {
             }
         }
     }
- //ERREUR   
+ 
     return false;
 }
 
 //  inscrire 
-public  void inscrire(Inscription inscription) {
-    try (Connection con = ConnexionDao.getConnection();
-         PreparedStatement ps = con.prepareStatement(INSCRIRE_ETUDIANT)) {
-        
-        // Vérification avant insertion
-    	// if (estGroupePlein(inscription.getId_groupe())) {
-    	////    return false; 
-    	// }
+public boolean inscrireEleve(Inscription inscription){
+	try {
+        // 1. Vérifier d'abord si le groupe est plein
+        if (estGroupePlein(inscription.getId_groupe())) {
+            System.out.println("Erreur : Le groupe est complet.");
+            return false;
+        }
 
-       
+    try(Connection con = ConnexionDao.getConnection();
+            PreparedStatement ps = con.prepareStatement(INSCRIRE_ETUDIANT)){
+    	
+    	
         ps.setDate(1, java.sql.Date.valueOf(inscription.getDateInscription()));
         ps.setInt(2, inscription.getId_etudiant());
         ps.setInt(3, inscription.getId_groupe());
+       return  ps.executeUpdate()>0;
         
-        ps.executeUpdate();
-        
-    } catch (Exception error) {
+    }} catch (Exception error) {
         error.printStackTrace();
-        
+         return false;
     }
     
 }
@@ -73,5 +75,6 @@ public List <Inscription> getAllInscrit() {
 	}
 	return liste;
 }
+
 
 }

@@ -38,7 +38,8 @@ public List <Groupe> getAllGroupeCour() {
 					rs.getInt("capacite_max"),
 					rs.getString("groupe.nom"),
 					rs.getString("proffesseur.nom"),
-					rs.getString("intituler")
+					rs.getString("intituler"),
+					rs.getInt("Id_groupe")
 					);
 			liste.add(groupe);
 		}
@@ -59,8 +60,9 @@ public List <Groupe> getAllGroupeCour() {
 		ResultSet rs=ps.executeQuery();
 if(rs.next()){
 	return rs.getInt("Id_groupe") < rs.getInt("Id_groupe")+1;
-}		
-return false;
+	
+}else {		
+return false;}
 }
 
 }

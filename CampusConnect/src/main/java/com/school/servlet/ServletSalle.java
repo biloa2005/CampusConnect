@@ -45,7 +45,6 @@ public class ServletSalle extends HttpServlet {
 		
 		String type=req.getParameter("type");
 		int capaciter=Integer.parseInt(req.getParameter("capaciter"));
-		
 		String nom=req.getParameter("nom");
 		Salle c=new Salle(type,capaciter,nom);
 		try {
@@ -57,6 +56,7 @@ public class ServletSalle extends HttpServlet {
 			e.printStackTrace();
 			resp.getWriter().println("Error:" + e.getMessage());
 		}
+		 System.out.println(nom);
 	}
 
 }

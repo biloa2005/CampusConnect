@@ -18,9 +18,9 @@ public Inscription(LocalDate dateInscription, int id_inscription,int id_etudiant
  
 }
  
-public Inscription(LocalDate dateInscription, int id_etudiant,int id_groupe){
-	 this.setDateInscription(dateInscription);
-	 this.setId_inscription(id_inscription);
+public Inscription(LocalDate date_Inscription, int id_etudiant,int id_groupe){
+	 this.setDateInscription(date_Inscription);
+	 this.id_etudiant=id_etudiant;
 	 
 	 this.setId_groupe(id_groupe);
 	 

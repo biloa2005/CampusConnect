@@ -5,10 +5,11 @@ public class Salle {
 	private int capacite;
 	private String type;
 	private String nomSalle;
-	public Salle(String type,int capacite, String nom) {
+	public Salle(String type,int capacite, String nomSalle) {
 		this.setCapacite(capacite);
 		this.setType(type);
 		this.setIdSalle(idSalle);
+		this.nomSalle=nomSalle;
 	
 	}
 	public Salle(String type,int capacite, String idSalle,String nomSalle) {

@@ -1,0 +1,62 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" import="java.util.*,com.school.model.Enseignant,com.school.model.Salle,com.school.model.Groupe,com.school.model.Seance"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<link rel="stylesheet" href="enseignant/css/seanc.css">
+</head>
+<body>
+<header>
+<!-- navbar -->
+<div class=navbar>
+<h1>CAMPUS CONNECT</h1>
+<ul>
+<a href="enseignant/accueil.jsp"> <li>Accueil</li></a>
+<a> <li>Seance</li></a>
+<a> <li>Note</li></a>
+<a> <li>Moyenne Etudiant</li></a>
+</ul>
+</div>
+</header>
+<!-- heroes -->
+<!-- grille seance -->
+  <%
+List<Seance> listeS = (List<Seance>) request.getAttribute("seances");
+
+if(listeS != null){
+    for(Seance e : listeS){
+%>
+
+<div class="cards">
+<div class="card">         
+
+    <p><span class=prog> NOM GROUPE: </br></br></span><%=e.getNomGroupe() %> </p>
+    <p><span class=prog> NOM PROFESSEUR </br></br></span> <%= e.getNomProf().toUpperCase() %></p>
+    <p><span class=prog> NOM SALLE:  </br></span> <%= e.getNomSalle() %></p>
+    <p><span class=prog> DATE:  </br></br></span> <%= e.getDate() %></p>
+    <p><span class=prog> HEURE DE DEBUT: </br></br> </span><%= e.getHeureDebut() %></p>
+    <p><span class=prog> Heure DE FIN </br></br> </span><%= e.getHeureFin() %></p>
+    
+</div>
+<%
+    }
+    }else {
+%>
+<div class="card">
+pas de seances
+</div>
+<%
+}
+%>
+           
+           </div>
+        
+
+       
+
+
+</body>
+</html>

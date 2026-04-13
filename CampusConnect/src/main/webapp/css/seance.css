@@ -240,3 +240,6 @@ ul li a{
 center{
 	transform:translateX(80%)
 }
+table tr th{
+	background-color: rgb(128, 0, 255);
+}

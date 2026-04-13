@@ -55,9 +55,10 @@ public class ServletInscription extends HttpServlet {
 		int idEtudiant=Integer.parseInt(req.getParameter("idEtudiant"));
 		LocalDate date=LocalDate.parse(req.getParameter("date"));
 		Inscription inscription=new Inscription(date,idEtudiant,idGroupe);
+		
 		 try {
-		       inscriptiondao.inscrire(inscription);
-		      
+		     boolean rs=  inscriptiondao.inscrireEleve(inscription);
+		       
 		            resp.sendRedirect("ServletInscription");
 		    
 		    } catch (Exception e) {
@@ -65,6 +66,8 @@ public class ServletInscription extends HttpServlet {
 		        resp.getWriter().println("error :" + e);
 		    }
 		 System.out.println(idGroupe);
+	 System.out.println(idEtudiant);
+		 System.out.println(date);
 
 	}
 

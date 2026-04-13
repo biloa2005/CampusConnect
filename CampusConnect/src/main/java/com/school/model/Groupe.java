@@ -17,11 +17,12 @@ public class Groupe {
 	this.setCour(cour);
 	}
 	//constructeur pour afficher un etudiant
-	public Groupe(int capaciteMax,String nom,String nomResponsable,String nomCour){
+	public Groupe(int capaciteMax,String nom,String nomResponsable,String nomCour,int idGroupe){
 		this.setCapaciteMax(capaciteMax);
 		this.setNom(nom);
 		this.nomResponsable=nomResponsable;
 		this.nomCour=nomCour;
+		this.idGroupe=idGroupe;
 	}
 	public int getIdGroupe() {
 		return idGroupe;

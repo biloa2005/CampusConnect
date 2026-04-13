@@ -10,67 +10,6 @@
 
 </head>
 <body>
-<!-- debut -->
-
-<h3>
-<%--  <form method="post" action="ServletInscription">
-<input type="date" placeholder="date" required name="date"/></br></br>
-
-
-<select name="idEtudiant">
-<%
-List<Etudiant> liste = (List<Etudiant>) request.getAttribute("etudiants");
-
-if(liste != null){
-    for(Etudiant e : liste){
-%>
-
-<option value="<%=e.getId() %>"> <%=e.getNom() %> </option>
-
-<%
-    }
-}
-%>
-</select> 
-
-
-<select name="id">
-<%
-List<Groupe> listeG = (List<Groupe>) request.getAttribute("groupes");
-
-if(listeG != null){
-    for(Groupe c : listeG){
-%>
-
-<option value="<%=c.getIdGroupe() %>"> <%=c.getNom() %> </option>
-
-<%
-    }
-}
-%>
-</select>
-
-
-<select name="">
-<%
-List<Cour> list = (List<Cour>) request.getAttribute("cours");
-
-if(list != null){
-    for(Cour f : list){
-%>
-
-<option value="<%=f.getCode() %>"> <%=f.getIntituler() %> </option>
-
-<%
-    }
-}
-%>
-</select> 
-<button type="submit">VALIDER</button>
-</form>
-</h3>
- --%><!-- fin -->
- 
 
 <div class="all">
  <!-- SIDEBAR -->
