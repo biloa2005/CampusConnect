@@ -41,7 +41,7 @@
  </div>
 <table >
 <tr style="background-color: rgb(128, 0, 255)">
-    <th>ID</th>
+   
     <th>NOM</th>
     <th>PRENOM</th>
     
@@ -51,6 +51,7 @@
     <th>TELEPHONE</th>
     <th>STATUT</th>
     <th>MOT DE PASSE</th>
+     <th>SUPPRIMER</th>
 </tr>
 
 <%
@@ -61,7 +62,7 @@ if(liste != null){
 %>
 
 <tr>
-    <td> <%= e.getId() %></td>
+    <%-- <td> <%= e.getId() %></td> --%>
     <td><%= e.getNom().toUpperCase() %></td>
     <td><%= e.getPrenom().toUpperCase() %></td>
    
@@ -71,6 +72,13 @@ if(liste != null){
     <td><%= e.getTelephone() %></td>
     <td><%= e.getStatut() %></td>
     <td><%= e.getPassword() %></td>
+    <td>
+    <form method="post" action="${pageContext.request.contextPath}/ServletEnseignant">
+         <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="<%= e.getId() %>">
+            <button type="submit">Supprimer <%= e.getId() %></button>
+      </form>
+    </td>
 </tr>
 
 <%
@@ -93,6 +101,7 @@ if(liste != null){
             <div class="form-box">
                 <h3>
 <form method="post" action="ServletEnseignant">
+<input type="hidden" name="action" value="add">
 <h1>Nouvelle Enseignant</h1></br>
 <div class="space">
 <input type="text" placeholder="nom" name="name" required/></br>

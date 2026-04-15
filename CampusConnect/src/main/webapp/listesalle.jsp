@@ -43,6 +43,7 @@
     <th>TYPE SALLE</th>
     <th>CAPACITE</th>
      <th>NOM SALLE</th>
+     <th>Suppression</th>
    
 </tr>
 
@@ -55,10 +56,17 @@ if(liste != null){
 
 <tr>
     
-    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getIdSalle() %></td>
+    <td><%= e.getIdSalle() %></td>
     <td><%= e.getType() %></td>
     <td><%= e.getCapacite() %></td>
     <td><%= e.getNomSalle() %></td>
+    <td>
+    <form method="post" action="${pageContext.request.contextPath}/ServletSalle">
+         <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="<%= e.getIdSalle() %>">
+            <button type="submit">Supprimer </button>
+      </form>
+    <td>
        
 </tr>
 
@@ -83,6 +91,7 @@ if(liste != null){
               <h1>Ajouter une nouvelle Salle</h1>
 <h3>
 <form method="post" action="ServletSalle">
+<input type="hidden" name="action" value="add">
 <input type="texte" placeholder="capaciter salle" required name="capaciter"/></br></br>
 <input type="texte" placeholder="nom salle" required name="nom"/></br></br>
 

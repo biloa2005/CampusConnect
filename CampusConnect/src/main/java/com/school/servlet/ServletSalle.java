@@ -43,6 +43,12 @@ public class ServletSalle extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
+		/**
+		 * controleur pour ajout et suppression de salle
+		 */
+		String action = req.getParameter("action");
+		 if ("add".equals(action)) {
+		        // AJOUT
 		String type=req.getParameter("type");
 		int capaciter=Integer.parseInt(req.getParameter("capaciter"));
 		String nom=req.getParameter("nom");
@@ -55,8 +61,24 @@ public class ServletSalle extends HttpServlet {
 		}catch(Exception e) {
 			e.printStackTrace();
 			resp.getWriter().println("Error:" + e.getMessage());
-		}
-		 System.out.println(nom);
+		} } else if ("delete".equals(action)) {
+	        // SUPPRESSION
+	        int id = Integer.parseInt(req.getParameter("id"));
+	        CrudDao supdao = new CrudDao();
+	        try {
+	        	supdao.deleteSalle(id);
+	        		
+	      		
+	        	}catch(Exception error){
+	        		error.printStackTrace();
+	        		resp.getWriter().println("Erreur : " + error.getMessage());
+	        	}	
+	    }
+
+	    resp.sendRedirect("ServletSalle");
+	    System.out.println("ACTION = " + action);
+	    System.out.println("ID reçu = " + req.getParameter("id"));
+
 	}
 
 }

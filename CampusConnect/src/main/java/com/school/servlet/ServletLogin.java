@@ -59,7 +59,7 @@ public class ServletLogin extends HttpServlet {
                     break;
 
                 case "ELEVE":
-                    response.sendRedirect("acceleve.jsp");
+                    response.sendRedirect("etudiant/accueil.jsp");
                     break;
             }
 

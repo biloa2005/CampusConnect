@@ -41,7 +41,7 @@
 <div id="monContenu">
 <table>
 <tr>
-    <th>ID</th>
+    
     <th>NOM</th>
     <th>PRENOM</th>
     <th>MATRICULE</th>
@@ -51,7 +51,7 @@
     <th>ANNEE D'ETUDE</th>
     <th>STATUT</th>
     <th>MOT DE PASSE</th>
-   
+   <th>Supprimer</th>
 </tr>
 
 <%
@@ -77,7 +77,7 @@ if(liste != null){
       <form method="post" action="${pageContext.request.contextPath}/ServletStudent">
          <input type="hidden" name="action" value="delete">
             <input type="hidden" name="id" value="<%= e.getId() %>">
-            <button type="submit">Supprimer <%= e.getId() %></button>
+            <button type="submit">Supprimer </button>
       </form>
    </td>
 </tr>

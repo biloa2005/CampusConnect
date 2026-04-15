@@ -55,7 +55,7 @@
     <th>DESCRIPTION</th>
     <th>NOMBRE D'HEURE DU COUR</th>
     <th>CODE DU COUR</th>
-   
+   <th>Suppression<th>
 </tr>
 
 <%
@@ -71,6 +71,14 @@ if(liste != null){
     <td><%= e.getDescription() %></td>
     <td><%= e.getHeure() %> heure</td>
     <td><%= e.getCode() %></td>
+     <td>
+    <form method="post" action="${pageContext.request.contextPath}/ServletCour">
+         <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="id" value="<%= e.getCode() %>">
+            <button type="submit">Supprimer </button>
+      </form>
+    <td>
+    
    
 </tr>
 
@@ -96,6 +104,7 @@ if(liste != null){
 <h1>Ajouter un nouvelle cour</h1>
 <h3>
 <form method="post" action="ServletCour">
+<input type="hidden" name="action" value="add">
 <input type="text" placeholder="intituler" name="intituler" required/></br></br>
 <textarea placeholder="description du cour..." name="description" required/></textarea></br></br>
 <input type="texte" placeholder="code cour EX:1236" name="code" required/></br></br>

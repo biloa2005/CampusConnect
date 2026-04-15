@@ -46,6 +46,11 @@ public class ServletEnseignant extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		/**
+		 * servlet permettant de controller les action ajouter et supprimer un enseignant
+		 * */
+		String action = req.getParameter("action");
+		if ("add".equals(action)) {
 		String nom=req.getParameter("name");
 		LocalDate dateNaissance=LocalDate.parse(req.getParameter("dateNaissance"));
 		String departement=req.getParameter("departement");
@@ -59,12 +64,28 @@ public class ServletEnseignant extends HttpServlet {
 			Enseignant e= new Enseignant(statut,email,dateNaissance,nom,departement,prenom,password,telephone);
 	try {
 		enseignantdao.insertEnseignant(e);
-		resp.sendRedirect("ServletEnseignant");
+		
 		
 	}catch(Exception error){
 		error.printStackTrace();
 		resp.getWriter().println("Erreur : " + error.getMessage());
-	}	
+	}	} else if ("delete".equals(action)) {
+        // SUPPRESSION
+        int id = Integer.parseInt(req.getParameter("id"));
+        CrudDao supdao = new CrudDao();
+        try {
+        	supdao.deleteEnseignant(id);
+        		
+      		
+        	}catch(Exception error){
+        		error.printStackTrace();
+        		resp.getWriter().println("Erreur : " + error.getMessage());
+        	}	
+    }
+
+    resp.sendRedirect("ServletEnseignant");
+    System.out.println("ACTION = " + action);
+    System.out.println("ID reçu = " + req.getParameter("id"));
 	}
 
 }

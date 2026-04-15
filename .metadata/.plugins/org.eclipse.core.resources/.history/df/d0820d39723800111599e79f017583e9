@@ -1,0 +1,40 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" import="java.util.*,com.school.model.Etudiant,com.school.model.Cour,com.school.model.Groupe,com.school.model.Inscription"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<form method="post" action="ServletInscription">
+<label>dateInscription: </label>
+<input type="date" placeholder="date" required name="date"/></br></br>
+
+
+<label>Groupe: </label>
+<select name="id" required>
+<%
+List<Groupe> listeG = (List<Groupe>) request.getAttribute("groupes");
+
+if(listeG != null){
+    for(Groupe c : listeG){
+%>
+
+<option value="<%=c.getIdGroupe() %>"> <%=c.getNom() %> </option>
+
+<%
+    }
+}
+%>
+</select>
+
+
+
+<div class="space">
+</br><button type="submit">VALIDER</button>
+<button class="close-btn" onclick="toggleForm()">Fermer</button>
+                </div>
+</form>
+</body>
+</html>

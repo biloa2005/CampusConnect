@@ -1,0 +1,324 @@
+@charset "UTF-8";
+/* ---------- RESET & GLOBAL (bleu/blanc, inspiré DeepSeek) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      background: linear-gradient(145deg, #f4f9ff 0%, #eef2fc 100%);
+      color: #0a2540;
+      scroll-behavior: smooth;
+    }
+
+    /* police d'emprunt (Inter via Google Fonts) */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    /* container utilitaire */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- NAVBAR (blanc épuré, ombre légère) ----- */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 20px rgba(0, 30, 60, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0, 112, 243, 0.12);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #0066ff, #0a42b3);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo i {
+      background: none;
+      background-clip: unset;
+      -webkit-background-clip: unset;
+      color: #0066ff;
+      font-size: 1.8rem;
+      color: #0066ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.5rem 0;
+      color: #1e3a5f;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links li a i {
+      font-size: 1.1rem;
+      color: #2b6ed7;
+    }
+
+    .nav-links li a:hover {
+      color: #0066ff;
+      border-bottom-color: #0066ff;
+    }
+
+    /* bouton (connexion / profil fictif) */
+    .user-badge {
+      background: #eef3ff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #0066cc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      cursor: default;
+    }
+
+    .user-badge i {
+      font-size: 1rem;
+    }
+
+    /* ----- HERO SECTION (bleu profond + blanc, design dynamique) ----- */
+    .hero {
+      padding: 4rem 0 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      flex: 1.2;
+      min-width: 280px;
+    }
+
+    .hero-badge {
+      background: rgba(0, 102, 255, 0.12);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0066ff;
+      margin-bottom: 1.2rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to right, #0a2b44, #0066ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content .highlight {
+      background: linear-gradient(120deg, #0066ff20, #ffffff);
+      padding: 0 0.2rem;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #2c4c6e;
+      margin-bottom: 2rem;
+      max-width: 500px;
+      line-height: 1.4;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      background: #0066ff;
+      color: white;
+      border: none;
+      padding: 0.85rem 1.9rem;
+      border-radius: 48px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 18px rgba(0, 102, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #0052cc;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px rgba(0, 102, 255, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #0066ff;
+      color: #0066ff;
+      padding: 0.85rem 1.9rem;
+      border-radius: 48px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 102, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* illustration / carte étudiante stylée */
+    .hero-visual {
+      flex: 0.9;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(0, 102, 255, 0.2);
+    }
+
+    .student-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.4rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    .student-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #eef2ff;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .avatar {
+      background: linear-gradient(145deg, #0066ff, #3b82f6);
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .info h4 {
+      font-weight: 700;
+    }
+
+    .info p {
+      font-size: 0.8rem;
+      color: #5a6e8a;
+    }
+
+    .quick-stats {
+      display: flex;
+      justify-content: space-between;
+      margin: 1rem 0;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat .number {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #0066ff;
+    }
+
+    /* section d'alerte fonctionnelle (mini message) */
+    .toast-msg {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      background: #eef6ff;
+      padding: 0.5rem;
+      border-radius: 60px;
+      text-align: center;
+      color: #0066cc;
+    }
+
+    /* footer léger */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: #4b6e8a;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      margin-top: 2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .container {
+        padding: 0 1.5rem;
+      }
+    }

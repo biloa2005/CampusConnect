@@ -1,0 +1,73 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" import="java.util.*,com.school.model.Enseignant,com.school.model.Salle,com.school.model.Groupe,com.school.model.Seance"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<link rel="stylesheet" href="enseignant/css/seanc.css">
+</head>
+<body>
+<header>
+<!-- navbar -->
+<div class=navbar>
+<h1>CAMPUS CONNECT</h1>
+<ul>
+<a href="enseignant/accueil.jsp"> <li>Accueil</li></a>
+<a > <li class="active" style="color:white">Seance</li></a>
+<a href="${pageContext.request.contextPath}/NoteEns"> <li>Note</li></a>
+<a href="${pageContext.request.contextPath}/MoyenneEns"> <li>Moyenne Etudiant</li></a>
+</ul>
+</div>
+</header>
+<!-- heroes -->
+<!-- grille seance -->
+<h1>SEANCE PROGRAMMER</h1>
+<div class="cards">
+  <%
+List<Seance> listeS = (List<Seance>) request.getAttribute("seances");
+
+if(listeS != null){
+    for(Seance e : listeS){
+%>
+
+
+<div class="card">         
+<p><span class=progr>SEANCE</span></br></br></br></p>
+<div class="space">
+    <p> NOM GROUPE: </br></br><span class=prog><%=e.getNomGroupe() %></span> </p>
+    <p> NOM PROFESSEUR </br></br><span class=prog> <%= e.getNomProf().toUpperCase() %></span></p>
+    
+    </div>
+    <hr>
+    <div class="space">
+    <p> NOM SALLE:  </br><span class=prog><%= e.getNomSalle() %></span></p>
+    <p> DATE:  </br></br><span class=prog> <%= e.getDate() %></span></p>
+    </div>
+    <hr>
+    <div class="space">
+    
+    <p> HEURE DE DEBUT: </br></br> <span class=prog><%= e.getHeureDebut() %></span></p>
+    <p> Heure DE FIN </br></br> <span class=prog><%= e.getHeureFin() %></span></p>
+    </div>
+</div>
+<%
+    }
+    }else {
+%>
+<div class="card">
+pas de seances
+</div>
+<%
+}
+%>
+           
+           </div>
+        
+
+       
+
+
+</body>
+</html>

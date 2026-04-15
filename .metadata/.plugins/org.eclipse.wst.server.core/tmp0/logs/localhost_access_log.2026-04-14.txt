@@ -1,0 +1,14 @@
+127.0.0.1 - - [14/Apr/2026:08:58:01 +0200] "GET / HTTP/1.1" 404 682
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:58:02 +0200] "GET /CampusConnect/ServletSeance HTTP/1.1" 200 4236
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:58:03 +0200] "GET /CampusConnect/css/seance.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:58:03 +0200] "GET /favicon.ico HTTP/1.1" 404 693
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:59:14 +0200] "POST /CampusConnect/ServletSeance HTTP/1.1" 302 -
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:59:14 +0200] "GET /CampusConnect/ServletSeance HTTP/1.1" 200 4472
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:59:49 +0200] "GET /CampusConnect/ProgrammeSeance HTTP/1.1" 200 1950
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:08:59:49 +0200] "GET /CampusConnect/enseignant/css/seanc.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:09:02:10 +0200] "GET /CampusConnect/ServletSalle HTTP/1.1" 200 5433
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:09:02:17 +0200] "GET /CampusConnect/CompteurServlet HTTP/1.1" 200 3292
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:09:02:17 +0200] "GET /CampusConnect/css/dashboardAdmin.css HTTP/1.1" 304 -
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:09:02:29 +0200] "GET /CampusConnect/ServletStudent HTTP/1.1" 200 6166
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:09:02:37 +0200] "GET /CampusConnect/ServletEnseignant HTTP/1.1" 200 6869
+0:0:0:0:0:0:0:1 - - [14/Apr/2026:09:02:43 +0200] "GET /CampusConnect/CompteurServlet HTTP/1.1" 200 3292

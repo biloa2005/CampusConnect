@@ -42,6 +42,10 @@ public class ServletCour extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		String action = req.getParameter("action");
+
+	    if ("add".equals(action)) {
+	        // AJOUT
 		String intituler= req.getParameter("intituler");
 		String description=req.getParameter("description");
 		int code=Integer.parseInt(req.getParameter("code"));
@@ -50,12 +54,32 @@ public class ServletCour extends HttpServlet {
 		try {
 			
 			courdao.insertCour(c);
-			resp.sendRedirect("ServletCour");
+			
 			
 		}catch(Exception e) {
 			e.printStackTrace();
 			resp.getWriter().println("Error:" + e.getMessage());
 		}
+	    } else if ("delete".equals(action)) {
+	        // SUPPRESSION
+	        int id = Integer.parseInt(req.getParameter("id"));
+	        CrudDao supdao = new CrudDao();
+	        try {
+	        	supdao.deleteCour(id);
+	        		
+	      		
+	        	}catch(Exception error){
+	        		error.printStackTrace();
+	        		resp.getWriter().println("Erreur : " + error.getMessage());
+	        	}	
+	    }
+
+	    resp.sendRedirect("ServletCour");
+	    System.out.println("ACTION = " + action);
+	    System.out.println("ID reçu = " + req.getParameter("id"));
+	
 	}
+	    
+	    
 
 }

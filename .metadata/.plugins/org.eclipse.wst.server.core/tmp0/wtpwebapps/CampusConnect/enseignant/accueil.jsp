@@ -14,10 +14,14 @@
 <h1>CAMPUS CONNECT</h1>
 <ul>
 <a > <li>Accueil</li></a>
-<a href="${pageContext.request.contextPath}/ProgrammeSeance"> <li>Seance</li></a>
+<a href="${pageContext.request.contextPath}/ProgrammeEtudiant"> <li>Seance</li></a>
 <a href="${pageContext.request.contextPath}/NoteEns"> <li>Note</li></a>
 <a href="${pageContext.request.contextPath}/MoyenneEns"> <li>Moyenne Etudiant</li></a>
 </ul>
+<form action="${pageContext.request.contextPath}/Deconnexion" method="get">
+    <button type="submit" style="background:transparent;border:none; color:rgb(0, 128, 255);cursor:pointer">Déconnexion</button>
+</form>
+
 </div>
 </header>
 <!-- heroes -->
