@@ -65,7 +65,7 @@ public class ServletNote extends HttpServlet {
 		Note n=new Note(coef,note,idGroupe,idEtudiant);
 		try {
 			notedao.insertNote(n);
-			resp.sendRedirect("ServletNote");
+			resp.sendRedirect("ServletReleverNote");
 		}catch(Exception error) {
 			error.printStackTrace();
 			resp.getWriter().println("error:"+ error.getMessage());

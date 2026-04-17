@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <title>relever note</title>
 <!-- CSS externe -->
-    <link rel="stylesheet" href="css/relever.css">
+    <link rel="stylesheet" href="css/seance.css">
 </head>
 <body>
 
@@ -59,7 +59,7 @@ if(lister != null){
 %>
 
 <tr>
-    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getNom()%></td>
+    <td ><%= e.getNom()%></td>
     <td><%= e.getPrenom() %></td>
      <td><%= e.getCour().toUpperCase() %></td>
  <td><%= e.getGroupe().toUpperCase() %></td>

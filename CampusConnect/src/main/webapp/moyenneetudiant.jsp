@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <title>Liste Enseignant</title>
 <!-- CSS externe -->
-    <link rel="stylesheet" href="css/moyenne.css">
+    <link rel="stylesheet" href="css/seance.css">
 </head>
 <body>
 
@@ -41,11 +41,9 @@
 
 
 
-<table border="1">
-<tr collapse="3">
-<!-- <h2>Liste des resultats</h2> -->
-</tr>
-<tr>
+<table>
+
+<tr class="tete">
     
     <th>NOM</th>
     <th>PRENOM</th>
@@ -54,14 +52,14 @@
 </tr>
 
 <%
-List<MoyenneEtudiant> liste = (List<	MoyenneEtudiant>) request.getAttribute("moyennes");
+List<MoyenneEtudiant> liste = (List<MoyenneEtudiant>) request.getAttribute("moyennes");
 
 if(liste != null){
     for(	MoyenneEtudiant e : liste){
 %>
 
 <tr>
-    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getNom().toUpperCase()%></td>
+    <td><%= e.getNom().toUpperCase()%></td>
     <td><%= e.getPrenom().toUpperCase() %></td>
     <td><%= e.getMoyenne() %></td>
     

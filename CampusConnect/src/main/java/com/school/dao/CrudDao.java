@@ -50,11 +50,12 @@ public class CrudDao {
 		public void deleteEnseignant(int id) {
 			try(
 					Connection con= ConnexionDao.getConnection();
-					PreparedStatement ps=con.prepareStatement(("DELETE FROM proffesseur WHERE Id_proffesseur=?"));
-					){
+					PreparedStatement ps=con.prepareStatement("DELETE FROM proffesseur WHERE Id_proffesseur=?"))
+			{
 				deleteSeance(id);
-				deleteGroupe(id);
-				
+						deleteNoteByIdEnseignant(id);
+						deleteInscriptionByIdEnseignant(id);
+						deleteGroupe(id);
 				ps.setInt(1, id);
 				ps.executeUpdate();
 			}catch(Exception e) {
@@ -84,7 +85,7 @@ public class CrudDao {
 		public void deleteGroupe(int id) {
 			try(
 					Connection con= ConnexionDao.getConnection();
-					PreparedStatement ps=con.prepareStatement(("DELETE FROM groupe WHERE Id_proffesseur=?"));
+					PreparedStatement ps=con.prepareStatement("DELETE FROM groupe WHERE Id_proffesseur=?");
 					){
 				ps.setInt(1, id);
 				ps.executeUpdate();
@@ -92,6 +93,36 @@ public class CrudDao {
 				e.printStackTrace();
 			}
 		}
+		/**
+		 * supprimer note  a partir de l idee de l enseignant
+		 */		
+		public void deleteNoteByIdEnseignant(int id) {
+			try(
+					Connection con= ConnexionDao.getConnection();
+					PreparedStatement ps=con.prepareStatement("DELETE FROM note WHERE Id_groupe IN (SELECT Id_groupe FROM groupe WHERE Id_proffesseur = ?)");
+					){
+				ps.setInt(1, id);
+				ps.executeUpdate();
+			}catch(Exception e) {
+				e.printStackTrace();
+			}
+		}
+		
+		/**
+		 * supprimer inscription  a partir de l idee de l enseignant
+		 */		
+		public void deleteInscriptionByIdEnseignant(int id) {
+			try(
+					Connection con= ConnexionDao.getConnection();
+					PreparedStatement ps=con.prepareStatement("DELETE FROM inscription WHERE Id_groupe IN (SELECT Id_groupe FROM groupe WHERE Id_proffesseur =?)");
+					){
+				ps.setInt(1, id);
+				ps.executeUpdate();
+			}catch(Exception e) {
+				e.printStackTrace();
+			}
+		}
+		
 		
 		/**
 		 * supprimer une salle

@@ -56,7 +56,7 @@ if(listeI != null){
 %>
 
 <tr>
-    <td style="background:rgb(128, 0, 255); border-radius:26px padding:40px "><%= e.getNom()%></td>
+    <td><%= e.getNom()%></td>
     <td><%= e.getPrenom() %></td>
     <td><%= e.getNomGroupe() %></td>
     <td><%= e.getDateInscription() %></td>

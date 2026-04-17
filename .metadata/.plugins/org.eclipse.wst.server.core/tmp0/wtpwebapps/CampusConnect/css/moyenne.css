@@ -113,13 +113,16 @@ table th, table td{
 }
 
 th {
-    background:rgb(255, 255, 255);
+    
     padding:10px;
    
 }
 tr:hover{
 	background-color: gray;
 	cursor:pointer;
+}
+table tr th{
+	
 }
 
 td {
@@ -133,10 +136,10 @@ h1{
 	color: rgb(128, 0, 255);
 	
 }
-tr{
+/* tr{
 	 border-bottom:2px solid black;
 }
-
+ */
 .form-box form .space{
 	display:flex;
 	justify-content:space-between;
@@ -240,4 +243,7 @@ ul li a{
 }
 center{
 	transform:translateX(80%)
+}
+.tete{
+	background:rgb(128, 0, 255);
 }

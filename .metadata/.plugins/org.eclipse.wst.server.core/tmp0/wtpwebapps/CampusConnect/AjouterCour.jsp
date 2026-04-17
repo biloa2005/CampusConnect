@@ -67,7 +67,7 @@ if(liste != null){
 
 <tr>
     
-    <td style="background:rgb(128, 0, 255); border-radius:26px padding:40px "><%= e.getIntituler() %></td>
+    <td><%= e.getIntituler() %></td>
     <td><%= e.getDescription() %></td>
     <td><%= e.getHeure() %> heure</td>
     <td><%= e.getCode() %></td>

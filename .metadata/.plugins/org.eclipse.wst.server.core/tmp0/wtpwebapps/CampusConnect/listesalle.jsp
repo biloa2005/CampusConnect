@@ -37,7 +37,7 @@
           <div class=center>
         <button onclick="toggleForm()" class="new">Ajouter une nouvelle Salle</button>
  </div>
-<table border="1">
+<table>
 <tr>
     <th >ID</th>
     <th>TYPE SALLE</th>

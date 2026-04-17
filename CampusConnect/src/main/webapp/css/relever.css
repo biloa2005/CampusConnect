@@ -113,10 +113,9 @@ table th, table td{
 	text-align:center;
 }
 
-th {
-    background:rgb(255, 255, 255);
-    padding:10px;
-   
+table tr th{
+	
+	padding:10px;
 }
 tr:hover{
 	background-color: gray;
@@ -134,9 +133,9 @@ h1{
 	color: rgb(128, 0, 255);
 	
 }
-tr{
+/* tr{
 	 border-bottom:2px solid black;
-}
+} */
 
 .form-box form .space{
 	display:flex;
