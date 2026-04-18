@@ -56,12 +56,15 @@ public boolean ajouterSeance(Seance s) throws SQLException{
 	ps.setDate(6, java.sql.Date.valueOf(s.getDate()));
 return ps.executeUpdate() > 0;
 }
-
+/**
+ * afficher la liste des seance programmer
+ * @return
+ */
 public List<Seance> afficherSeance(){
 	
 List<Seance> liste=new ArrayList<>();
 try {
-String sqli="SELECT p.nom AS nomprof,i.nom AS nomsale,g.nom AS nomgroupe,heure_debut,heure_fin,date_seance From seance s JOIN proffesseur p ON p.Id_proffesseur=s.Id_proffesseur JOIN groupe g ON g.Id_groupe=s.Id_groupe JOIN salle i ON s.Id_salle=i.Id_salle";
+String sqli="SELECT p.nom AS nomprof,s.Id_seance,i.nom AS nomsale,g.nom AS nomgroupe,heure_debut,heure_fin,date_seance From seance s JOIN proffesseur p ON p.Id_proffesseur=s.Id_proffesseur JOIN groupe g ON g.Id_groupe=s.Id_groupe JOIN salle i ON s.Id_salle=i.Id_salle";
 Connection con=ConnexionDao.getConnection();
 PreparedStatement ps=con.prepareStatement(sqli);
 
@@ -73,7 +76,8 @@ Seance seance=new Seance(
 		rs.getDate("date_seance").toLocalDate(),
 		rs.getString("nomgroupe"),
 		rs.getString("nomprof"),
-		rs.getString("nomsale")
+		rs.getString("nomsale"),
+		rs.getInt("Id_seance")
 		);
 liste.add(seance);
 }con.close();

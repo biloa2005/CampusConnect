@@ -30,7 +30,13 @@
 <div class="textAcc">
 <h1>Bienvenu dans votre espace d'enseignement</h1>
 <p>chaque cour est une opportunite d'inspirer .Commencons!!!</p>
+<div style="display:flex;justfy-content:space-between;margin-top:20px">
+ <a href="${pageContext.request.contextPath}/ProgrammeEtudiant" style="text-decoration:none"><button style="color:rgb(255, 255, 255);border-color:rgb(0, 128, 192);cursor:pointer; border-radius: 26px;padding:10px 19px; background: rgb(0, 128, 255);display:flex;align-items:center;margin-right:10px;font-size:27px ">Seance</button></a>   
+<a href="${pageContext.request.contextPath}/NoteEns" style="text-decoration:none"> <button style="color:rgb(0, 128, 255);border-color:rgb(255, 255, 255);cursor:pointer; border-radius: 26px;padding:10px 19px; background: rgb(255, 255, 255); display:flex;align-items:center;font-size:27px">Note</button></a>
 </div>
+
+</div>
+
 </div>
 </body>
 </html>

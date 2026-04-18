@@ -22,13 +22,14 @@ public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,int id,int 
 			this.setIdProffesseur(idProffesseur);
 }
 // constructeur pour affichage
-public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,String nomGroupe,String nomProf,String nomSalle) {
+public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,String nomGroupe,String nomProf,String nomSalle,int Id_seance) {
 	this.setDate(date);
 	this.setHeureFin(heureFin) ;
 	this.setHeureDebut(heureDebut);
 this.nomGroupe=nomGroupe;
 this.nomProf=nomProf;
 this.nomSalle=nomSalle;
+this.id=Id_seance;
 }
 
 public Seance(LocalTime heureDebut,LocalTime heureFin,LocalDate date,int idSalle,int idGroupe,int idProffesseur) {

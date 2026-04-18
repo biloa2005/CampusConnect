@@ -19,7 +19,7 @@
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-        <h2 class="logo">CampusConnect</h2>
+        <h2 class="logo" style="color:rgb(128, 0, 255);">CampusConnect</h2>
         <ul>
             <li class="active">Dashboard</li>
             <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
@@ -64,11 +64,11 @@
                     if(liste != null && !liste.isEmpty()){
                         for(Compteur e : liste){
                 %>
-                    <%= e.getNb() %>
+                  <span style="font-size:36px;color:rgb(128, 255, 0);font-weight:bold"> <%= e.getNb() %></span>
                 <% 
                         } // Fermeture du for
                     } else { 
-                %>0
+                %>  <span style="font-size:36px;color:rgb(128, 255, 0);font-weight:bold">0</span>
                 <% } // Fermeture du if %>
                 </p>
             </div>
@@ -78,11 +78,11 @@
                     if(listee != null && !liste.isEmpty()){
                         for(Compteur e : listee){
                 %>
-                    <%= e.getNb() %>
+                      <span style="font-size:36px;color:rgb(0, 128, 255);font-weight:bold"><%= e.getNb() %></span>
                 <% 
                         } // Fermeture du for
                     } else { 
-                %>0
+                %>  <span style="font-size:36px;color:rgb(0, 128, 255);font-weight:bold">0</span>
                 <% } // Fermeture du if %>
             </p></div>
             <div class="card"><h3>Cour</h3><p class="value">
@@ -91,11 +91,11 @@
                     if(listec != null && !liste.isEmpty()){
                         for(Compteur e : listec){
                 %>
-                    <%= e.getNb() %>
+                      <span style="font-size:36px;color:rgb(255, 0, 0);font-weight:bold"><%= e.getNb() %></span>
                 <% 
                         } // Fermeture du for
                     } else { 
-                %>0
+                %>  <span style="font-size:36px;color:rgb(255, 0, 0);font-weight:bold">0</span>
                 <% } // Fermeture du if %>
             </p></div>
             <div class="card"><h3>Seance</h3><p class="value">
@@ -104,11 +104,25 @@
                     if(listes != null && !liste.isEmpty()){
                         for(Compteur e : listes){
                 %>
-                    <%= e.getNb() %>
+                      <span style="font-size:36px;color:rgb(0, 0, 0);font-weight:bold"><%= e.getNb() %></span>
                 <% 
                         } // Fermeture du for
                     } else { 
-                %>0
+                %>  <span style="font-size:36px;color:rgb(0, 0, 0);font-weight:bold">0</span>
+                <% } // Fermeture du if %>
+            </p></div>
+           <!--  INSCRIPTION -->
+           <div class="card"><h3>Inscription</h3><p class="value">
+            <%
+                    List<Compteur> listei = (List<Compteur>) request.getAttribute("compteursI");
+                    if(listes != null && !liste.isEmpty()){
+                        for(Compteur e : listei){
+                %>
+                      <span style="font-size:36px;color:rgb(128, 0, 255);font-weight:bold"><%= e.getNb() %></span>
+                <% 
+                        } // Fermeture du for
+                    } else { 
+                %>  <span style="font-size:36px;color:rgb(128, 0, 255);font-weight:bold">0</span>
                 <% } // Fermeture du if %>
             </p></div>
         </div>

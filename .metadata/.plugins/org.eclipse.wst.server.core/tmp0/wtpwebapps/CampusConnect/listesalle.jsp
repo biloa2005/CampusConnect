@@ -29,11 +29,13 @@
         </ul>
     </aside> 
 
-       
+      
  
 <!-- TABLE -->
         <div class="table-container">
+      
         <div>
+        
           <div class=center>
         <button onclick="toggleForm()" class="new">Ajouter une nouvelle Salle</button>
  </div>

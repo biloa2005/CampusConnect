@@ -54,7 +54,7 @@ public class ServletSeance extends HttpServlet {
 		List<Seance> listeS=dao.afficherSeance();
 		req.setAttribute("seances", listeS);
 		req.getRequestDispatcher("addseance.jsp").forward(req,resp);
-		System.out.println(dao.afficherSeance().size());
+		
 	
 		
 		
@@ -64,11 +64,19 @@ public class ServletSeance extends HttpServlet {
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		/**
+		 * recupere l action que l utilisateur souhaite faire
+		 */
+		String actio=req.getParameter("actio");
+//si c' est creer une seance
+	    if ("ajout".equals(actio)) {
+        // AJOUT
+
 		int idProf=Integer.parseInt(req.getParameter("idProf"));
 		int idSalle=Integer.parseInt(req.getParameter("idSalle"));
 		
-		int idGroupe=Integer.parseInt(req.getParameter("idGroupe"));
-		LocalTime hDebut=LocalTime.parse(req.getParameter("hDebut"));
+	int idGroupe=Integer.parseInt(req.getParameter("idGroupe"));
+	LocalTime hDebut=LocalTime.parse(req.getParameter("hDebut"));
 		LocalTime hFin=LocalTime.parse(req.getParameter("hFin"));
 		LocalDate date=LocalDate.parse(req.getParameter("date"));
 		
@@ -76,17 +84,41 @@ public class ServletSeance extends HttpServlet {
 		SeanceDao seancedao=new SeanceDao();
 		try {
 		boolean res=seancedao.ajouterSeance(s);
-		resp.sendRedirect("ServletSeance");
-		if(res) {
-		req.setAttribute("message","seances ajouter avec succes");
-		}else {
-			req.setAttribute("message","Erreur conflit capasite insuffisante");
-		}			
-		resp.sendRedirect("ServletSeance");
+		if(res){
+		    System.out.println("Insertion OK");
+		    resp.sendRedirect("ServletSeance");
+		}else{
+		    System.out.println("creation échouée");
+		    resp.sendRedirect("ServletSeance");
+		}
 		}catch(Exception e) {
 			e.printStackTrace();
 			resp.getWriter().println("error:"+ e.getMessage());
 		}
+	
+	
+	    } else if ("delete".equals(actio)) {
+	        // SUPPRESSION
+	        int id = Integer.parseInt(req.getParameter("id"));
+	        CrudDao supdao = new CrudDao();
+	        try {
+	        	supdao.deleteSeanceById(id);
+	        	resp.sendRedirect("ServletSeance");
+	        	  		
+	        	}catch(Exception error){
+	        		error.printStackTrace();
+	        		resp.getWriter().println("Erreur : " + error.getMessage());
+	        	}	
+	    }
+
+   
+	    System.out.println("ACTION = " + actio);
+	    //System.out.println("ID reçu = " + req.getParameter("id"));
+	    
+
+	
+	    
 	}
+
 
 }

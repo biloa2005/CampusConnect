@@ -47,6 +47,7 @@
     <th>DATE</th>
     <th>HEURE DEBUT</th>
     <th>HEURE FIN</th>
+    <th>SUPPRIMER</th>
     
 </tr>
 
@@ -58,13 +59,19 @@ if(listeS != null){
 %>
 
 <tr class"tabl">
-    <td style="background:rgb(128, 0, 255); border-radius:15px padding:10px "><%= e.getNomGroupe() %></td>
+    <td><%= e.getNomGroupe() %></td>
     <td><%= e.getNomProf().toUpperCase() %></td>
     <td ><%= e.getNomSalle() %></td>
     <td><%= e.getDate() %></td>
     <td><%= e.getHeureDebut() %></td>
     <td><%= e.getHeureFin() %></td>
-    
+    <td>
+     <form method="post" action="${pageContext.request.contextPath}/ServletSeance">
+         <input type="hidden" name="actio" value="delete">
+            <input type="hidden" name="id" value="<%= e.getId() %>">
+            <button type="submit" style="color:white;border-color:red;cursor:pointer; border-radius: 26px;padding:5px 10px; background: red; ">Supprimer </button>
+      </form>
+    </td>
 </tr>
 <%
     }
@@ -83,7 +90,8 @@ if(listeS != null){
             <div class="form-box">
 <h1>Ajouter une nouvelle seance</h1>
 <h3>
-<form method="post" action="ServletSeance">
+<form method="post" action="${pageContext.request.contextPath}/ServletSeance">
+ <input type="hidden" name="actio" value="ajout">
 <label>Date: </label><input type="date" placeholder="12/10/2021" name="date" required/></br></br>
 <div class="space">
 <label>Heure debut:</label><input type="time" placeholder="7:30" name="hDebut" required/></br></br>

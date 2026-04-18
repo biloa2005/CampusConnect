@@ -182,7 +182,20 @@ public class CrudDao {
 					ps.executeUpdate();
 				}catch(Exception e) {
 					e.printStackTrace();
-				}
+				}}
+				/**
+				 * SUPPRIMER UNE SEANCE
+				 */
+				public void deleteSeanceById(int id) {
+					try(
+							Connection con= ConnexionDao.getConnection();
+							PreparedStatement ps=con.prepareStatement(("DELETE FROM seance WHERE Id_seance=?"));
+							){
+						ps.setInt(1, id);
+						ps.executeUpdate();
+					}catch(Exception e) {
+						e.printStackTrace();
+					}
 		}
 		
 }

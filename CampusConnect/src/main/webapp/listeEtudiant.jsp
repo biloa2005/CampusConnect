@@ -72,12 +72,12 @@ if(liste != null){
     <td><%= e.getEmail() %></td>
     <td><%= e.getAnneeEtude() %></td>
     <td><%= e.getStatut() %></td>
-    <td><%= e.getPassword() %></td>
+    <td><span style="color:white;border-color:rgb(0, 128, 192);cursor:pointer; border-radius: 26px;padding:5px 10px; background: rgb(0, 128, 192); "><%= e.getPassword() %></span> </td>
  <td>
       <form method="post" action="${pageContext.request.contextPath}/ServletStudent">
          <input type="hidden" name="action" value="delete">
             <input type="hidden" name="id" value="<%= e.getId() %>">
-            <button type="submit">Supprimer </button>
+            <button type="submit" style="color:white;border-color:red;cursor:pointer; border-radius: 26px;padding:5px 10px; background: red; ">Supprimer </button>
       </form>
    </td>
 </tr>

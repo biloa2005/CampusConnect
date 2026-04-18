@@ -10,6 +10,9 @@ import com.school.model.Compteur;
 import com.school.model.Etudiant;
 
 public class CompteurDao {
+	/**
+	 * COMPTER LE NOMBRE D ENSEIGNANT
+	 */
 	public List<Compteur> getNbEnseignant(){
 		List<Compteur> liste=new ArrayList<>();
 		
@@ -29,6 +32,9 @@ public class CompteurDao {
 		return liste;
 		}
 	
+	/**
+	 * COMPTER LE NOMBRE D ETUDIANT
+	 */
 	public List<Compteur> getNbEtudiant(){
 		List<Compteur> liste=new ArrayList<>();
 		
@@ -48,7 +54,9 @@ public class CompteurDao {
 		return liste;
 		}
 	
-	
+	/**
+	 * COMPTER LE NOMBRE DE COUR
+	 */
 	public List<Compteur> getNbCour(){
 		List<Compteur> liste=new ArrayList<>();
 		
@@ -68,7 +76,9 @@ public class CompteurDao {
 		return liste;
 		}
 	
-	
+	/**
+	 * COMPTER LE NOMBRE DE SEANCE
+	 */
 	public List<Compteur> getNbSeance(){
 		List<Compteur> liste=new ArrayList<>();
 		
@@ -87,6 +97,9 @@ public class CompteurDao {
 			}
 		return liste;
 		}
+	/**
+	 * COMPTER LE NOMBRE D INSCRIPTION
+	 */
 	public List<Compteur> getNbInscrit(){
 		List<Compteur> liste=new ArrayList<>();
 		

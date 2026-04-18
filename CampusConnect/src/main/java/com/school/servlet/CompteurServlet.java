@@ -47,6 +47,12 @@ public class CompteurServlet extends HttpServlet {
 	CompteurDao daoS=new CompteurDao();
 	List <Compteur> listes=daoS.getNbSeance();
 	req.setAttribute("compteursS",listes);
+	
+	//NOMBRE D INSCRIPTION
+	
+	CompteurDao daoI=new CompteurDao();
+	List <Compteur> listei=daoI.getNbInscrit();
+	req.setAttribute("compteursI",listei);
 	RequestDispatcher rd=req.getRequestDispatcher("dashboardAdmin.jsp");
 	rd.forward(req, resp);
 
