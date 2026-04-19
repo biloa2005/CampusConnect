@@ -35,7 +35,8 @@ public class ServletMoyenneEtudiant extends HttpServlet {
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		MoyenneEtudiantDao moyenne= new MoyenneEtudiantDao();
 		List<MoyenneEtudiant> liste=moyenne.calculMoyenneGenerale();
-		System.out.println("TAILLE LISTE = " + liste.size());
+		System.out.println("TAILLE LISTE = " + liste
+				.size());
 		req.setAttribute("moyennes", liste);
 		RequestDispatcher rd=req.getRequestDispatcher("moyenneetudiant.jsp");
 		rd.forward(req, resp);

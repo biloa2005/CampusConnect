@@ -28,3 +28,4 @@
 0:29:17 Microsoft.Shutdown.OnWindowClosing
 0:29:17 Microsoft.Shutdown.OnWindowClosing_DeleteScheduled
 0:29:17 Microsoft.Browser_Removed
+1:06:15 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp

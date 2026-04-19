@@ -27,6 +27,7 @@
 </header>
 <!-- heroes -->
 <!-- grille seance -->
+<div style="background:rgb(192, 192, 192)">
 <h1>SEANCE PROGRAMMER</h1>
 <div class="cards">
   <%
@@ -37,7 +38,7 @@ if(listeS != null){
 %>
 
 
-<div class="card">         
+<div class="card" style="background:rgb(255, 255, 255)">         
 <p><span class=progr>SEANCE</span></br></br></br></p>
 <div class="space">
     <p> NOM GROUPE: </br></br><span class=prog><%=e.getNomGroupe() %></span> </p>
@@ -69,7 +70,7 @@ pas de seances
            
            </div>
         
-
+</div>
        
 
 

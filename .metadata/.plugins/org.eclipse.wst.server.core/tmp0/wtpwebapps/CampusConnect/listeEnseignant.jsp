@@ -27,7 +27,8 @@
             <li><a href="${pageContext.request.contextPath}/ServletReleverNote">relever de note</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne des Etudiants</a></li>
         <li><a href="${pageContext.request.contextPath}/ServletCour">cour</a></li>
-        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>        
+        <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>  
+             
         </ul>
     </aside> 
 
@@ -35,8 +36,11 @@
  
 <!-- TABLE -->
         <div class="table-container">
+         
+        
         <div>
           <div class=center>
+          
         <button onclick="toggleForm()" class="new">Ajouter un Enseignant</button>
  </div>
 <table >

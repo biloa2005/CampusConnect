@@ -49,7 +49,12 @@
 
                 <div class="profile">
                     
-                    <span>Steve</span>
+                    <span>
+                    <form action="${pageContext.request.contextPath}/Deconnexion" method="get">
+    <button type="submit" style="background:transparent;border:none; color:rgb(0, 128, 255);cursor:pointer">Déconnexion</button>
+</form>
+        
+                    </span>
                 </div>
            </div>
         </div>
