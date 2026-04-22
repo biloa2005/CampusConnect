@@ -1,0 +1,222 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" import="com.school.model.Compteur,java.util.*"%>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Dashboard</title>
+    <style>
+        :root {
+            --systhag-bg: #0f111a;      /* Fond sombre Systhag */
+            --sidebar-green: #0a3d2e;   /* Vert émeraude profond */
+            --accent-green: #00ff88;    /* Vert néon */
+            --accent-blue: #00d4ff;     /* Bleu électrique */
+            --accent-gold: #ffcc33;     /* Doré pour les alertes */
+            --card-bg: #161925;
+            --text-white: #ffffff;
+            --text-dim: #94a3b8;
+            --border-soft: rgba(255,255,255,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--systhag-bg);
+            color: var(--text-white);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- SIDEBAR STYLE SYSTHAG --- */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-green);
+            /* Motif : Vagues opaques subtiles */
+            background-image: 
+                radial-gradient(circle at 20% 150%, rgba(0,255,136,0.15) 0%, transparent 50%),
+                linear-gradient(135deg, rgba(255,255,255,0.05) 25%, transparent 25%);
+            background-size: 100% 100%, 40px 40px;
+            display: flex; flex-direction: column;
+            padding: 30px 0; position: fixed; height: 100vh;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .logo { 
+            padding: 0 30px 50px; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: #fff;
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .logo span { color: var(--accent-green); }
+
+        .sidebar ul { list-style: none; }
+        
+        .sidebar ul li a {
+            padding: 15px 30px; display: block; text-decoration: none;
+            color: rgba(255,255,255,0.7); font-size: 0.9rem;
+            transition: 0.3s; margin: 4px 15px; border-radius: 12px;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li.active a {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--accent-green);
+            transform: translateX(5px);
+        }
+
+        .sidebar ul li.active a {
+            background: linear-gradient(90deg, var(--accent-green), transparent);
+            color: var(--systhag-bg); font-weight: 600;
+        }
+
+        /* --- CONTENT --- */
+        .main-content { margin-left: 280px; width: calc(100% - 280px); padding: 40px 60px; }
+
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 { font-size: 1.8rem; font-weight: 600; }
+        .header h1 b { color: var(--accent-green); }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.05);
+            color: #ff5e5e; border: 1px solid rgba(255,94,94,0.3);
+            padding: 10px 20px; border-radius: 30px; cursor: pointer;
+            transition: 0.3s; font-size: 0.8rem; letter-spacing: 1px;
+        }
+        .btn-logout:hover { background: #ff5e5e; color: white; box-shadow: 0 0 15px rgba(255,94,94,0.4); }
+
+        /* --- STAT CARDS SYSTHAG STYLE --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid var(--border-soft);
+            position: relative;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .card:hover { transform: translateY(-10px); border-color: rgba(255,255,255,0.15); }
+
+        /* Effet de lueur derrière le chiffre */
+        .card::before {
+            content: ""; position: absolute; top: -50px; right: -50px;
+            width: 150px; height: 150px; border-radius: 50%;
+            background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+            opacity: 0.1;
+        }
+
+        .card.prof { --glow-color: var(--accent-green); }
+        .card.stud { --glow-color: var(--accent-blue); }
+        .card.cour { --glow-color: var(--accent-gold); }
+
+        .card h3 {
+            font-size: 0.8rem; color: var(--text-dim);
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;
+        }
+
+        .card .value {
+            font-size: 3rem; font-weight: 700; color: var(--text-white);
+            display: block; position: relative; z-index: 1;
+        }
+
+        .card.prof .value { color: var(--accent-green); }
+        .card.stud .value { color: var(--accent-blue); }
+        .card.cour .value { color: var(--accent-gold); }
+
+        .card .indicator {
+            margin-top: 10px; font-size: 0.75rem; color: var(--text-dim);
+            display: flex; align-items: center; gap: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Campus<span>Connect</span></div>
+        <ul>
+            <li class="active"><a href="#">Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignants</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletStudent">Étudiants</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSeance">Séances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">Groupes</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">Inscriptions</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle">Salles</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">Relevés de notes</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyennes</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletCour">Cours</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletNote">Notes</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div>
+                <h1>Bienvenue sur <b>Systhag</b></h1>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">Voici les statistiques en temps réel de votre campus.</p>
+            </div>
+            <form action="${pageContext.request.contextPath}/Deconnexion" method="get">
+                <button type="submit" class="btn-logout">SE DÉCONNECTER</button>
+            </form>
+        </header>
+
+        <div class="cards-grid">
+            <!-- PROFESSEUR -->
+            <div class="card prof">
+                <h3>Professeurs</h3>
+                <span class="value">
+                    <%
+                    List<Compteur> liste = (List<Compteur>) request.getAttribute("compteurs");
+                    if(liste != null && !liste.isEmpty()){
+                        for(Compteur e : liste){ out.print(e.getNb()); }
+                    } else { out.print("0"); }
+                    %>
+                </span>
+                <div class="indicator">● Actif dans le système</div>
+            </div>
+
+            <!-- ETUDIANT -->
+            <div class="card stud">
+                <h3>Étudiants</h3>
+                <span class="value">
+                    <%
+                    List<Compteur> listee = (List<Compteur>) request.getAttribute("compteursE");
+                    if(listee != null && !listee.isEmpty()){
+                        for(Compteur e : listee){ out.print(e.getNb()); }
+                    } else { out.print("0"); }
+                    %>
+                </span>
+                <div class="indicator">● Inscrits cette année</div>
+            </div>
+
+            <!-- COURS -->
+            <div class="card cour">
+                <h3>Cours</h3>
+                <span class="value">
+                    <%
+                    List<Compteur> listec = (List<Compteur>) request.getAttribute("compteursC");
+                    if(listec != null && !listec.isEmpty()){
+                        for(Compteur e : listec){ out.print(e.getNb()); }
+                    } else { out.print("0"); }
+                    %>
+                </span>
+                <div class="indicator">● Matières enregistrées</div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -49,7 +49,7 @@ public class ServletSalle extends HttpServlet {
 		SalleDao Salledao =new SalleDao();
 		List <Salle>liste= Salledao.getAllSalle() ;
 		req.setAttribute("salles", liste);
-		req.getRequestDispatcher("listesalle.jsp").forward(req,resp);
+		req.getRequestDispatcher("sallefinale.jsp").forward(req,resp);
 		
 	}
 

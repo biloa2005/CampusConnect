@@ -53,7 +53,7 @@ public class ServletMoyenneEtudiant extends HttpServlet {
 		System.out.println("TAILLE LISTE = " + liste
 				.size());
 		req.setAttribute("moyennes", liste);
-		RequestDispatcher rd=req.getRequestDispatcher("moyenneetudiant.jsp");
+		RequestDispatcher rd=req.getRequestDispatcher("moyennefinale.jsp");
 		rd.forward(req, resp);
 		
 	}

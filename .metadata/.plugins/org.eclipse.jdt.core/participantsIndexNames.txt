@@ -3,6 +3,8 @@ C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.ecl
 \CampusConnect\src\main\java
 C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3924496824.index
 \CampusConnect\src\main\java
+C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\494213185.index
+\CampusConnect\src\main\java
 C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2717062516.index
 \CampusConnect\src\main\java
 C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2714445533.index

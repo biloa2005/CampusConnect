@@ -1,0 +1,214 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+     pageEncoding="UTF-8" import="java.util.*,com.school.model.Salle"%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CampusConnect - Gestion des Salles</title>
+<style>
+    :root {
+        --bg-deep: #080a0f;
+        --sidebar-bg: #062c1f; /* Vert forêt profond */
+        --accent-green: #00ff88; /* Vert néon */
+        --text-main: #ffffff;
+        --text-dim: #8e9aaf;
+        --border-color: #1a1f2e;
+        --card-bg: #11141d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+    body {
+        background-color: var(--bg-deep);
+        color: var(--text-main);
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* --- SIDEBAR STYLE SYSTHAG --- */
+    .sidebar {
+        width: 260px;
+        background-color: var(--sidebar-bg);
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://w3.org d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.147 39.647 12.6 46.59 12.6c6.944 0 12.952 2.547 22.551 6.337l1.767.661c.369.138.732.272 1.09.402H21.184z' fill='%2300ff88' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        border-right: 1px solid var(--border-color);
+        display: flex; flex-direction: column;
+        padding: 30px 0; position: fixed; height: 100vh;
+    }
+
+    .logo { padding: 0 25px 40px; font-size: 1.4rem; font-weight: 800; color: #fff; }
+    .logo span { color: var(--accent-green); }
+
+    .sidebar ul { list-style: none; }
+    .sidebar ul li a {
+        padding: 12px 25px; display: block; text-decoration: none;
+        color: rgba(255,255,255,0.6); font-size: 0.9rem; transition: 0.3s;
+        margin: 2px 15px; border-radius: 8px;
+    }
+
+    .sidebar ul li a:hover { background-color: rgba(255,255,255,0.08); color: var(--accent-green); }
+    .sidebar ul li.active {
+        background: linear-gradient(90deg, var(--accent-green), #00cc6e);
+        color: #062c1f; font-weight: 700;
+    }
+
+    /* --- MAIN CONTENT --- */
+    .main-content { margin-left: 260px; width: calc(100% - 260px); padding: 50px; }
+
+    .header-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+    
+    .new {
+        background-color: var(--accent-green); color: #062c1f; border: none;
+        padding: 12px 24px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s;
+    }
+    .new:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0,255,136,0.3); }
+
+    /* --- TABLE --- */
+    .table-container {
+        background-color: var(--card-bg); border: 1px solid var(--border-color);
+        border-radius: 20px; overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: rgba(255,255,255,0.02); padding: 20px; font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+    td { padding: 18px 20px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+    tr:hover td { background-color: rgba(0, 255, 136, 0.02); }
+
+    .btn-delete {
+        background: rgba(255, 62, 108, 0.1); color: #ff3e6c; border: 1px solid rgba(255, 62, 108, 0.3);
+        padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: 0.3s;
+    }
+    .btn-delete:hover { background: #ff3e6c; color: white; }
+
+    /* --- FORM MODAL --- */
+    .form-container {
+        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+        justify-content: center; align-items: center; z-index: 1000;
+    }
+
+    .form-box {
+        background: var(--card-bg); padding: 40px; border-radius: 24px;
+        width: 450px; border: 1px solid var(--border-color);
+    }
+
+    .form-box h1 { margin-bottom: 25px; font-size: 1.5rem; }
+
+    input, select {
+        width: 100%; padding: 14px; background: var(--bg-deep);
+        border: 1px solid var(--border-color); border-radius: 12px;
+        color: white; margin-bottom: 15px; outline: none;
+    }
+
+    input:focus, select:focus { border-color: var(--accent-green); }
+
+    .space { display: flex; gap: 10px; margin-top: 10px; }
+    .space button { flex: 1; padding: 14px; border-radius: 12px; font-weight: 700; cursor: pointer; border: none; }
+    .space button[type="submit"] { background: var(--accent-green); color: #062c1f; }
+    .close-btn { background: transparent; color: var(--text-dim); border: 1px solid var(--border-color) !important; }
+
+</style>
+</head>
+<body>
+
+<div class="all">
+    <aside class="sidebar">
+        <h2 class="logo">Campus<span>Connect</span></h2>
+        <ul>
+           <li><a href="${pageContext.request.contextPath}/CompteurServlet">Dashboard</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSeance">Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe">Groupe</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription">Inscription</a></li>
+            <li class="active"><a href="#">Salle</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">Relevé de note</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletCour">Cours</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>        
+        </ul>
+    </aside> 
+
+    <main class="main-content">
+        <div class="header-actions">
+            <h1>Gestion des Salles</h1>
+            <button onclick="toggleForm()" class="new">+ Nouvelle Salle</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>TYPE SALLE</th>
+                        <th>CAPACITÉ</th>
+                        <th>NOM SALLE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%
+                    List<Salle> liste = (List<Salle>) request.getAttribute("salles");
+                    if(liste != null && !liste.isEmpty()){
+                        for(Salle e : liste){
+                    %>
+                    <tr>
+                        <td><%= e.getIdSalle() %></td>
+                        <td><span style="color: var(--accent-green)"><%= e.getType() %></span></td>
+                        <td><%= e.getCapacite() %> places</td>
+                        <td><strong><%= e.getNomSalle() %></strong></td>
+                        <td>
+                            <form method="post" action="${pageContext.request.contextPath}/ServletSalle">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="id" value="<%= e.getIdSalle() %>">
+                                <button type="submit" class="btn-delete">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <%
+                        }
+                    } else {
+                    %>
+                    <tr><td colspan="5" style="text-align:center; padding: 40px; color: var(--text-dim);">Aucune salle enregistrée</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- FORMULAIRE MODAL -->
+    <div id="productForm" class="form-container">
+        <div class="form-box">
+            <h1>Ajouter une Salle</h1>
+            <form method="post" action="ServletSalle">
+                <input type="hidden" name="action" value="add">
+                <label style="font-size: 0.8rem; color: var(--text-dim);">Capacité</label>
+                <input type="text" placeholder="Ex: 50" required name="capaciter"/>
+                
+                <label style="font-size: 0.8rem; color: var(--text-dim);">Nom de la salle</label>
+                <input type="text" placeholder="Ex: Salle A1" required name="nom"/>
+
+                <label style="font-size: 0.8rem; color: var(--text-dim);">Type de salle</label>
+                <select name="type" required>
+                    <option value="Amphi theatre">Amphithéâtre</option>
+                    <option value="Salle de tp">Salle de TP</option>
+                    <option value="Salle classique">Salle classique</option>
+                </select>
+
+                <div class="space">
+                    <button type="submit">VALIDER</button>
+                    <button type="button" class="close-btn" onclick="toggleForm()">ANNULER</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleForm() {
+    let form = document.getElementById("productForm");
+    form.style.display = (form.style.display === "flex") ? "none" : "flex";
+}
+</script>
+
+</body>
+</html>
