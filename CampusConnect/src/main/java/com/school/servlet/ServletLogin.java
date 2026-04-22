@@ -29,7 +29,7 @@ public class ServletLogin extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		req.getRequestDispatcher("connexion.jsp").forward(req,resp);
+		req.getRequestDispatcher("login.jsp").forward(req,resp);
 	}
 
 	/**
@@ -55,17 +55,17 @@ public class ServletLogin extends HttpServlet {
                     break;
 
                 case "ENSEIGNANT":
-                    response.sendRedirect("enseignant/accueil.jsp");
+                    response.sendRedirect("enseignantfinale/accueil.jsp");
                     break;
 
                 case "ELEVE":
-                    response.sendRedirect("etudiant/accueil.jsp");
+                    response.sendRedirect("eleve/accueil.jsp");
                     break;
             }
 
         } else {
             request.setAttribute("error", "Email ou mot de passe incorrect");
-            request.getRequestDispatcher("connexion.jsp").forward(request, response);
+            request.getRequestDispatcher("login.jsp").forward(request, response);
         }
         System.out.println(email);
     	System.out.println(password);

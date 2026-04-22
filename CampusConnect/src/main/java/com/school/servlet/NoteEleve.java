@@ -46,7 +46,7 @@ public class NoteEleve extends HttpServlet {
 		    User user = (User) session.getAttribute("user");
 
 		    if(user == null){
-		        resp.sendRedirect("connexion.jsp");
+		        resp.sendRedirect("login.jsp");
 		        return;
 		    }
 
@@ -67,7 +67,7 @@ public class NoteEleve extends HttpServlet {
 			req.setAttribute("moyennes", liste);
 
 		    //  LE FORWARD
-		    req.getRequestDispatcher("etudiant/note.jsp").forward(req, resp);
+		    req.getRequestDispatcher("eleve/relever.jsp").forward(req, resp);
 		
 	}
 

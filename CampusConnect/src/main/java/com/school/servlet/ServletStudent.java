@@ -8,6 +8,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.time.*;
 import java.util.*;
@@ -30,10 +32,22 @@ public class ServletStudent extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
+		
 		EtudiantDao dao= new EtudiantDao();
 		List<Etudiant> liste=dao.getAllEtudiant();
 		req.setAttribute("etudiants", liste);
-		RequestDispatcher rd=req.getRequestDispatcher("listeEtudiant.jsp");
+		RequestDispatcher rd=req.getRequestDispatcher("EtudiantFinale.jsp");
 		rd.forward(req, resp);
 		
 		//modifier un etudiant

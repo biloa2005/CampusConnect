@@ -8,6 +8,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -30,7 +32,9 @@ public class CompteurServlet extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-	CompteurDao dao=new CompteurDao();
+		
+		
+		CompteurDao dao=new CompteurDao();
 	List <Compteur> liste=dao.getNbEnseignant();
 	req.setAttribute("compteurs",liste);
 		
@@ -53,7 +57,7 @@ public class CompteurServlet extends HttpServlet {
 	CompteurDao daoI=new CompteurDao();
 	List <Compteur> listei=daoI.getNbInscrit();
 	req.setAttribute("compteursI",listei);
-	RequestDispatcher rd=req.getRequestDispatcher("dashboardAdmin.jsp");
+	RequestDispatcher rd=req.getRequestDispatcher("Dashboard.jsp");
 	rd.forward(req, resp);
 
 	}

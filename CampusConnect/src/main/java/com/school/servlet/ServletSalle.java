@@ -2,12 +2,15 @@ package com.school.servlet;
 import com.school.dao.*;
 import com.school.model.Cour;
 import com.school.model.Salle;
+import com.school.model.User;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -31,6 +34,18 @@ public class ServletSalle extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
+		//salle
 		SalleDao Salledao =new SalleDao();
 		List <Salle>liste= Salledao.getAllSalle() ;
 		req.setAttribute("salles", liste);

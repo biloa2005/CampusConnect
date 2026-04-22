@@ -37,7 +37,7 @@ public class Deconnexion extends HttpServlet {
         }
 
         // redirection vers login
-        response.sendRedirect("connexion.jsp");
+        response.sendRedirect("login.jsp");
 
 	}
 

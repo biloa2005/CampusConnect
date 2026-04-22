@@ -7,13 +7,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
 import com.school.model.*;
 import com.school.dao.*;
-import com.school.model.Etudiant;
 
 /**
  * Servlet implementation class ServletEnseignant
@@ -36,9 +37,21 @@ public class ServletEnseignant extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
+		//afficher la liste d enseignant
 		List<Enseignant> liste=enseignantdao.allEnseignant();
 		req.setAttribute("enseignants", liste);
-		RequestDispatcher rd=req.getRequestDispatcher("listeEnseignant.jsp");
+		RequestDispatcher rd=req.getRequestDispatcher("EnseignatFinal.jsp");
 		rd.forward(req, resp);
 	}
 

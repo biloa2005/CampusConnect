@@ -5,11 +5,14 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
 
 import com.school.dao.SeanceDao;
 import com.school.model.Seance;
+import com.school.model.User;
 
 /**
  * Servlet implementation class ProgrammeEtudiant
@@ -30,11 +33,22 @@ public class ProgrammeEtudiant extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+//authentification
+		HttpSession session = req.getSession();
+
+		    //  récupérer user depuis la session
+		    User user = (User) session.getAttribute("user");
+
+		    if(user == null){
+		        resp.sendRedirect("login.jsp");
+		        return;
+		    }
+
 		//liste DE SEANCE:
 		SeanceDao dao= new SeanceDao();
 		List<Seance> listeS=dao.afficherSeance();
 		req.setAttribute("seances", listeS);
-		req.getRequestDispatcher("etudiant/seance.jsp").forward(req,resp);
+		req.getRequestDispatcher("eleve/seance.jsp").forward(req,resp);
 		System.out.println(dao.afficherSeance().size());
 	}
 

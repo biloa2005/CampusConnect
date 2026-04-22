@@ -53,7 +53,7 @@ public class NoteEns extends HttpServlet {
 				GroupeDao groupedao =new GroupeDao();
 				List <Groupe>listeG= groupedao.getAllGroupeCour();
 				req.setAttribute("groupes", listeG);
-				req.getRequestDispatcher("enseignant/note.jsp").forward(req,resp);
+				req.getRequestDispatcher("enseignantfinale/note.jsp").forward(req,resp);
 				
 	}
 

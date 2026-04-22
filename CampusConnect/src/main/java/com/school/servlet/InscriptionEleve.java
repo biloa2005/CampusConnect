@@ -47,7 +47,7 @@ public class InscriptionEleve extends HttpServlet {
 		    User user = (User) session.getAttribute("user");
 
 		    if(user == null){
-		        resp.sendRedirect("connexion.jsp");
+		        resp.sendRedirect("login.jsp");
 		        return;
 		    }
 		   
@@ -65,7 +65,7 @@ public class InscriptionEleve extends HttpServlet {
 			List <Groupe>listeG= groupedao.getAllGroupeCour();
 			req.setAttribute("groupes", listeG);
 			
-		req.getRequestDispatcher("etudiant/inscription.jsp").forward(req, resp);;
+		req.getRequestDispatcher("eleve/inscription.jsp").forward(req, resp);;
 	}
 
 	/**
@@ -81,7 +81,7 @@ public class InscriptionEleve extends HttpServlet {
 		    User user = (User) session.getAttribute("user");
 
 		    if(user == null){
-		        resp.sendRedirect("connexion.jsp");
+		        resp.sendRedirect("login.jsp");
 		        return;
 		    }
 
@@ -94,7 +94,7 @@ public class InscriptionEleve extends HttpServlet {
 		 try {
 		     boolean rs=  inscriptiondao.inscrireEleve(inscription);
 		       
-		            resp.sendRedirect("etudiant/accueil.jsp");
+		            resp.sendRedirect("eleve/accueil.jsp");
 		    
 		    } catch (Exception e) {
 		        e.printStackTrace();

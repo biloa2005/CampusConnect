@@ -1,7 +1,5 @@
 package com.school.servlet;
 import com.school.*;
-import com.school.model.Cour;
-
 import com.school.model.*;
 import com.school.dao.*;
 import jakarta.servlet.ServletException;
@@ -9,6 +7,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.*;
 /**
@@ -31,10 +31,22 @@ public class ServletCour extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
+		
 		CourDao courdao =new CourDao();
 		List <Cour>liste= courdao.getAllCour();
 		req.setAttribute("cours", liste);
-		req.getRequestDispatcher("AjouterCour.jsp").forward(req,resp);
+		req.getRequestDispatcher("CourFinale.jsp").forward(req,resp);
 		
 	}
 

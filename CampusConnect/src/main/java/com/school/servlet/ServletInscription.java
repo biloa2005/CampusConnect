@@ -7,6 +7,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import com.school.model.*;
 import java.time.*;
@@ -26,6 +28,18 @@ public class ServletInscription extends HttpServlet {
 
 	
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
 		EtudiantDao dao= new EtudiantDao();
 		List<Etudiant> liste=dao.getAllEtudiant();
 		req.setAttribute("etudiants", liste);
@@ -42,7 +56,7 @@ public class ServletInscription extends HttpServlet {
 		GroupeDao groupedao =new GroupeDao();
 		List <Groupe>listeG= groupedao.getAllGroupeCour();
 		req.setAttribute("groupes", listeG);
-		req.getRequestDispatcher("Inscrire.jsp").forward(req,resp);
+		req.getRequestDispatcher("InscriptionFinale.jsp").forward(req,resp);
 		
 		
 	}

@@ -8,6 +8,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -30,6 +32,22 @@ public class ServletReleverNote extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
+		
+		/**
+		 * AFFICHER LES INFORMATION SUR LES NOTES ET MOYENNE LES ETUDIANT
+		 */
+		
 		ReleverNoteDao relever= new ReleverNoteDao();
 		List<ReleverNote> lister=relever.afficherRelever();
 		System.out.println("TAILLE LISTE = " + lister.size());
@@ -46,7 +64,7 @@ public class ServletReleverNote extends HttpServlet {
 				GroupeDao groupedao =new GroupeDao();
 				List <Groupe>listeG= groupedao.getAllGroupeCour();
 				req.setAttribute("groupes", listeG);
-				req.getRequestDispatcher("relever.jsp").forward(req,resp);
+				req.getRequestDispatcher("RELEVER FINALE.jsp").forward(req,resp);
 				
 
 	}

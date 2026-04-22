@@ -7,6 +7,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -14,8 +16,6 @@ import com.school.dao.EtudiantDao;
 import com.school.dao.GroupeDao;
 import com.school.dao.InscriptionDao;
 import com.school.dao.NoteDao;
-import com.school.model.Etudiant;
-import com.school.model.Groupe;
 
 /**
  * Servlet implementation class ServletNote
@@ -37,7 +37,19 @@ public class ServletNote extends HttpServlet {
 	 */
     NoteDao notedao = new NoteDao(); 
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-	//afficher etudiant
+	
+		//authentification
+				HttpSession session = req.getSession();
+
+				    //  récupérer user depuis la session
+				    User user = (User) session.getAttribute("user");
+
+				    if(user == null){
+				        resp.sendRedirect("login.jsp");
+				        return;
+				    }
+
+		//afficher etudiant
 		EtudiantDao dao= new EtudiantDao();
 		List<Etudiant> liste=dao.getListeEtudiantInscrit();
 		req.setAttribute("etudiants", liste);

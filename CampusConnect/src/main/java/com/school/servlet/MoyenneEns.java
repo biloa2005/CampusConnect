@@ -35,7 +35,7 @@ public class MoyenneEns extends HttpServlet {
 		List<MoyenneEtudiant> liste=moyenne.calculMoyenneGenerale();
 		System.out.println("TAILLE LISTE = " + liste.size());
 		req.setAttribute("moyennes", liste);
-		RequestDispatcher rd=req.getRequestDispatcher("enseignant/moyenne.jsp");
+		RequestDispatcher rd=req.getRequestDispatcher("enseignantfinale/moyenne.jsp");
 		rd.forward(req, resp);
 		
 	}
