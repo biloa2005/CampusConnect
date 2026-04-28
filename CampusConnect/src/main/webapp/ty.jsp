@@ -7,204 +7,201 @@
     <title>Connexion | CampusConnect</title>
     <style>
         :root {
-            /* Palette Pinterest-style (Adaptée avec ton Violet/Blanc) */
-            --primary-color: #6a11cb; 
-            --hover-color: #5a0eb3;
-            --bg-soft: #ffffff;
-            --text-dark: #211922;
-            --text-light: #767676;
-            --input-bg: #efefef;
+            /* Palette Clerk-inspired */
+            --clerk-primary: #2f81f7;
+            --clerk-hover: #1a6edb;
+            --clerk-border: #e1e4e8;
+            --clerk-bg: #ffffff;
+            --clerk-text: #111827;
+            --clerk-text-muted: #6b7280;
+            --clerk-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: "-apple-system", BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, "AnjaliOldLipi", sans-serif;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
         }
 
         body {
-            background-color: white;
+            background-color: #fafafa;
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            /* Texture de fond discrète rappelant une grille */
-            background-image: radial-gradient(#dbdbdb 1px, transparent 1px);
-            background-size: 32px 32px;
+            /* Fond avec un léger dégradé comme Clerk */
+            background-image: radial-gradient(at 0% 0%, rgba(47, 129, 247, 0.05) 0px, transparent 50%), 
+                              radial-gradient(at 100% 100%, rgba(47, 129, 247, 0.05) 0px, transparent 50%);
         }
 
-        .login-container {
-            background: var(--bg-soft);
+        .login-card {
+            background: var(--clerk-bg);
             width: 100%;
-            max-width: 484px;
-            padding: 20px 10px 24px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 11 11 20px rgb(0, 0, 0);
-            border: 1px solid #f0f0f0;
-        }
-
-        .logo-box {
-            width: 45px;
-            height: 45px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            color: white;
-            font-weight: 900;
-            font-size: 1.5rem;
-        }
-
-        h1 {
-            font-size: 32px;
-            font-weight: 600;
-            color: var(--text-dark);
-            letter-spacing: -1.2px;
-            margin-bottom: 8px;
-        }
-
-        p.subtitle {
-            font-size: 16px;
-            color: var(--text-dark);
-            margin-bottom: 32px;
-        }
-
-        form {
-            width: 268px;
-            margin: 0 auto;
-        }
-
-        .field-wrapper {
-            margin-bottom: 8px;
+            max-width: 400px;
+            padding: 40px 32px;
+            border-radius: 12px;
+            box-shadow: var(--clerk-shadow);
+            border: 1px solid var(--clerk-border);
             text-align: left;
         }
 
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: var(--clerk-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(47, 129, 247, 0.2);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--clerk-text);
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.875rem;
+            color: var(--clerk-text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
         label {
-            margin-left: 8px;
-            font-size: 12px;
-            color: var(--text-dark);
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--clerk-text);
+            margin-bottom: 6px;
         }
 
         input {
             width: 100%;
-            height: 48px;
-            border-radius: 16px;
-            border: 2px solid #cdcdcd;
-            padding: 0 16px;
-            font-size: 16px;
-            margin-top: 4px;
+            height: 40px;
+            border-radius: 6px;
+            border: 1px solid var(--clerk-border);
+            padding: 0 12px;
+            font-size: 0.9375rem;
+            color: var(--clerk-text);
             outline: none;
-            transition: border-color 0.2s;
+            transition: all 0.2s ease;
+            background-color: #ffffff;
         }
 
         input:focus {
-            border-color: #0076d3; /* Focus bleu style Pinterest */
+            border-color: var(--clerk-primary);
+            box-shadow: 0 0 0 3px rgba(47, 129, 247, 0.15);
         }
 
         input::placeholder {
-            color: var(--text-light);
+            color: #d1d5db;
         }
 
         .btn-submit {
             width: 100%;
             height: 40px;
-            background-color: var(--primary-color);
+            background-color: var(--clerk-primary);
             color: white;
             border: none;
-            border-radius: 20px;
-            font-size: 15px;
-            font-weight: 700;
+            border-radius: 6px;
+            font-size: 0.9375rem;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 12px;
-            transition: transform 0.1s;
-        }
-
-        .btn-submit:active {
-            transform: scale(0.95);
+            margin-top: 8px;
+            transition: background-color 0.2s;
         }
 
         .btn-submit:hover {
-            background-color: var(--hover-color);
+            background-color: var(--clerk-hover);
         }
 
-        .divider {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin: 18px 0;
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 24px;
         }
 
-        .footer-links {
-            margin-top: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 0 40px;
-            line-height: 1.5;
+        .footer p {
+            font-size: 0.8125rem;
+            color: var(--clerk-text-muted);
+            line-height: 1.6;
         }
 
-        .footer-links a {
-            color: var(--text-dark);
+        .footer a {
+            color: var(--clerk-primary);
             text-decoration: none;
+            font-weight: 600;
         }
 
-        .footer-links a:hover {
+        .footer a:hover {
             text-decoration: underline;
         }
 
-        /* Animation d'apparition */
-        .login-container {
-            animation: fadeIn 0.4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        /* Animation d'entrée */
+        .login-card {
+            animation: slideUp 0.4s ease-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-<div class="login-container">
-    <!-- Icône Logo -->
-    <div class="logo-box">C</div>
-    
-    <h1>Bienvenue sur Campus</h1>
-    <p class="subtitle">Le savoir à portée de clic</p>
+<div class="login-card">
+    <div class="header">
+        <div class="logo-box">C</div>
+        <h1>Se connecter</h1>
+        <p class="subtitle">Accédez à votre espace CampusConnect</p>
+    </div>
 
     <form method="post" action="ServletLogin" id="loginForm">
         
-        <div class="field-wrapper">
-            <label for="email">E-mail</label>
-            <input type="text" id="email" name="email" placeholder="E-mail" required>
+        <div class="form-group">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" placeholder="nom@exemple.com" required>
         </div>
 
-        <div class="field-wrapper">
-            <label for="motpasse">Mot de passe</label>
-            <input type="text" id="motpasse" name="motpasse" placeholder="Créer un mot de passe" required>
+        <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <label for="motpasse" style="margin-bottom: 0;">Mot de passe</label>
+                <a href="#" style="font-size: 0.75rem; color: var(--clerk-primary); text-decoration: none; font-weight: 500;">Oublié ?</a>
+            </div>
+            <input type="password" id="motpasse" name="motpasse" placeholder="Votre mot de passe" required>
         </div>
 
-        <button type="submit" class="btn-submit">Se connecter</button>
+        <button type="submit" class="btn-submit">Continuer</button>
     </form>
 
-    <div class="divider">OU</div>
-
-    <div class="footer-links">
-        <p>En continuant, vous acceptez les <b>Conditions d'utilisation</b> de CampusConnect.</p>
-        <br>
-        <p><a href="#">Mot de passe oublié ?</a></p>
-        <p>Vous ne faites pas encore partie de l'école ? <a href="#">S'inscrire</a></p>
+    <div class="footer">
+        <p>Pas encore de compte ? <a href="#">S'inscrire</a></p>
     </div>
 </div>
 
 <script>
     document.getElementById('loginForm').addEventListener('submit', function(e) {
         const btn = this.querySelector('.btn-submit');
-        btn.innerText = 'Chargement...';
-        btn.style.opacity = '0.7';
+        btn.innerHTML = '<span style="opacity: 0.8">Connexion en cours...</span>';
+        btn.style.cursor = 'not-allowed';
+        btn.disabled = true;
     });
 </script>
 

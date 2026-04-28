@@ -182,7 +182,7 @@
                     </div>
                     <div class="form-group full-width">
                         <label>Code du groupe</label>
-                        <input type="text" placeholder="GRP-001" name="codeG" required>
+                        <input type="text" placeholder="1001" name="codeG" required>
                     </div>
                     
                     <div class="form-group">

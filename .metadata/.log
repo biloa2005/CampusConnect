@@ -7667,3 +7667,675 @@ Java Model Exception: Error in Java Model (code 1012): Timed out while retrievin
 	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
 !SUBENTRY 1 org.eclipse.jdt.core 4 1012 2026-04-22 22:57:35.241
 !MESSAGE Timed out while retrieving the attached javadoc for HttpServletRequest {key=Ljakarta/servlet/http/HttpServletRequest;} [in HttpServletRequest.class [in jakarta.servlet.http [in C:\Users\Nel-Tech\Desktop\javaee\apache-tomcat-10.1.50\lib\servlet-api.jar]]] 
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.555
+!MESSAGE [Info] Document is null for editor: ServletLogin.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.556
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletLogin.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.604
+!MESSAGE [Info] Document is null for editor: moyenneetudiant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.605
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/moyenneetudiant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.648
+!MESSAGE [Info] Document is null for editor: addSalle.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.649
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/addSalle.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.692
+!MESSAGE [Info] Document is null for editor: listesalle.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.693
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/listesalle.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.735
+!MESSAGE [Info] Document is null for editor: RELEVER FINALE.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.736
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/RELEVER%20FINALE.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.790
+!MESSAGE [Info] Document is null for editor: dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.791
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/dashboard.jsp
+
+!ENTRY org.eclipse.lsp4e 4 0 2026-04-22 23:06:28.808
+!MESSAGE [Error]	Notification handler 'textDocument/didClose' failed with message: Debug Failure. False expression.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.849
+!MESSAGE [Info] Document is null for editor: sallefinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.850
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/sallefinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.903
+!MESSAGE [Info] Document is null for editor: moyennefinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.904
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/moyennefinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.956
+!MESSAGE [Info] Document is null for editor: ServletMoyenneEtudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:28.957
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletMoyenneEtudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:29.002
+!MESSAGE [Info] Document is null for editor: ServletSalle.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:29.003
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletSalle.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:29.075
+!MESSAGE [Info] Document is null for editor: ty.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:29.075
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/ty.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:29.129
+!MESSAGE [Info] Document is null for editor: login.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-22 23:06:29.129
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/login.jsp
+!SESSION 2026-04-23 00:21:12.008 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-23 00:21:20.075
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-23 00:21:26.542
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 00:21:31.995
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 00:21:31.998
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 00:21:32.388
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-23 00:21:35.598
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 00:21:40.831
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-23 00:21:41.101
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 00:21:41.102
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 00:21:41.179
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 00:21:41.187
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-23 00:21:41.294
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 00:28:35.986
+!MESSAGE [Info] Document is null for editor: login.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 00:28:35.987
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/login.jsp
+!SESSION 2026-04-23 09:15:23.623 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-23 09:16:20.404
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-23 09:16:45.954
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 09:16:53.717
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 09:16:53.720
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 09:16:54.012
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-23 09:16:58.078
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 09:17:02.688
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-23 09:17:02.882
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 09:17:02.883
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 09:17:02.934
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-23 09:17:02.937
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-23 09:17:03.023
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 09:20:52.930
+!MESSAGE [Info] Document is null for editor: login.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-23 09:20:52.931
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/login.jsp
+!SESSION 2026-04-24 12:59:33.406 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-24 13:00:32.254
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-24 13:00:39.494
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 13:00:48.080
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 13:00:48.083
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 13:00:48.427
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-24 13:00:53.012
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 13:00:58.019
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-24 13:00:58.238
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 13:00:58.238
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 13:00:58.289
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 13:00:58.295
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-24 13:00:58.420
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.353
+!MESSAGE [Info] Document is null for editor: listeSeance.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.354
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/listeSeance.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.407
+!MESSAGE [Info] Document is null for editor: AjouterCour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.408
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/AjouterCour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.461
+!MESSAGE [Info] Document is null for editor: EnseignatFinal.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.462
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/EnseignatFinal.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.508
+!MESSAGE [Info] Document is null for editor: CourFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.509
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/CourFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.542
+!MESSAGE [Info] Document is null for editor: dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.543
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.578
+!MESSAGE [Info] Document is null for editor: login.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.579
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/login.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.618
+!MESSAGE [Info] Document is null for editor: ty.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.619
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/ty.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.674
+!MESSAGE [Info] Document is null for editor: GroupeFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:01:22.675
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/GroupeFinale.jsp
+!SESSION 2026-04-24 14:07:38.519 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-24 14:07:45.861
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-24 14:07:49.768
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:07:55.442
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:07:55.445
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:07:55.834
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-24 14:07:59.155
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 14:08:04.268
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-24 14:08:04.461
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 14:08:04.462
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 14:08:04.524
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-24 14:08:04.527
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-24 14:08:04.809
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:12:39.396
+!MESSAGE [Info] Document is null for editor: listeEtudiant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:12:39.397
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/listeEtudiant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:12:39.461
+!MESSAGE [Info] Document is null for editor: GroupeFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:12:39.462
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/GroupeFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:12:39.526
+!MESSAGE [Info] Document is null for editor: accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-24 14:12:39.527
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/enseignant/accueil.jsp
+!SESSION 2026-04-27 10:57:17.228 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 10:58:15.214
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 10:58:21.083
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 10:58:29.328
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 10:58:29.331
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 10:58:29.610
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-27 10:58:33.346
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 10:58:42.586
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 10:58:42.832
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 10:58:42.832
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 10:58:42.883
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 10:58:42.884
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 10:58:43.009
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.611
+!MESSAGE [Info] Document is null for editor: ajouterEnseignant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.612
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/ajouterEnseignant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.655
+!MESSAGE [Info] Document is null for editor: SeanceDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.656
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/SeanceDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.687
+!MESSAGE [Info] Document is null for editor: ProgrammeSeance.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.688
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ProgrammeSeance.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.728
+!MESSAGE [Info] Document is null for editor: accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.729
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/enseignant/accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.762
+!MESSAGE [Info] Document is null for editor: note.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.762
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/enseignantfinale/note.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.785
+!MESSAGE [Info] Document is null for editor: NewFile.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.786
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/NewFile.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.805
+!MESSAGE [Info] Document is null for editor: cour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.805
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/cour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.829
+!MESSAGE [Info] Document is null for editor: dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.829
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.880
+!MESSAGE [Info] Document is null for editor: addNote.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:23:27.880
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/addNote.jsp
+!SESSION 2026-04-27 11:28:43.530 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 11:28:50.764
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 11:28:55.727
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:29:01.522
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:29:01.525
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:29:01.896
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-27 11:29:04.968
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 11:29:09.577
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 11:29:09.726
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 11:29:09.727
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 11:29:09.764
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 11:29:09.767
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 11:29:09.851
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.096
+!MESSAGE [Info] Document is null for editor: ajouterEnseignant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.097
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/ajouterEnseignant.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.151
+!MESSAGE [Info] Document is null for editor: CompteurServlet.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.152
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/CompteurServlet.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.204
+!MESSAGE [Info] Document is null for editor: EnseignatFinal.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.205
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/EnseignatFinal.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.243
+!MESSAGE [Info] Document is null for editor: addNote.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.244
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/addNote.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.310
+!MESSAGE [Info] Document is null for editor: NoteFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 11:46:51.310
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/NoteFinale.jsp
+!SESSION 2026-04-27 13:07:40.930 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 13:07:48.635
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 13:07:55.135
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 13:08:01.014
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 13:08:01.019
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 13:08:01.370
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-27 13:08:04.474
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 13:08:09.564
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 13:08:09.747
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 13:08:09.748
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 13:08:09.815
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 13:08:09.818
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 13:08:09.946
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 13:39:21.288
+!MESSAGE [Info] Document is null for editor: NoteFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 13:39:21.289
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/NoteFinale.jsp
+!SESSION 2026-04-27 20:30:00.638 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 20:30:58.665
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-27 20:31:04.310
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 20:31:11.656
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 20:31:11.658
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 20:31:12.041
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-27 20:31:17.289
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 20:31:22.941
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 20:31:23.356
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 20:31:23.357
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 20:31:23.469
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-27 20:31:23.471
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-27 20:31:23.663
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 21:03:47.063
+!MESSAGE [Info] Document is null for editor: NoteFinale.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-27 21:03:47.064
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/NoteFinale.jsp
+!SESSION 2026-04-28 04:58:52.736 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-28 04:58:59.747
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-28 04:59:06.053
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-28 04:59:12.852
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-28 04:59:12.853
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-28 04:59:12.892
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-28 04:59:17.487
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-28 04:59:23.480
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-28 04:59:23.880
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-28 04:59:23.882
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-28 04:59:24.032
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-28 04:59:24.107
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-28 04:59:24.335
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined

@@ -6,133 +6,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CampusConnect - Dashboard</title>
+    <title>CampusConnect - Pinterest Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            /* Palette Systhag - Noir, Blanc, Vert + Accents */
-            --bg-deep: #080a0f;
-            --sidebar-bg: #062c1f; /* Vert forêt profond */
-            --accent-green: #00ff88;
-            --accent-blue: #00d4ff;
-            --text-main: #ffffff;
-            --text-dim: #8e9aaf;
-            --border-color: #1a1f2e;
-            --card-bg: #11141d;
-            
-            /* Couleurs spécifiques aux catégories */
-            --prof-color: #00ff88;
-            --stud-color: #00d4ff;
-            --cour-color: #ff3e6c;
+            --pinterest-red: #e60023;
+            --deep-black: #111111;
+            --soft-white: #ffffff;
+            --off-white: #f0f0f0;
+            --gray-text: #5f5f5f;
+            --border-light: #efefef;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 
         body {
-            background-color: var(--bg-deep);
-            color: var(--text-main);
+            background-color: var(--soft-white);
+            color: var(--deep-black);
             display: flex;
-            min-height: 100vh;
         }
 
-        /* --- SIDEBAR AVEC MOTIF VAGUES DISCRET --- */
+        /* --- SIDEBAR PINTEREST STYLE --- */
         .sidebar {
-            width: 260px;
-            background-color: var(--sidebar-bg);
-            /* Motif : Lignes ondulées subtiles */
-            background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://w3.org d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.147 39.647 12.6 46.59 12.6c6.944 0 12.952 2.547 22.551 6.337l1.767.661c.369.138.732.272 1.09.402H21.184z' fill='%2300ff88' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
-            border-right: 1px solid var(--border-color);
-            display: flex; flex-direction: column;
-            padding: 30px 0; position: fixed; height: 100vh;
-            z-index: 100;
+            width: 280px;
+            background-color: var(--soft-white);
+            height: 100vh;
+            position: fixed;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-light);
         }
 
         .logo { 
-            padding: 0 25px 40px; 
-            font-size: 1.4rem; 
-            font-weight: 800; 
-            color: #fff;
-            letter-spacing: -0.5px;
+            padding: 10px 15px 30px; 
+            font-size: 1.6rem; 
+            font-weight: 700; 
+            color: var(--pinterest-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .logo span { color: var(--accent-green); }
 
         .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 5px; }
+        
         .sidebar ul li a, .sidebar ul li.active {
-            padding: 12px 25px; display: block; text-decoration: none;
-            color: rgba(255,255,255,0.6); font-size: 0.9rem; transition: 0.3s;
-            margin: 2px 15px; border-radius: 8px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--deep-black);
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: background 0.3s;
         }
 
-        .sidebar ul li a:hover { 
-            background-color: rgba(255,255,255,0.08); 
-            color: var(--accent-green);
-            padding-left: 30px;
-        }
+        .sidebar ul li a:hover { background-color: var(--off-white); }
+        
         .sidebar ul li.active {
-            background: linear-gradient(90deg, var(--accent-green), #00cc6e);
-            color: #062c1f;
-            font-weight: 700;
-            box-shadow: 0 4px 15px rgba(0,255,136,0.2);
+            background-color: var(--deep-black);
+            color: var(--soft-white);
         }
+
+        .sidebar ul li a i { font-size: 1.2rem; width: 25px; text-align: center; }
 
         /* --- MAIN CONTENT --- */
-        .main-content { margin-left: 260px; width: calc(100% - 260px); padding: 50px; }
+        .main-content { margin-left: 280px; width: calc(100% - 280px); padding: 30px 50px; }
 
         .header {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 50px; padding-bottom: 25px; border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
         }
 
-        .header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.5px; }
+        .header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -1px; }
 
         .btn-logout {
-            background: rgba(255, 62, 108, 0.1); color: #ff3e6c; border: 1px solid rgba(255, 62, 108, 0.3);
-            padding: 10px 22px; border-radius: 50px; cursor: pointer; transition: 0.3s; 
-            font-weight: 600; font-size: 0.8rem;
+            background: var(--off-white); color: var(--deep-black); border: none;
+            padding: 12px 20px; border-radius: 25px; cursor: pointer; 
+            font-weight: 700; transition: 0.2s;
         }
-        .btn-logout:hover { background: #ff3e6c; color: white; }
+        .btn-logout:hover { background: #e2e2e2; }
 
-        /* --- STAT CARDS (STRUCTURE CONSERVÉE) --- */
+        /* --- STAT CARDS (MASONRY INSPIRED) --- */
         .cards-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px; margin-bottom: 40px;
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px; 
+            margin-bottom: 40px;
         }
 
         .card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            padding: 30px; border-radius: 20px; transition: all 0.4s ease;
-            position: relative; overflow: hidden;
+            background: var(--soft-white);
+            padding: 25px;
+            border-radius: 32px; /* Coins très arrondis style Pinterest */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
         }
-        .card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.15); box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+        
+        .card:hover { transform: scale(1.02); cursor: pointer; }
 
-        .card h3 { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; }
-        .card .value { font-size: 2.5rem; font-weight: 800; display: block; }
+        .card .icon-wrapper {
+            width: 60px; height: 60px;
+            background: var(--off-white);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 15px;
+            color: var(--pinterest-red);
+            font-size: 1.5rem;
+        }
 
-        /* Styles bordures latérales (Systhag Style) */
-        .card.prof { border-left: 4px solid var(--prof-color); }
-        .card.prof .value { color: var(--prof-color); }
-        .card.stud { border-left: 4px solid var(--stud-color); }
-        .card.stud .value { color: var(--stud-color); }
-        .card.cour { border-left: 4px solid var(--cour-color); }
-        .card.cour .value { color: var(--cour-color); }
+        .card h3 { font-size: 0.9rem; color: var(--gray-text); margin-bottom: 8px; font-weight: 600; }
+        .card .value { font-size: 2.5rem; font-weight: 800; color: var(--deep-black); }
+
+        /* --- TABLE SECTION --- */
+        .section-title { margin-bottom: 20px; font-size: 1.4rem; font-weight: 700; }
+        
+        .table-container {
+            background-color: var(--soft-white);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-light);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { 
+            text-align: left; padding: 15px; 
+            font-size: 0.85rem; color: var(--gray-text); 
+            border-bottom: 1px solid var(--border-light);
+        }
+        td { padding: 18px 15px; border-bottom: 1px solid var(--border-light); font-weight: 500; }
+        
+        tr:last-child td { border-bottom: none; }
+
+        .status { 
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; 
+        }
+        .status.success { background: #e1f5e9; color: #0e8a16; }
+        .status.pending { background: #fff4e5; color: #a35200; }
 
     </style>
 </head>
 <body>
 
     <aside class="sidebar">
-        <h2 class="logo">Campus<span>Connect</span></h2>
+        <div class="logo">
+            <i class="fab fa-pinterest"></i> CampusConnect
+        </div>
         <ul>
-            <li class="active">Dashboard</li>
-            <li><a href="${pageContext.request.contextPath}/ServletEnseignant">Enseignant</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletStudent">Etudiant</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletSeance">Seances</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletGroupe">Groupe</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletInscription">Inscription</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletSalle">Salle</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletReleverNote">Relevé de notes</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant">Moyenne</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletCour">Cours</a></li>
-            <li><a href="${pageContext.request.contextPath}/ServletNote">Note</a></li>
+            <li class="active"><i class="fas fa-th-large"></i> Dashboard</li>
+            <li><a href="${pageContext.request.contextPath}/ServletEnseignant"><i class="fas fa-chalkboard-teacher"></i> Enseignant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletStudent"><i class="fas fa-user-graduate"></i> Etudiant</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSeance"><i class="fas fa-calendar-alt"></i> Seances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletGroupe"><i class="fas fa-users"></i> Groupe</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletInscription"><i class="fas fa-user-plus"></i> Inscription</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletSalle"><i class="fas fa-door-open"></i> Salle</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletReleverNote"><i class="fas fa-file-invoice"></i> Relevé</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletMoyenneEtudiant"><i class="fas fa-chart-line"></i> Moyenne</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletCour"><i class="fas fa-book"></i> Cours</a></li>
+            <li><a href="${pageContext.request.contextPath}/ServletNote"><i class="fas fa-pen-nib"></i> Note</a></li>
         </ul>
     </aside>
 
@@ -140,13 +180,13 @@
         <header class="header">
             <h1>Tableau de Bord</h1>
             <form action="${pageContext.request.contextPath}/Deconnexion" method="get">
-                <button type="submit" class="btn-logout">Se déconnecter</button>
+                <button type="submit" class="btn-logout">Déconnexion</button>
             </form>
         </header>
 
         <div class="cards-grid">
-            <!-- PROFESSEUR -->
-            <div class="card prof">
+            <div class="card">
+                <div class="icon-wrapper"><i class="fas fa-user-tie"></i></div>
                 <h3>Professeurs</h3>
                 <span class="value">
                     <%
@@ -158,8 +198,8 @@
                 </span>
             </div>
 
-            <!-- ETUDIANT -->
-            <div class="card stud">
+            <div class="card">
+                <div class="icon-wrapper"><i class="fas fa-graduation-cap"></i></div>
                 <h3>Étudiants</h3>
                 <span class="value">
                     <%
@@ -171,8 +211,8 @@
                 </span>
             </div>
 
-            <!-- COURS -->
-            <div class="card cour">
+            <div class="card">
+                <div class="icon-wrapper"><i class="fas fa-laptop-code"></i></div>
                 <h3>Cours</h3>
                 <span class="value">
                     <%
@@ -183,6 +223,60 @@
                     %>
                 </span>
             </div>
+
+            <div class="card">
+                <div class="icon-wrapper"><i class="fas fa-clock"></i></div>
+                <h3>Séances</h3>
+                <span class="value">
+                    <%
+                    List<Compteur> listes = (List<Compteur>) request.getAttribute("compteursS");
+                    if(listes != null && !listes.isEmpty()){
+                        for(Compteur e : listes){ out.print(e.getNb()); }
+                    } else { out.print("0"); }
+                    %>
+                </span>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Inscriptions</h3>
+                <span class="value">
+                    <%
+                    List<Compteur> listei = (List<Compteur>) request.getAttribute("compteursI");
+                    if(listei != null && !listei.isEmpty()){
+                        for(Compteur e : listei){ out.print(e.getNb()); }
+                    } else { out.print("0"); }
+                    %>
+                </span>
+            </div>
+        </div>
+
+        <h2 class="section-title">Activités récentes</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Ville</th>
+                        <th>Statut</th>
+                        <th>Montant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Press</td>
+                        <td>London</td>
+                        <td><span class="status success">Livré</span></td>
+                        <td>$920</td>
+                    </tr>
+                    <tr>
+                        <td>Maria</td>
+                        <td>Paris</td>
+                        <td><span class="status pending">En cours</span></td>
+                        <td>$452</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </main>
 

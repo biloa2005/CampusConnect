@@ -85,6 +85,36 @@
 
         tr:last-child td { border-bottom: none; }
         tr:hover td { background-color: rgba(255,255,255,0.02); }
+          .btn-new {
+            background-color: var(--accent-blue); color: white; border: none;
+            padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;
+        }
+   /* --- MODAL FORM --- */
+        .form-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+
+        .form-box {
+            background: var(--card-bg); padding: 30px; border-radius: 16px;
+            width: 550px; border: 1px solid var(--border-color);
+        }
+
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .full-width { grid-column: span 2; }
+
+        label { display: block; margin-bottom: 5px; color: var(--text-dim); font-size: 0.8rem; }
+        input, select {
+            width: 100%; padding: 10px; background: var(--bg-deep);
+            border: 1px solid var(--border-color); border-radius: 6px; color: white;
+        }
+
+        .form-footer { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-submit { background: var(--accent-blue); color: white; border: none; flex: 2; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-close { background: transparent; color: var(--text-dim); border: 1px solid var(--border-color); flex: 1; padding: 12px; border-radius: 8px; cursor: pointer; }
+
 
     </style>
 </head>
@@ -112,6 +142,8 @@
     <main class="main-content">
         <div class="header-actions">
             <h1>Catalogue des Cours</h1>
+             
+            <button onclick="toggleForm()" class="btn-new">+ Ajouter un Cour </button>
         </div>
 
         <div class="table-container">
@@ -131,7 +163,7 @@
                         for(Cour e : liste){
                     %>
                     <tr>
-                        <td><strong style="color: var(--text-main)"><%= e.getIntituler() %></strong></td>
+                        <td><strong style="color: var(--text-main)"><%= e.getIntituler().toUpperCase() %></strong></td>
                         <td style="color: var(--text-dim); max-width: 400px;"><%= e.getDescription() %></td>
                         <td><span class="hour-tag"><%= e.getHeure() %> heures</span></td>
                         <td><span class="code-badge"><%= e.getCode() %></span></td>
@@ -148,6 +180,48 @@
             </table>
         </div>
     </main>
-
+ <!-- FORMULAIRE MODAL -->
+    <div id="productForm" class="form-overlay">
+        <div class="form-box">
+            <h2>Nouveau cour</h2>
+            <form method="post" action="ServletCour">
+                <input type="hidden" name="action" value="add">
+                
+                <div class="grid-form">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" name="intituler" required placeholder="Allemand">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" name="description" required placeholder="apprendre base de mathematique">
+                    </div>
+                    <div class="form-group">
+                        <label>Code cour</label>
+                        <input type="text" name="code" required placeholder="7547">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre d'heure</label>
+                        <input type="text" name="heure" required placeholder="15">
+                    </div>
+                    
+                <div class="form-footer">
+                    <button type="submit" class="btn-submit">Enregistrer</button>
+                    <button type="button" class="btn-close" onclick="toggleForm()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+     <script>
+  function toggleForm(){
+      const form = document.getElementById("productForm");
+      form.style.display = (form.style.display === "flex") ? "none" : "flex";
+  }
+  window.onclick = function(event) {
+      const modal = document.getElementById("productForm");
+      if (event.target == modal) toggleForm();
+  }
+    </script>
 </body>
+ 
 </html>
