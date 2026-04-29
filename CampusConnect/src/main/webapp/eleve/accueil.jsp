@@ -84,7 +84,9 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    .btn-logout:hover { background: var(--pin-hover); }
+    .btn-logout:hover { background:  #e60023;
+    color:white;
+    }
 
     /* ========== HERO SECTION PINTEREST ========== */
     .hero {

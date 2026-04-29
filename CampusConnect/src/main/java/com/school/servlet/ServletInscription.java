@@ -35,7 +35,7 @@ public class ServletInscription extends HttpServlet {
 				    //  récupérer user depuis la session
 				    User user = (User) session.getAttribute("user");
 
-				    if(user == null){
+				    if(user == null || (user.getRole().equals("ELEVE") || user.getRole().equals("ENSEIGNANT"))){
 				        resp.sendRedirect("login.jsp");
 				        return;
 				    }
@@ -56,7 +56,7 @@ public class ServletInscription extends HttpServlet {
 		GroupeDao groupedao =new GroupeDao();
 		List <Groupe>listeG= groupedao.getAllGroupeCour();
 		req.setAttribute("groupes", listeG);
-		req.getRequestDispatcher("InscriptionFinale.jsp").forward(req,resp);
+		req.getRequestDispatcher("admin/inscription.jsp").forward(req,resp);
 		
 		
 	}

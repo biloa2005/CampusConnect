@@ -72,6 +72,7 @@
             background-color: var(--text-dark);
             color: var(--white);
             border-radius: 24px;
+            padding:7px;
         }
 
         .btn-logout {
@@ -86,7 +87,8 @@
         }
 
         .btn-logout:hover {
-            background-color: #e2e2e2;
+           background:  #e60023;
+    color:white;
         }
 
         /* --- MAIN CONTENT --- */
@@ -176,9 +178,9 @@
     <div class="navbar">
         <h1>CAMPUS CONNECT</h1>
         <ul>
-            <a href="${pageContext.request.contextPath}/eleve/accueil.jsp"><li class="active">Accueil</li></a>
+            <a href="${pageContext.request.contextPath}/eleve/accueil.jsp"><li>Accueil</li></a>
             <a href="${pageContext.request.contextPath}/ProgrammeEtudiant"><li>Séance</li></a>
-            <a href="${pageContext.request.contextPath}/InscriptionEleve"><li>Inscription</li></a>
+            <a href="${pageContext.request.contextPath}/InscriptionEleve" ><li class="active">Inscription</li></a>
             <a href="${pageContext.request.contextPath}/NoteEleve"><li>Relevé</li></a>
         </ul>
         <form action="${pageContext.request.contextPath}/Deconnexion" method="get" style="display:inline;">

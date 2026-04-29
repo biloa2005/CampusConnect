@@ -177,9 +177,9 @@
 <body>
 
     <header class="navbar">
-        <h1><i class="fab fa-pinterest"></i> CAMPUS CONNECT</h1>
+        <h1> CAMPUS CONNECT</h1>
         <ul>
-            <li><a href="enseignant/accueil.jsp">Accueil</a></li>
+            <li><a href="proff/accueil.jsp">Accueil</a></li>
             <li><a href="#" class="active">Séances</a></li>
             <li><a href="${pageContext.request.contextPath}/NoteEns">Notes</a></li>
             <li><a href="${pageContext.request.contextPath}/MoyenneEns">Moyennes</a></li>

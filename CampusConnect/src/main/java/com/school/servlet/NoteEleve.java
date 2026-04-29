@@ -45,7 +45,7 @@ public class NoteEleve extends HttpServlet {
 		    //  récupérer user depuis la session
 		    User user = (User) session.getAttribute("user");
 
-		    if(user == null){
+		    if(user == null || (user.getRole().equals("ENSEIGNANT"))){
 		        resp.sendRedirect("login.jsp");
 		        return;
 		    }

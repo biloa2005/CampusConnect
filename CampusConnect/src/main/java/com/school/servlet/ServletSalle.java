@@ -40,7 +40,7 @@ public class ServletSalle extends HttpServlet {
 				    //  récupérer user depuis la session
 				    User user = (User) session.getAttribute("user");
 
-				    if(user == null){
+				    if(user == null || (user.getRole().equals("ELEVE") || user.getRole().equals("ENSEIGNANT"))){
 				        resp.sendRedirect("login.jsp");
 				        return;
 				    }
@@ -49,7 +49,7 @@ public class ServletSalle extends HttpServlet {
 		SalleDao Salledao =new SalleDao();
 		List <Salle>liste= Salledao.getAllSalle() ;
 		req.setAttribute("salles", liste);
-		req.getRequestDispatcher("sallefinale.jsp").forward(req,resp);
+		req.getRequestDispatcher("admin/salle.jsp").forward(req,resp);
 		
 	}
 

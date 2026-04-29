@@ -82,8 +82,9 @@
         }
 
         .btn-logout:hover {
-            background: white;
-            color: var(--deep-black);
+            background:  #e60023;
+           /*  color: var(--deep-black); */
+           color:white;
         }
 
         /* --- HERO SECTION --- */
@@ -193,11 +194,11 @@
 
     <header class="navbar">
         <a href="#" class="logo">
-            <i class="fab fa-pinterest"></i> CampusConnect
+             CampusConnect
         </a>
         <ul class="nav-links">
             <li><a href="#">Accueil</a></li>
-            <li><a href="${pageContext.request.contextPath}/ProgrammeEtudiant">Séances</a></li>
+            <li><a href="${pageContext.request.contextPath}/ProgrammeSeance">Séances</a></li>
             <li><a href="${pageContext.request.contextPath}/NoteEns">Notes</a></li>
             <li><a href="${pageContext.request.contextPath}/MoyenneEns">Moyennes</a></li>
             <li>
@@ -217,7 +218,7 @@
             <p>Chaque cours est une opportunité d'inspirer. Commençons dès maintenant.</p>
             
             <div class="cta-group">
-                <a href="${pageContext.request.contextPath}/ProgrammeEtudiant" class="btn-primary">
+                <a href="${pageContext.request.contextPath}/ProgrammeSeance" class="btn-primary">
                     <i class="fas fa-calendar-alt"></i> Voir mes séances
                 </a>
                 <a href="${pageContext.request.contextPath}/NoteEns" class="btn-secondary">

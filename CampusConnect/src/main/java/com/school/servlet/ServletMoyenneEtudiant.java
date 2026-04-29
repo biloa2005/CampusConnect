@@ -43,7 +43,7 @@ public class ServletMoyenneEtudiant extends HttpServlet {
 				    //  récupérer user depuis la session
 				    User user = (User) session.getAttribute("user");
 
-				    if(user == null){
+				    if(user == null || (user.getRole().equals("ELEVE") || user.getRole().equals("ENSEIGNANT"))){
 				        resp.sendRedirect("login.jsp");
 				        return;
 				    }
@@ -53,7 +53,7 @@ public class ServletMoyenneEtudiant extends HttpServlet {
 		System.out.println("TAILLE LISTE = " + liste
 				.size());
 		req.setAttribute("moyennes", liste);
-		RequestDispatcher rd=req.getRequestDispatcher("moyennefinale.jsp");
+		RequestDispatcher rd=req.getRequestDispatcher("admin/NewFile.jsp");
 		rd.forward(req, resp);
 		
 	}

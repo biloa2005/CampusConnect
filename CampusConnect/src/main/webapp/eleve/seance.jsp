@@ -74,7 +74,10 @@
             cursor: pointer;
             transition: background 0.2s;
         }
-        .btn-logout:hover { background-color: var(--pin-hover); }
+        .btn-logout:hover { 
+        background:  #e60023;
+    color:white;
+        }
 
         /* --- HEADER --- */
         .header-title {

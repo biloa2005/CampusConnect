@@ -36,7 +36,7 @@ public class ServletGroupe extends HttpServlet {
 				    //  récupérer user depuis la session
 				    User user = (User) session.getAttribute("user");
 
-				    if(user == null){
+				    if(user == null || (user.getRole().equals("ELEVE") || user.getRole().equals("ENSEIGNANT"))){
 				        resp.sendRedirect("login.jsp");
 				        return;
 				    }
@@ -55,7 +55,7 @@ public class ServletGroupe extends HttpServlet {
 				GroupeDao groupedao =new GroupeDao();
 				List <Groupe>listeG= groupedao.getAllGroupeCour();
 				req.setAttribute("groupes", listeG);
-				RequestDispatcher rd=req.getRequestDispatcher("GroupeFinale.jsp");
+				RequestDispatcher rd=req.getRequestDispatcher("admin/groupe.jsp");
 				rd.forward(req, resp);
 				
 	}

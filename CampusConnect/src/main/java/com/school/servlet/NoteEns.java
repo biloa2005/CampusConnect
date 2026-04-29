@@ -6,6 +6,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -16,6 +18,7 @@ import com.school.model.Etudiant;
 import com.school.model.Groupe;
 import com.school.model.Note;
 import com.school.model.ReleverNote;
+import com.school.model.User;
 
 /**
  * Servlet implementation class NoteEns
@@ -37,6 +40,18 @@ public class NoteEns extends HttpServlet {
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		//authentification
+		HttpSession session = req.getSession();
+
+		    //  récupérer user depuis la session
+		    User user = (User) session.getAttribute("user");
+
+		    if(user == null || (user.getRole().equals("ELEVE"))){
+		        resp.sendRedirect("login.jsp");
+		        return;
+		    }
+
+		
 		ReleverNoteDao relever= new ReleverNoteDao();
 		List<ReleverNote> lister=relever.afficherRelever();
 		System.out.println("TAILLE LISTE = " + lister.size());
@@ -53,7 +68,7 @@ public class NoteEns extends HttpServlet {
 				GroupeDao groupedao =new GroupeDao();
 				List <Groupe>listeG= groupedao.getAllGroupeCour();
 				req.setAttribute("groupes", listeG);
-				req.getRequestDispatcher("enseignantfinale/note.jsp").forward(req,resp);
+				req.getRequestDispatcher("proff/note.jsp").forward(req,resp);
 				
 	}
 

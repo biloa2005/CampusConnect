@@ -159,7 +159,7 @@
 
     <aside class="sidebar">
         <div class="logo">
-            <i class="fab fa-pinterest"></i> CampusConnect
+          CampusConnect
         </div>
         <ul>
             <li class="active"><i class="fas fa-th-large"></i> Dashboard</li>
@@ -256,24 +256,24 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Nom</th>
-                        <th>Ville</th>
-                        <th>Statut</th>
-                        <th>Montant</th>
+                        <th>XXX</th>
+                        <th>VVV</th>
+                        <th>SSSS</th>
+                        <th>MMMM</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Press</td>
-                        <td>London</td>
-                        <td><span class="status success">Livré</span></td>
-                        <td>$920</td>
+                        <td>supprimer</td>
+                        <td>Payer</td>
+                        <td><span class="status success">0</span></td>
+                        <td>0</td>
                     </tr>
                     <tr>
-                        <td>Maria</td>
-                        <td>Paris</td>
-                        <td><span class="status pending">En cours</span></td>
-                        <td>$452</td>
+                        <td>SUPPRIMER</td>
+                        <td>Payer</td>
+                        <td><span class="status pending">0</span></td>
+                        <td>0</td>
                     </tr>
                 </tbody>
             </table>

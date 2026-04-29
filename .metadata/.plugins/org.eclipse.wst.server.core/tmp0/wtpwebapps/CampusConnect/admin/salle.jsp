@@ -101,7 +101,7 @@
 <body>
 
     <aside class="sidebar">
-        <div class="logo"><i class="fab fa-pinterest"></i> CampusConnect</div>
+        <div class="logo"> CampusConnect</div>
         <ul>
             <li><a href="${pageContext.request.contextPath}/CompteurServlet"><i class="fas fa-th-large"></i> Dashboard</a></li>
             <li><a href="${pageContext.request.contextPath}/ServletEnseignant"><i class="fas fa-chalkboard-teacher"></i> Enseignant</a></li>

@@ -73,6 +73,10 @@
             font-weight: 600;
             cursor: pointer;
         }
+         .btn-logout:hover {
+           background:  #e60023;
+    color:white;
+        }
 
         /* --- CONTENT CONTAINER --- */
         .container {
@@ -167,7 +171,7 @@
             <a href="eleve/accueil.jsp"><li>Accueil</li></a>
             <a href="${pageContext.request.contextPath}/ProgrammeEtudiant"><li>Séance</li></a>
             <a href="${pageContext.request.contextPath}/InscriptionEleve"><li>Inscription</li></a>
-            <a href="${pageContext.request.contextPath}/NoteEleve"><li style="background: var(--pin-text); color: white; border-radius: 24px;">Relevé</li></a>
+            <a href="${pageContext.request.contextPath}/NoteEleve"><li style="background: var(--pin-text); color: white; border-radius: 24px;padding:9px">Relevé</li></a>
         </ul>
         <form action="${pageContext.request.contextPath}/Deconnexion" method="get">
             <button type="submit" class="btn-logout">Déconnexion</button>
@@ -185,7 +189,7 @@
                 if(liste != null && !liste.isEmpty()){
                     for(MoyenneEtudiant e : liste){
                 %>
-                    <%= e.getMoyenne() %>
+                     <span style="color:rgb(0, 255, 0)"> <%= e.getMoyenne() %></span>
                 <%
                     }
                 } else {
@@ -215,7 +219,7 @@
                     <tr>
                         <td><strong><%= e.getCour().toUpperCase() %></strong></td>
                         <td><%= e.getGroupe().toUpperCase() %></td>
-                        <td><span class="badge-note"><%= e.getAllNote()%></span></td>
+                        <td><span class="badge-note"  style="color:rgb(0, 255, 0)"><%= e.getAllNote()%></span></td>
                         <td><strong><%= e.getMoyenne() %></strong></td>
                     </tr>
                     <%

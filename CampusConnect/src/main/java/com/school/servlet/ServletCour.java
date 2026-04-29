@@ -37,7 +37,7 @@ public class ServletCour extends HttpServlet {
 				    //  récupérer user depuis la session
 				    User user = (User) session.getAttribute("user");
 
-				    if(user == null){
+				    if(user == null || (user.getRole().equals("ELEVE") || user.getRole().equals("ENSEIGNANT"))){
 				        resp.sendRedirect("login.jsp");
 				        return;
 				    }
@@ -46,7 +46,7 @@ public class ServletCour extends HttpServlet {
 		CourDao courdao =new CourDao();
 		List <Cour>liste= courdao.getAllCour();
 		req.setAttribute("cours", liste);
-		req.getRequestDispatcher("CourFinale.jsp").forward(req,resp);
+		req.getRequestDispatcher("admin/cour.jsp").forward(req,resp);
 		
 	}
 
