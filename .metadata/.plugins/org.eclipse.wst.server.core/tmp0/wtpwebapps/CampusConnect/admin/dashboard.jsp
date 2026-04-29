@@ -180,7 +180,8 @@
         <header class="header">
             <h1>Tableau de Bord</h1>
             <form action="${pageContext.request.contextPath}/Deconnexion" method="get">
-                <button type="submit" class="btn-logout">Déconnexion</button>
+                <button type="submit" class="btn-logout" style="  background:  #e60023;
+    color:white;">Déconnexion</button>
             </form>
         </header>
 

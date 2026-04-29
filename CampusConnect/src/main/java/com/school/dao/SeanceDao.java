@@ -8,7 +8,7 @@ public class SeanceDao {
 
 //verifier le conflict de creation de seance
 	public boolean hasConflict(Seance s) throws SQLException{
-		String sql= "Select * FROM SEANCE WHERE (date_seance= ? AND (heure_debut< ? AND heure_fin >?)) AND Id_Salle= ? AND Id_proffesseur= ? AND Id_groupe=?";   
+		String sql= "Select * FROM SEANCE WHERE (date_seance= ? AND (heure_debut< ? AND heure_fin >?)) AND Id_Salle= ? OR Id_proffesseur= ? OR Id_groupe=?";   
 	Connection con=ConnexionDao.getConnection();
 	PreparedStatement ps=con.prepareStatement(sql);
 	ps.setDate(1,java.sql.Date.valueOf(s.getDate()));

@@ -10829,3 +10829,402 @@ java.net.UnknownHostException: jakarta.ee
 	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:131)
 	at org.eclipse.jdt.internal.ui.text.java.hover.JavaEditorTextHoverProxy.getHoverInfo2(JavaEditorTextHoverProxy.java:89)
 	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
+
+!ENTRY org.eclipse.jdt.core.manipulation 4 10001 2026-04-29 09:18:57.866
+!MESSAGE Internal Error
+!STACK 1
+Java Model Exception: java.net.UnknownHostException: jakarta.ee
+	at org.eclipse.jdt.internal.core.JavaElement.getURLContents(JavaElement.java:905)
+	at org.eclipse.jdt.internal.core.BinaryType.getJavadocContents(BinaryType.java:1084)
+	at org.eclipse.jdt.internal.core.BinaryMethod.getAttachedJavadoc(BinaryMethod.java:743)
+	at org.eclipse.jdt.core.manipulation.internal.javadoc.CoreJavadocAccess.getHTMLContent(CoreJavadocAccess.java:234)
+	at org.eclipse.jdt.internal.ui.text.javadoc.JavadocContentAccess2.getHTMLContent(JavadocContentAccess2.java:49)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.getHoverInfo(JavadocHover.java:794)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.internalGetHoverInfo(JavadocHover.java:712)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.getHoverInfo2(JavadocHover.java:704)
+	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:165)
+	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:131)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavaEditorTextHoverProxy.getHoverInfo2(JavaEditorTextHoverProxy.java:89)
+	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
+Caused by: java.net.UnknownHostException: jakarta.ee
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:531)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:636)
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:264)
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:377)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1257)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1143)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1705)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1629)
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307)
+	at org.eclipse.jdt.internal.core.JavaElement.getURLContents(JavaElement.java:838)
+	... 11 more
+Caused by: java.net.UnknownHostException: jakarta.ee
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:531)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:636)
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:264)
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:377)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1257)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1143)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1705)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1629)
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307)
+	at org.eclipse.jdt.internal.core.JavaElement.getURLContents(JavaElement.java:838)
+	at org.eclipse.jdt.internal.core.BinaryType.getJavadocContents(BinaryType.java:1084)
+	at org.eclipse.jdt.internal.core.BinaryMethod.getAttachedJavadoc(BinaryMethod.java:743)
+	at org.eclipse.jdt.core.manipulation.internal.javadoc.CoreJavadocAccess.getHTMLContent(CoreJavadocAccess.java:234)
+	at org.eclipse.jdt.internal.ui.text.javadoc.JavadocContentAccess2.getHTMLContent(JavadocContentAccess2.java:49)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.getHoverInfo(JavadocHover.java:794)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.internalGetHoverInfo(JavadocHover.java:712)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.getHoverInfo2(JavadocHover.java:704)
+	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:165)
+	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:131)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavaEditorTextHoverProxy.getHoverInfo2(JavaEditorTextHoverProxy.java:89)
+	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
+!SUBENTRY 1 org.eclipse.jdt.core 4 1008 2026-04-29 09:18:57.867
+!MESSAGE jakarta.ee
+!STACK 0
+java.net.UnknownHostException: jakarta.ee
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:531)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:636)
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:264)
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:377)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:193)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1257)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1143)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:179)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1705)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1629)
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307)
+	at org.eclipse.jdt.internal.core.JavaElement.getURLContents(JavaElement.java:838)
+	at org.eclipse.jdt.internal.core.BinaryType.getJavadocContents(BinaryType.java:1084)
+	at org.eclipse.jdt.internal.core.BinaryMethod.getAttachedJavadoc(BinaryMethod.java:743)
+	at org.eclipse.jdt.core.manipulation.internal.javadoc.CoreJavadocAccess.getHTMLContent(CoreJavadocAccess.java:234)
+	at org.eclipse.jdt.internal.ui.text.javadoc.JavadocContentAccess2.getHTMLContent(JavadocContentAccess2.java:49)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.getHoverInfo(JavadocHover.java:794)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.internalGetHoverInfo(JavadocHover.java:712)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavadocHover.getHoverInfo2(JavadocHover.java:704)
+	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:165)
+	at org.eclipse.jdt.internal.ui.text.java.hover.BestMatchHover.getHoverInfo2(BestMatchHover.java:131)
+	at org.eclipse.jdt.internal.ui.text.java.hover.JavaEditorTextHoverProxy.getHoverInfo2(JavaEditorTextHoverProxy.java:89)
+	at org.eclipse.jface.text.TextViewerHoverManager$1.run(TextViewerHoverManager.java:155)
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.068
+!MESSAGE [Info] Document is null for editor: ServletCour.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.069
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletCour.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.150
+!MESSAGE [Info] Document is null for editor: ServletReleverNote.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.151
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletReleverNote.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.220
+!MESSAGE [Info] Document is null for editor: ServletLogin.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.221
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletLogin.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.269
+!MESSAGE [Info] Document is null for editor: AjouterCour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.270
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/AjouterCour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.308
+!MESSAGE [Info] Document is null for editor: ServletNote.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.308
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletNote.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.369
+!MESSAGE [Info] Document is null for editor: Personne.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.370
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/model/Personne.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.423
+!MESSAGE [Info] Document is null for editor: EtudiantDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.423
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/EtudiantDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.493
+!MESSAGE [Info] Document is null for editor: ProgrammeSeance.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.493
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ProgrammeSeance.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.577
+!MESSAGE [Info] Document is null for editor: NoteEns.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.577
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/NoteEns.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.624
+!MESSAGE [Info] Document is null for editor: ServletSeance.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.625
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletSeance.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.670
+!MESSAGE [Info] Document is null for editor: CrudDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.671
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/CrudDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.722
+!MESSAGE [Info] Document is null for editor: accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.723
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/etudiant/accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.758
+!MESSAGE [Info] Document is null for editor: ServletInscription.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.758
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletInscription.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.807
+!MESSAGE [Info] Document is null for editor: ProgrammeEtudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.807
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ProgrammeEtudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.868
+!MESSAGE [Info] Document is null for editor: MoyenneEns.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.869
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/MoyenneEns.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.949
+!MESSAGE [Info] Document is null for editor: AuthDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.949
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/AuthDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.991
+!MESSAGE [Info] Document is null for editor: InscriptionEleve.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:54.991
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/InscriptionEleve.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.056
+!MESSAGE [Info] Document is null for editor: EnseignantDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.056
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/EnseignantDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.087
+!MESSAGE [Info] Document is null for editor: ServletEnseignant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.087
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletEnseignant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.155
+!MESSAGE [Info] Document is null for editor: CompteurServlet.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.156
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/CompteurServlet.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.186
+!MESSAGE [Info] Document is null for editor: Enseignant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.187
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/model/Enseignant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.238
+!MESSAGE [Info] Document is null for editor: accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.239
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/eleve/accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.266
+!MESSAGE [Info] Document is null for editor: accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.267
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/proff/accueil.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.292
+!MESSAGE [Info] Document is null for editor: ServletGroupe.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.292
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletGroupe.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.338
+!MESSAGE [Info] Document is null for editor: ServletMoyenneEtudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.338
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletMoyenneEtudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.380
+!MESSAGE [Info] Document is null for editor: ServletSalle.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.380
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletSalle.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.423
+!MESSAGE [Info] Document is null for editor: ServletStudent.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.424
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/ServletStudent.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.492
+!MESSAGE [Info] Document is null for editor: cour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.492
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/cour.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.537
+!MESSAGE [Info] Document is null for editor: inscription.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.537
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/eleve/inscription.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.576
+!MESSAGE [Info] Document is null for editor: relever.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.577
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/eleve/relever.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.632
+!MESSAGE [Info] Document is null for editor: seance.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.632
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/eleve/seance.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.662
+!MESSAGE [Info] Document is null for editor: ConnexionDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.664
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/ConnexionDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.696
+!MESSAGE [Info] Document is null for editor: NoteEleve.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.696
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/servlet/NoteEleve.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.764
+!MESSAGE [Info] Document is null for editor: dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.765
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.831
+!MESSAGE [Info] Document is null for editor: Etudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.831
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/model/Etudiant.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.918
+!MESSAGE [Info] Document is null for editor: MoyenneEtudiantDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.918
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/MoyenneEtudiantDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.942
+!MESSAGE [Info] Document is null for editor: SalleDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.943
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/SalleDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.987
+!MESSAGE [Info] Document is null for editor: SeanceDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 10:42:55.987
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/SeanceDao.java
+!SESSION 2026-04-29 14:46:28.987 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.9
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=fr_FR
+Framework arguments:  -product org.eclipse.epp.package.jee.product
+Command-line arguments:  -os win32 -ws win32 -arch x86_64 -product org.eclipse.epp.package.jee.product
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-29 14:46:34.966
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-04-29 14:46:41.375
+!MESSAGE Logback config file: C:\Users\Nel-Tech\Desktop\javaee\projet cq;pusconnect\.metadata\.plugins\org.eclipse.m2e.logback\logback.2.7.101.20251017-1242.xml
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 14:46:54.121
+!MESSAGE [Info] Starting language server with binary lsp agent.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 14:46:54.124
+!MESSAGE [Info] Found native binary in fragment bundle: com.microsoft.copilot.eclipse.core.agent.win32
+
+!ENTRY org.eclipse.egit.ui 2 0 2026-04-29 14:46:54.291
+!MESSAGE Warning: The environment variable HOME is not set. The following directory will be used to store the Git
+user global configuration and to define the default location to store repositories: 'C:\Users\Nel-Tech'. If this is
+not correct please set the HOME environment variable and restart Eclipse. Otherwise Git for Windows and
+EGit might behave differently since they see different configuration options.
+This warning can be switched off on the Team > Git > Confirmations and Warnings preference page.
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 14:46:54.557
+!MESSAGE [Info] Binary agent started successfully.
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-29 14:47:02.675
+!MESSAGE [Info]	[lsp] GitHub Copilot Language Server 1.412.0 initialized
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-29 14:47:02.952
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-29 14:47:02.953
+!MESSAGE [Info]	[certificates] Removed 8 expired certificates
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-29 14:47:03.008
+!MESSAGE [Info]	[default] Policy watcher started for GitHub Copilot Plugin
+
+!ENTRY org.eclipse.lsp4e 1 0 2026-04-29 14:47:03.009
+!MESSAGE [Info]	[GithubAvailableEmbeddingTypes] Could not find any available embedding types. Error: noSession
+
+!ENTRY org.eclipse.lsp4e 2 0 2026-04-29 14:47:03.120
+!MESSAGE [Warning]	[McpAutoApproveService] Invalid McpAutoApproveService config, resetting to empty undefined
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.481
+!MESSAGE [Info] Document is null for editor: CompteurDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.482
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/CompteurDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.540
+!MESSAGE [Info] Document is null for editor: listeSeance.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.540
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/listeSeance.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.591
+!MESSAGE [Info] Document is null for editor: dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.592
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/webapp/admin/dashboard.jsp
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.658
+!MESSAGE [Info] Document is null for editor: SeanceDao.java
+
+!ENTRY com.microsoft.copilot.eclipse 1 0 2026-04-29 15:02:21.659
+!MESSAGE [Info] Completion handler is refreshed for the document: file:///C:/Users/Nel-Tech/Desktop/javaee/projet%20cq;pusconnect/CampusConnect/src/main/java/com/school/dao/SeanceDao.java
